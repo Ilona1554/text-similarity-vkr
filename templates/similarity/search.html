@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск по корпусу{% endblock %}
+{% block breadcrumb_current %}Поиск по корпусу{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Поиск похожих документов</h1>
+    <p class="text-secondary mb-0">
+      Ранжирование документов корпуса по BM25. В корпусе: {{ corpus_size }} документ(ов).
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'documents:list' %}?corpus=1">
+    <i class="bi bi-folder2-open me-1"></i>Состав корпуса
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="row g-3">
+        <div class="col-lg-9">
+          <label class="form-label small" for="{{ form.query.id_for_label }}">{{ form.query.label }}</label>
+          {{ form.query }}
+          {% for error in form.query.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-lg-3">
+          <label class="form-label small" for="{{ form.limit.id_for_label }}">{{ form.limit.label }}</label>
+          {{ form.limit }}
+          <button type="submit" class="btn btn-primary w-100 mt-3">
+            <i class="bi bi-search me-1"></i>Найти
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if results %}
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 50px;">#</th>
+            <th>Документ</th>
+            <th style="width: 170px;">Релевантность</th>
+            <th style="width: 90px;" class="text-end">BM25</th>
+            <th style="width: 110px;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in results %}
+            <tr>
+              <td class="text-secondary">{{ forloop.counter }}</td>
+              <td>
+                <div class="fw-semibold">{{ item.document.title }}</div>
+                <div class="small text-secondary">{{ item.document.short_content|truncatechars:110 }}</div>
+              </td>
+              <td>
+                <div class="progress" role="progressbar" style="height: 8px;"
+                     aria-valuenow="{{ item.rank }}" aria-valuemin="0" aria-valuemax="1">
+                  <div class="progress-bar bg-info" style="width: {% widthratio item.rank 1 100 %}%"></div>
+                </div>
+                <div class="small text-secondary mt-1">{{ item.rank|floatformat:2 }}</div>
+              </td>
+              <td class="text-end small">{{ item.score|floatformat:2 }}</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'documents:detail' item.document.pk %}">
+                  Открыть
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% elif request.method == "POST" %}
+  <div class="alert alert-secondary">
+    По запросу ничего не найдено. Проверьте, что нужные документы отмечены как «в корпусе».
+  </div>
+{% endif %}
+{% endblock %}

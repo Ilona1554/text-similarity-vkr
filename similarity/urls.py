@@ -1,12 +1,13 @@
-"""Маршруты раздела сравнения текстов (полная реализация — этапы 3, 5)."""
+"""Маршруты раздела сравнения текстов."""
 from django.urls import path
 
-from core.views import stub
+from similarity import views
 
 app_name = "similarity"
 
 urlpatterns = [
-    path("compare/", stub, name="compare"),
-    path("search/", stub, name="search"),
-    path("history/", stub, name="history"),
+    path("compare/", views.compare, name="compare"),
+    path("result/<int:pk>/", views.result, name="result"),
+    path("search/", views.search, name="search"),
+    path("history/", views.history, name="history"),
 ]

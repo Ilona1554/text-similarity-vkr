@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Результат проверки{% endblock %}
+{% block breadcrumb_current %}Результат проверки{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Результат проверки</h1>
+    <div class="small text-secondary">
+      {{ comparison.left_title }} ↔ {{ comparison.right_title }} ·
+      {{ comparison.created_at|date:"d.m.Y H:i" }} ·
+      {{ comparison.duration_ms }} мс
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'similarity:compare' %}">
+      <i class="bi bi-arrow-repeat me-1"></i>Новая проверка
+    </a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'similarity:history' %}">
+      <i class="bi bi-clock-history me-1"></i>История
+    </a>
+  </div>
+</div>
+
+<div class="alert
+  {% if comparison.verdict == 'duplicate' %}alert-danger
+  {% elif comparison.verdict == 'paraphrase' %}alert-warning
+  {% elif comparison.verdict == 'related' %}alert-info
+  {% else %}alert-secondary{% endif %} d-flex flex-wrap align-items-center justify-content-between gap-3">
+  <div>
+    <div class="fw-semibold">Вердикт: {{ comparison.get_verdict_display }}</div>
+    <div class="small">
+      Итоговый косинус TF-IDF: <strong>{{ comparison.scores.cosine }}</strong> ·
+      вложенность: <strong>{{ comparison.scores.containment }}</strong> ·
+      найдено фрагментов: <strong>{{ fragments|length }}</strong>
+    </div>
+  </div>
+  <div class="fs-2">
+    {% if comparison.verdict == 'duplicate' %}<i class="bi bi-exclamation-octagon"></i>
+    {% elif comparison.verdict == 'paraphrase' %}<i class="bi bi-exclamation-triangle"></i>
+    {% elif comparison.verdict == 'related' %}<i class="bi bi-info-circle"></i>
+    {% else %}<i class="bi bi-check-circle"></i>{% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-3">Метрики схожести</h2>
+        <table class="table table-sm align-middle mb-0">
+          <tbody>
+            {% for name, value in scores %}
+              <tr>
+                <td class="small">{{ name }}</td>
+                <td class="text-end small fw-semibold" style="width: 60px;">
+                  {{ value|floatformat:3 }}
+                </td>
+                <td style="width: 90px;">
+                  <div class="progress" role="progressbar" style="height: 6px;"
+                       aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="1">
+                    <div class="progress-bar
+                      {% if value >= 0.75 %}bg-danger{% elif value >= 0.4 %}bg-warning{% else %}bg-success{% endif %}"
+                         style="width: {% widthratio value 1 100 %}%"></div>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% if fragments %}
+      <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-3">Совпавшие фрагменты</h2>
+          <div class="list-group list-group-flush">
+            {% for fragment in fragments %}
+              <div class="list-group-item px-0">
+                <div class="d-flex justify-content-between small text-secondary mb-1">
+                  <span>
+                    Текст 1: {{ fragment.left_start }}–{{ fragment.left_end }} ·
+                    Текст 2: {{ fragment.right_start }}–{{ fragment.right_end }}
+                  </span>
+                  <span class="badge text-bg-light border">{{ fragment.similarity|floatformat:2 }}</span>
+                </div>
+                <div class="small">{{ fragment.text|truncatechars:220 }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-left" data-bs-toggle="tab" data-bs-target="#pane-left"
+                    type="button" role="tab">Текст 1</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-right" data-bs-toggle="tab" data-bs-target="#pane-right"
+                    type="button" role="tab">Текст 2</button>
+          </li>
+        </ul>
+        <div class="tab-content pt-3">
+          <div class="tab-pane fade show active" id="pane-left" role="tabpanel">
+            <pre class="small bg-body-tertiary border rounded p-3 mb-2"
+                 style="max-height: 520px; overflow:auto; white-space: pre-wrap;">{{ left_html|safe }}</pre>
+            {% if left_truncated %}<div class="small text-secondary">Показаны первые 20 000 символов.</div>{% endif %}
+          </div>
+          <div class="tab-pane fade" id="pane-right" role="tabpanel">
+            <pre class="small bg-body-tertiary border rounded p-3 mb-2"
+                 style="max-height: 520px; overflow: auto; white-space: pre-wrap;">{{ right_html|safe }}</pre>
+            {% if right_truncated %}<div class="small text-secondary">Показаны первые 20 000 символов.</div>{% endif %}
+          </div>
+        </div>
+        <div class="small text-secondary mt-2">
+          Совпавшие фрагменты выделены цветом.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

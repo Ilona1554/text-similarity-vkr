@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Проверка пары текстов{% endblock %}
+{% block breadcrumb_current %}Проверка пары текстов{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Проверка пары текстов</h1>
+    <p class="text-secondary mb-0">
+      Выберите документы из корпуса или вставьте тексты вручную. Проверка выполняется сразу
+      и сохраняется в истории.
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'similarity:history' %}">
+    <i class="bi bi-clock-history me-1"></i>История проверок
+  </a>
+</div>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-3">Текст 1</h2>
+          <div class="mb-3">
+            <label class="form-label small" for="{{ form.left_document.id_for_label }}">
+              {{ form.left_document.label }}
+            </label>
+            {{ form.left_document }}
+          </div>
+          <label class="form-label small" for="{{ form.left_text.id_for_label }}">
+            {{ form.left_text.label }}
+          </label>
+          {{ form.left_text }}
+          {% for error in form.left_text.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-3">Текст 2</h2>
+          <div class="mb-3">
+            <label class="form-label small" for="{{ form.right_document.id_for_label }}">
+              {{ form.right_document.label }}
+            </label>
+            {{ form.right_document }}
+          </div>
+          <label class="form-label small" for="{{ form.right_text.id_for_label }}">
+            {{ form.right_text.label }}
+          </label>
+          {{ form.right_text }}
+          {% for error in form.right_text.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+    <button type="submit" class="btn btn-primary">
+      <i class="bi bi-shuffle me-1"></i>Сравнить тексты
+    </button>
+    <span class="small text-secondary">
+      Минимум 30 символов в каждом тексте. Если выбран документ, его текст имеет приоритет.
+    </span>
+  </div>
+</form>
+
+{% if recent %}
+  <div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+      <h2 class="h6 fw-semibold mb-3">Последние проверки</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr><th>Тексты</th><th>Вердикт</th><th class="text-end">Косинус</th><th>Дата</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for item in recent %}
+              <tr>
+                <td class="small">{{ item.left_title|truncatechars:40 }} ↔ {{ item.right_title|truncatechars:40 }}</td>
+                <td>
+                  {% if item.verdict == "duplicate" %}<span class="badge text-bg-danger">совпадение</span>
+                  {% elif item.verdict == "paraphrase" %}<span class="badge text-bg-warning">пересказ</span>
+                  {% elif item.verdict == "related" %}<span class="badge text-bg-info">близость</span>
+                  {% else %}<span class="badge text-bg-secondary">разные</span>{% endif %}
+                </td>
+                <td class="text-end small">{{ item.scores.cosine|default:"—" }}</td>
+                <td class="small text-secondary">{{ item.created_at|date:"d.m.Y H:i" }}</td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-primary" href="{% url 'similarity:result' item.pk %}">Открыть</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}
