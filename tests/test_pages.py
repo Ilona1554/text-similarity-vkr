@@ -15,8 +15,6 @@ PUBLIC_PAGES = [
     reverse("similarity:compare"),
     reverse("similarity:search"),
     reverse("similarity:history"),
-    reverse("documents:list"),
-    reverse("documents:upload"),
     reverse("ml:dataset_upload"),
     reverse("ml:train"),
     reverse("ml:model_list"),
