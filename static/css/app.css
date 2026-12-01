@@ -1,0 +1,64 @@
+:root {
+  --sidebar-width: 240px;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #fff;
+  border-right: 1px solid var(--bs-border-color);
+  min-height: calc(100vh - 56px);
+}
+
+.sidebar .nav-link {
+  color: var(--bs-secondary-color);
+  border-radius: .5rem;
+  padding: .45rem .65rem;
+  font-size: .925rem;
+}
+
+.sidebar .nav-link:hover {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+
+.sidebar .nav-link.active {
+  background: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+  font-weight: 600;
+}
+
+.offcanvas .nav-link {
+  border-radius: .5rem;
+  padding: .45rem .65rem;
+}
+
+.offcanvas .nav-link.active {
+  background: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+  font-weight: 600;
+}
+
+.card {
+  border-radius: .75rem;
+}
+
+.breadcrumb {
+  margin-bottom: .75rem;
+}
+
+.lead {
+  font-size: 1.05rem;
+}
+
+code {
+  color: var(--bs-primary-text-emphasis);
+}
+
+@media (max-width: 991.98px) {
+  main {
+    padding-bottom: 2rem;
+  }
+}

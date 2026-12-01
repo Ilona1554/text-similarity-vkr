@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Справка по системе{% endblock %}
+{% block breadcrumb_current %}Справка{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Справка по системе</h1>
+    <p class="text-secondary mb-0">Назначение сервиса, роли пользователей и порядок работы.</p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'core:feedback' %}">
+    <i class="bi bi-envelope me-1"></i>Задать вопрос
+  </a>
+</div>
+
+<div class="accordion shadow-sm" id="helpAccordion">
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#help1">
+        Назначение сервиса
+      </button>
+    </h2>
+    <div id="help1" class="accordion-collapse collapse show" data-bs-parent="#helpAccordion">
+      <div class="accordion-body">
+        <p>
+          Сервис предназначен для проверки текстовых документов на заимствования и смысловую
+          близость. Он автоматизирует процесс, который ранее выполнялся вручную или во внешних
+          сервисах: сравнение документов между собой, поиск похожих материалов в корпусе
+          и подготовку отчёта.
+        </p>
+        <p class="mb-0">
+          Результат проверки — набор метрик схожести, вердикт модели и перечень совпавших
+          фрагментов с указанием позиций в обоих текстах. Все результаты сохраняются в истории
+          и доступны для повторного просмотра и выгрузки.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help2">
+        Роли пользователей
+      </button>
+    </h2>
+    <div id="help2" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+      <div class="accordion-body">
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr><th>Роль</th><th>Возможности</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge text-bg-secondary">Пользователь</span></td>
+                <td>Загрузка своих документов, попарное сравнение, просмотр своей истории, выгрузка отчётов.</td>
+              </tr>
+              <tr>
+                <td><span class="badge text-bg-info">Аналитик</span></td>
+                <td>Всё, что доступно пользователю, плюс корпус документов, поиск по корпусу,
+                  загрузка наборов данных, запуск обучения и просмотр метрик качества.</td>
+              </tr>
+              <tr>
+                <td><span class="badge text-bg-dark">Администратор</span></td>
+                <td>Управление пользователями и ролями, всеми документами и моделями,
+                  настройками системы и журналом действий.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help3">
+        Поддерживаемые форматы и ограничения
+      </button>
+    </h2>
+    <div id="help3" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+      <div class="accordion-body">
+        <ul class="mb-2">
+          <li><strong>TXT</strong> — текст в кодировке UTF-8;</li>
+          <li><strong>DOCX</strong> — извлекается основной текст документа, таблицы и сноски;</li>
+          <li><strong>PDF</strong> — извлекается текстовый слой, сканированные изображения не распознаются;</li>
+          <li>также можно вставить текст вручную в поле формы.</li>
+        </ul>
+        <p class="mb-0">
+          Максимальный размер загружаемого файла — 25 МБ. Документы короче 50 слов
+          сравниваются, но результат считается ненадёжным: метрики на коротких текстах
+          сильно зависят от случайных совпадений.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help4">
+        Метрики схожести и вердикты
+      </button>
+    </h2>
+    <div id="help4" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+      <div class="accordion-body">
+        <div class="table-responsive">
+          <table class="table table-sm mb-3">
+            <thead><tr><th>Метрика</th><th>Что показывает</th></tr></thead>
+            <tbody>
+              <tr><td>Косинус TF-IDF</td><td>Близость частотных профилей слов и символьных n-грамм.</td></tr>
+              <tr><td>Jaccard по шинглам</td><td>Долю общих последовательностей из 3 слов.</td></tr>
+              <tr><td>Dice</td><td>Симметричную меру пересечения множеств шинглов.</td></tr>
+              <tr><td>Вложенность (containment)</td><td>Какая часть одного текста присутствует в другом.</td></tr>
+              <tr><td>Расстояние Левенштейна</td><td>Минимальное число правок для превращения одного текста в другой.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0">
+          Вердикт формируется по вероятности модели и порогу: «полное совпадение»,
+          «пересказ / высокая близость», «тематическая близость», «разные тексты».
+          Порог отсечения настраивается и фиксируется в карточке модели.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help5">
+        Частые вопросы
+      </button>
+    </h2>
+    <div id="help5" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+      <div class="accordion-body">
+        <p><strong>Почему результат отличается от «Антиплагиата»?</strong><br>
+          Сервис сравнивает документ с ограниченным корпусом и открытыми источниками,
+          а не с индексом интернета. Он показывает близость текстов, а не юридически
+          значимый процент заимствований.</p>
+        <p><strong>Что делать, если PDF не читается?</strong><br>
+          Скорее всего, документ является сканом без текстового слоя. Используйте DOCX
+          или распознайте документ заранее.</p>
+        <p class="mb-0"><strong>Кто видит мои документы?</strong><br>
+          Загруженные документы доступны владельцу, аналитикам и администратору.
+          В корпус для общего поиска документ попадает только по решению аналитика.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help6">
+        Технические требования
+      </button>
+    </h2>
+    <div id="help6" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+      <div class="accordion-body mb-0">
+        <ul class="mb-0">
+          <li>браузер: Mozilla Firefox, Google Chrome, Яндекс.Браузер, Microsoft Edge (актуальные версии);</li>
+          <li>устройства: персональный компьютер, ноутбук, смартфон;</li>
+          <li>интернет-соединение для работы с размещённой версией сервиса.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Обратная связь{% endblock %}
+{% block breadcrumb_current %}Обратная связь{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-semibold mb-1">Обратная связь</h1>
+        <p class="text-secondary small mb-4">
+          Сообщите об ошибке, задайте вопрос или предложите улучшение.
+          Обращение сохраняется в системе и обрабатывается администратором.
+        </p>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="{{ form.name.id_for_label }}" class="form-label">{{ form.name.label }}</label>
+              {{ form.name }}
+              {% for error in form.name.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+              {{ form.email }}
+              {% for error in form.email.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label for="{{ form.subject.id_for_label }}" class="form-label">{{ form.subject.label }}</label>
+              {{ form.subject }}
+              {% for error in form.subject.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label for="{{ form.message.id_for_label }}" class="form-label">{{ form.message.label }}</label>
+              {{ form.message }}
+              {% for error in form.message.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-12 d-flex align-items-center gap-3">
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send me-1"></i>Отправить
+              </button>
+              <span class="small text-secondary">Поля обязательны для заполнения.</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-3">Контакты подразделения</h2>
+        <dl class="row small mb-0">
+          <dt class="col-5">Подразделение</dt><dd class="col-7">Кафедра информационных систем</dd>
+          <dt class="col-5">Ответственный</dt><dd class="col-7">руководитель практики</dd>
+          <dt class="col-5">E-mail</dt><dd class="col-7">уточняется в ЛК</dd>
+          <dt class="col-5">Часы работы</dt><dd class="col-7">пн–пт, 9:00–18:00</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-2">Что указать в обращении</h2>
+        <ul class="small text-secondary mb-0 ps-3">
+          <li>страницу, на которой возникла проблема;</li>
+          <li>последовательность действий;</li>
+          <li>формат и размер загружаемого файла;</li>
+          <li>текст сообщения об ошибке, если он отображается.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
