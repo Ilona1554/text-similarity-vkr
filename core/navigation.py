@@ -1,0 +1,18 @@
+"""Навигация приложения: единый список пунктов меню."""
+from __future__ import annotations
+
+NAV_ITEMS: list[dict] = [
+    {"label": "Главная", "url_name": "core:home", "icon": "house", "enabled": True},
+    {"label": "Проверка пары", "url_name": "similarity:compare", "icon": "shuffle", "enabled": True},
+    {"label": "Поиск по корпусу", "url_name": "similarity:search", "icon": "search", "enabled": True},
+    {"label": "Корпус документов", "url_name": "documents:list", "icon": "folder2-open", "enabled": True},
+    {"label": "Данные для обучения", "url_name": "ml:dataset_upload", "icon": "database-add", "enabled": True},
+    {"label": "Обучение модели", "url_name": "ml:train", "icon": "cpu", "enabled": True},
+    {"label": "Модели", "url_name": "ml:model_list", "icon": "boxes", "enabled": True},
+    {"label": "Метрики качества", "url_name": "ml:metrics", "icon": "graph-up", "enabled": True},
+    {"label": "История проверок", "url_name": "similarity:history", "icon": "clock-history", "enabled": True},
+    {"label": "Личный кабинет", "url_name": "accounts:profile", "icon": "person-circle", "enabled": True},
+    {"label": "Администрирование", "url_name": "core:admin_dashboard", "icon": "shield-lock", "enabled": True, "admin_only": True},
+    {"label": "Справка", "url_name": "core:help", "icon": "question-circle", "enabled": True},
+    {"label": "Обратная связь", "url_name": "core:feedback", "icon": "envelope", "enabled": True},
+]
