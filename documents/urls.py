@@ -1,12 +1,12 @@
-"""Маршруты раздела документов (полная реализация — этап 5)."""
+"""Маршруты раздела документов."""
 from django.urls import path
 
-from core.views import stub
+from documents import views
 
 app_name = "documents"
 
 urlpatterns = [
-    path("", stub, name="list"),
-    path("upload/", stub, name="upload"),
-    path("<int:pk>/", stub, name="detail"),
+    path("", views.document_list, name="list"),
+    path("upload/", views.document_upload, name="upload"),
+    path("<int:pk>/", views.document_detail, name="detail"),
 ]

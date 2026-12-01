@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка документа{% endblock %}
+{% block breadcrumb_current %}Загрузка документа{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-semibold mb-1">Загрузка документа</h1>
+        <p class="text-secondary small mb-4">
+          Текст извлекается из файла и сохраняется в базе данных. Оригинал файла
+          хранится отдельно и доступен для скачивания.
+        </p>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label for="{{ form.file.id_for_label }}" class="form-label">{{ form.file.label }}</label>
+            {{ form.file }}
+            <div class="form-text">{{ form.file.help_text }}</div>
+            {% for error in form.file.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label">{{ form.title.label }}</label>
+            {{ form.title }}
+            <div class="form-text">Если не указать, будет использовано имя файла.</div>
+            {% for error in form.title.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
+          <div class="form-check mb-4">
+            {{ form.is_corpus }}
+            <label class="form-check-label small" for="{{ form.is_corpus.id_for_label }}">
+              {{ form.is_corpus.label }}
+            </label>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-upload me-1"></i>Загрузить и извлечь текст
+            </button>
+            <a class="btn btn-outline-secondary" href="{% url 'documents:list' %}">Отмена</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-3">Требования к файлу</h2>
+        <ul class="small text-secondary mb-0 ps-3">
+          <li>форматы: TXT, DOCX, PDF;</li>
+          <li>размер — не более 25 МБ;</li>
+          <li>текст документа должен быть непустым;</li>
+          <li>PDF должен содержать текстовый слой (сканы не распознаются);</li>
+          <li>TXT может быть в UTF-8 или Windows-1251.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-2">Что произойдёт дальше</h2>
+        <ol class="small text-secondary mb-0 ps-3">
+          <li>файл проверяется: формат, размер, читаемость;</li>
+          <li>текст извлекается и нормализуется;</li>
+          <li>рассчитывается статистика и хеш содержимого;</li>
+          <li>документ разбивается на фрагменты для поиска совпадений;</li>
+          <li>документ становится доступен для сравнения.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
