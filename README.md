@@ -49,6 +49,23 @@ python main.py runserver
 Приложение: http://127.0.0.1:8000
 Админка Django: http://127.0.0.1:8000/admin/
 
+### PostgreSQL на этом компьютере
+
+Скрипт сам находит `psql.exe`, создаёт роль `textsim` и базу `textsim`, прописывает
+`DATABASE_URL` в `.env`, применяет миграции и создаёт демо-пользователей:
+
+```powershell
+.\scripts\setup_postgres.ps1
+```
+
+Скрипт запросит пароль суперпользователя `postgres`. Параметры подключения можно изменить:
+
+```powershell
+.\scripts\setup_postgres.ps1 -PgSuperUser postgres -Database textsim -DbUser textsim
+```
+
+Если `DATABASE_URL` не задан, приложение работает на SQLite — это удобно для тестов.
+
 ### Демонстрационные учётные записи
 
 | Логин | Роль | Пароль |
