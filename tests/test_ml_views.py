@@ -258,6 +258,7 @@ def test_training_worker_trains_custom_dataset(tmp_path, media_root, monkeypatch
     assert run.status == TrainingRun.Status.DONE
     assert run.model is not None
     assert run.metrics["accuracy"] >= 0.9
-    assert (tmp_path / "model1.pkl").exists()
+    assert (tmp_path / f"model_custom_{run.pk}.pkl").exists()
+    assert not (tmp_path / "model1.pkl").exists()  # каноническая модель не перезаписана
     assert MLModel.objects.filter(is_active=True).count() == 1
 

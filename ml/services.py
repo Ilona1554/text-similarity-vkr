@@ -43,8 +43,16 @@ def splits_for_dataset(dataset: Dataset) -> tuple[str, dict[str, TextPairSplit]]
 
 
 def _save_model_record(result, *, dataset: Dataset, kind: str, run: TrainingRun) -> MLModel:
-    """Сохранить модель в корень репозитория и зарегистрировать в БД."""
-    root_name = ROOT_MODEL_FILES[kind]
+    """Сохранить модель в корень репозитория и зарегистрировать в БД.
+
+    Встроенные наборы пишут канонические model1.pkl / model2.pkl.
+    Обучение на загруженном наборе сохраняется отдельно, чтобы не перезаписать
+    основную модель слабым демонстрационным набором.
+    """
+    if dataset.slug:
+        root_name = ROOT_MODEL_FILES[kind]
+    else:
+        root_name = f"model_custom_{run.pk}.pkl"
     root_path = PROJECT_ROOT / root_name
     save_model(result.model, root_path)
 
