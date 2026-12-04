@@ -1,0 +1,868 @@
+{
+  "rows": [
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/chromium/mobile/home.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Корпус документов — TextSim",
+      "file": "docs/screens/chromium/mobile/documents.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/chromium/mobile/document_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/chromium/mobile/compare.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по корпусу — TextSim",
+      "file": "docs/screens/chromium/mobile/search.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/chromium/mobile/history.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/chromium/mobile/ml_datasets.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/chromium/mobile/ml_train.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/chromium/mobile/ml_models.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/chromium/mobile/ml_metrics.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Отчёты — TextSim",
+      "file": "docs/screens/chromium/mobile/reports.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/chromium/mobile/profile.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/chromium/mobile/admin.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/chromium/mobile/help.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/chromium/mobile/feedback.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "result",
+      "url": "/similarity/result/5/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/chromium/mobile/result.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/chromium/tablet/home.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Корпус документов — TextSim",
+      "file": "docs/screens/chromium/tablet/documents.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/chromium/tablet/document_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/chromium/tablet/compare.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по корпусу — TextSim",
+      "file": "docs/screens/chromium/tablet/search.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/chromium/tablet/history.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/chromium/tablet/ml_datasets.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/chromium/tablet/ml_train.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/chromium/tablet/ml_models.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/chromium/tablet/ml_metrics.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Отчёты — TextSim",
+      "file": "docs/screens/chromium/tablet/reports.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/chromium/tablet/profile.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/chromium/tablet/admin.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/chromium/tablet/help.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/chromium/tablet/feedback.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "result",
+      "url": "/similarity/result/6/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/chromium/tablet/result.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/chromium/desktop/home.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Корпус документов — TextSim",
+      "file": "docs/screens/chromium/desktop/documents.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/chromium/desktop/document_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/chromium/desktop/compare.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по корпусу — TextSim",
+      "file": "docs/screens/chromium/desktop/search.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/chromium/desktop/history.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/chromium/desktop/ml_datasets.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/chromium/desktop/ml_train.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/chromium/desktop/ml_models.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/chromium/desktop/ml_metrics.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Отчёты — TextSim",
+      "file": "docs/screens/chromium/desktop/reports.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/chromium/desktop/profile.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/chromium/desktop/admin.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/chromium/desktop/help.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/chromium/desktop/feedback.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "result",
+      "url": "/similarity/result/7/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/chromium/desktop/result.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/firefox/mobile/home.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Корпус документов — TextSim",
+      "file": "docs/screens/firefox/mobile/documents.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/firefox/mobile/document_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/firefox/mobile/compare.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по корпусу — TextSim",
+      "file": "docs/screens/firefox/mobile/search.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/firefox/mobile/history.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/firefox/mobile/ml_datasets.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/firefox/mobile/ml_train.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/firefox/mobile/ml_models.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/firefox/mobile/ml_metrics.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Отчёты — TextSim",
+      "file": "docs/screens/firefox/mobile/reports.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/firefox/mobile/profile.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/firefox/mobile/admin.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/firefox/mobile/help.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/firefox/mobile/feedback.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "result",
+      "url": "/similarity/result/8/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/firefox/mobile/result.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/firefox/tablet/home.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Корпус документов — TextSim",
+      "file": "docs/screens/firefox/tablet/documents.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/firefox/tablet/document_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/firefox/tablet/compare.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по корпусу — TextSim",
+      "file": "docs/screens/firefox/tablet/search.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/firefox/tablet/history.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/firefox/tablet/ml_datasets.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/firefox/tablet/ml_train.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/firefox/tablet/ml_models.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/firefox/tablet/ml_metrics.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Отчёты — TextSim",
+      "file": "docs/screens/firefox/tablet/reports.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/firefox/tablet/profile.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/firefox/tablet/admin.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/firefox/tablet/help.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/firefox/tablet/feedback.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "result",
+      "url": "/similarity/result/9/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/firefox/tablet/result.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/firefox/desktop/home.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Корпус документов — TextSim",
+      "file": "docs/screens/firefox/desktop/documents.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/firefox/desktop/document_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/firefox/desktop/compare.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по корпусу — TextSim",
+      "file": "docs/screens/firefox/desktop/search.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/firefox/desktop/history.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/firefox/desktop/ml_datasets.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/firefox/desktop/ml_train.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/firefox/desktop/ml_models.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/firefox/desktop/ml_metrics.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Отчёты — TextSim",
+      "file": "docs/screens/firefox/desktop/reports.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/firefox/desktop/profile.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/firefox/desktop/admin.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/firefox/desktop/help.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/firefox/desktop/feedback.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "result",
+      "url": "/similarity/result/10/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/firefox/desktop/result.jpg"
+    }
+  ]
+}
