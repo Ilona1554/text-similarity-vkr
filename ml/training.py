@@ -106,9 +106,13 @@ def evaluate(labels: list[int], probabilities: list[float], threshold: float) ->
     return metrics, predictions
 
 
-def _stack(*splits: TextPairSplit) -> tuple[np.ndarray, np.ndarray]:
-    matrix = np.vstack([features_matrix(split.pairs()) for split in splits])
-    labels = np.concatenate([np.asarray(split.labels, dtype=int) for split in splits])
+def _stack(
+    split: TextPairSplit, extra: np.ndarray | None = None
+) -> tuple[np.ndarray, np.ndarray]:
+    matrix = features_matrix(split.pairs())
+    if extra is not None:
+        matrix = np.hstack([matrix, extra.reshape(-1, 1)])
+    labels = np.asarray(split.labels, dtype=int)
     return matrix, labels
 
 
@@ -119,11 +123,18 @@ def train_baseline(
     *,
     c_grid: tuple[float, ...] = DEFAULT_C_GRID,
     cv_folds: int = 5,
+    extra_features: dict[str, np.ndarray] | None = None,
+    extra_names: tuple[str, ...] = (),
 ) -> TrainResult:
-    """Обучить baseline-модель и вернуть метрики с артефактами для отчёта."""
-    x_train, y_train = _stack(train)
-    x_validation, y_validation = _stack(validation)
-    x_test, y_test = _stack(test)
+    """Обучить модель и вернуть метрики с артефактами для отчёта.
+
+    extra_features позволяет добавить к лексическим признакам внешние колонки,
+    например косинус эмбеддингов (ключи: train / validation / test).
+    """
+    extras = extra_features or {}
+    x_train, y_train = _stack(train, extras.get("train"))
+    x_validation, y_validation = _stack(validation, extras.get("validation"))
+    x_test, y_test = _stack(test, extras.get("test"))
 
     # 1. Подбор C по валидационной выборке
     search_log: list[dict] = []
@@ -159,7 +170,8 @@ def train_baseline(
     metrics.update(
         {
             "model": "logistic_regression",
-            "feature_count": len(FEATURE_NAMES),
+            "feature_count": int(x_final.shape[1]),
+            "extra_features": list(extra_names),
             "train_size": int(len(y_final)),
             "validation_size": int(len(y_validation)),
             "test_size": int(len(y_test)),
@@ -182,7 +194,9 @@ def train_baseline(
         y_true=[int(value) for value in y_test],
         y_proba=[round(float(value), 6) for value in probabilities],
         y_pred=[int(value) for value in predictions],
-        feature_importance=feature_importance_rows(coefficients),
+        feature_importance=feature_importance_rows(
+            coefficients, tuple(FEATURE_NAMES) + tuple(extra_names)
+        ),
     )
 
 

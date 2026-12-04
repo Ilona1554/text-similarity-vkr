@@ -82,11 +82,13 @@ def features_matrix(pairs: Iterable[tuple[str, str]]) -> np.ndarray:
     return np.asarray(rows, dtype=float)
 
 
-def feature_importance_rows(coefficients: Sequence[float]) -> list[dict]:
+def feature_importance_rows(
+    coefficients: Sequence[float], names: Sequence[str] = FEATURE_NAMES
+) -> list[dict]:
     """Сопоставить коэффициенты модели с названиями признаков."""
     rows = [
         {"feature": name, "coefficient": round(float(value), 4)}
-        for name, value in zip(FEATURE_NAMES, coefficients)
+        for name, value in zip(names, coefficients)
     ]
     rows.sort(key=lambda item: abs(item["coefficient"]), reverse=True)
     return rows
