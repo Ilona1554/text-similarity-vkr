@@ -149,7 +149,10 @@ def start_training(run: TrainingRun) -> None:
 
 
 def has_running_training() -> bool:
-    return TrainingRun.objects.filter(status=TrainingRun.Status.RUNNING).exists()
+    """Есть ли незавершённое обучение (в очереди или выполняется)."""
+    return TrainingRun.objects.filter(
+        status__in=[TrainingRun.Status.PENDING, TrainingRun.Status.RUNNING]
+    ).exists()
 
 
 def get_active_model() -> MLModel | None:

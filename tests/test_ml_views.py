@@ -165,6 +165,43 @@ def test_admin_cannot_start_second_training(client, admin, dataset, monkeypatch)
     assert TrainingRun.objects.count() == 1
 
 
+@pytest.mark.django_db
+def test_admin_cannot_start_training_while_pending(client, admin, dataset, monkeypatch):
+    """Дефект B-05: в очереди (pending) тоже считается незавершённым обучением."""
+    monkeypatch.setattr("ml.views.start_training", lambda run: None)
+    TrainingRun.objects.create(
+        dataset=dataset, status=TrainingRun.Status.PENDING, params={"model_kind": "lexical"}
+    )
+
+    client.force_login(admin)
+    response = client.post(
+        reverse("ml:train"), {"dataset": dataset.pk, "model_kind": "lexical"}, follow=True
+    )
+
+    assert response.status_code == 200
+    assert TrainingRun.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_run_status_endpoint_returns_json(client, admin, dataset, monkeypatch):
+    monkeypatch.setattr("ml.views.start_training", lambda run: None)
+    client.force_login(admin)
+    client.post(reverse("ml:train"), {"dataset": dataset.pk, "model_kind": "lexical"})
+    run = TrainingRun.objects.latest("started_at")
+
+    response = client.get(reverse("ml:run_status", args=[run.pk]))
+
+    assert response.status_code == 200
+    assert response.json()["status"] == TrainingRun.Status.PENDING
+
+
+@pytest.mark.django_db
+def test_run_status_is_admin_only(client, analyst, dataset):
+    run = TrainingRun.objects.create(dataset=dataset, params={})
+    client.force_login(analyst)
+    assert client.get(reverse("ml:run_status", args=[run.pk])).status_code == 403
+
+
 # --- модели ---
 
 @pytest.mark.django_db
