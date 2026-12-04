@@ -72,20 +72,25 @@
             <dt class="col-6">Тест</dt><dd class="col-6">{{ block.data.test_size }} пар</dd>
           </dl>
 
-          <div class="small text-secondary">Матрица ошибок</div>
-          <table class="table table-bordered table-sm text-center mb-0" style="max-width: 240px;">
+          <div class="small text-secondary mb-1">Матрица ошибок</div>
+          <table class="table table-bordered table-sm text-center mb-0" style="max-width: 320px;">
+            <thead class="table-light">
+              <tr>
+                <th></th>
+                <th class="small">Предсказано 0</th>
+                <th class="small">Предсказано 1</th>
+              </tr>
+            </thead>
             <tbody>
               <tr>
-                <td class="text-secondary small">TN</td>
-                <td>{{ block.data.confusion_matrix.0.0 }}</td>
-                <td class="text-secondary small">FP</td>
-                <td>{{ block.data.confusion_matrix.0.1 }}</td>
+                <th class="small text-start">Факт 0</th>
+                <td>TN {{ block.data.confusion_matrix.0.0 }}</td>
+                <td>FP {{ block.data.confusion_matrix.0.1 }}</td>
               </tr>
               <tr>
-                <td class="text-secondary small">FN</td>
-                <td>{{ block.data.confusion_matrix.1.0 }}</td>
-                <td class="text-secondary small">TP</td>
-                <td>{{ block.data.confusion_matrix.1.1 }}</td>
+                <th class="small text-start">Факт 1</th>
+                <td>FN {{ block.data.confusion_matrix.1.0 }}</td>
+                <td>TP {{ block.data.confusion_matrix.1.1 }}</td>
               </tr>
             </tbody>
           </table>
