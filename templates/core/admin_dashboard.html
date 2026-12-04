@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Панель администратора{% endblock %}
+{% block breadcrumb_current %}Администрирование{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Панель администратора</h1>
+    <p class="text-secondary mb-0">Сводка по системе, пользователи, модели и обращения.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="/admin/" target="_blank" rel="noopener">
+      <i class="bi bi-gear me-1"></i>Техническая админка
+    </a>
+    <a class="btn btn-primary btn-sm" href="{% url 'ml:train' %}">
+      <i class="bi bi-play-fill me-1"></i>Обучение
+    </a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="small text-secondary">Пользователи</div>
+        <div class="fs-3 fw-semibold">{{ users_total }}</div>
+        <div class="small text-secondary">
+          админ {{ role_counts.admin|default:0 }} · аналитик {{ role_counts.analyst|default:0 }} ·
+          пользователь {{ role_counts.user|default:0 }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="small text-secondary">Документы</div>
+        <div class="fs-3 fw-semibold">{{ documents_total }}</div>
+        <div class="small text-secondary">в корпусе: {{ corpus_total }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="small text-secondary">Проверки</div>
+        <div class="fs-3 fw-semibold">{{ comparisons_total }}</div>
+        <div class="small text-secondary">
+          совпадений: {{ verdict_counts.duplicate|default:0 }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="small text-secondary">Модели</div>
+        <div class="fs-3 fw-semibold">{{ models_total }}</div>
+        <div class="small text-secondary">
+          {% if active_model %}активна: {{ active_model.name }} v{{ active_model.version }}{% else %}активной нет{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-semibold mb-0">Последние пользователи</h2>
+          <a class="small" href="/admin/accounts/user/">Все</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light"><tr><th>Логин</th><th>Роль</th><th>Регистрация</th></tr></thead>
+            <tbody>
+              {% for item in recent_users %}
+                <tr>
+                  <td class="small">{{ item.username }}</td>
+                  <td class="small">{{ item.get_role_display }}</td>
+                  <td class="small text-secondary">{{ item.date_joined|date:"d.m.Y" }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="3" class="text-center py-3 small text-secondary">Нет данных.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-semibold mb-0">Последние проверки</h2>
+          <a class="small" href="{% url 'similarity:history' %}">История</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light"><tr><th>Автор</th><th>Вердикт</th><th>Дата</th></tr></thead>
+            <tbody>
+              {% for item in recent_comparisons %}
+                <tr>
+                  <td class="small">{{ item.owner.username }}</td>
+                  <td class="small">{{ item.get_verdict_display }}</td>
+                  <td class="small text-secondary">{{ item.created_at|date:"d.m H:i" }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="3" class="text-center py-3 small text-secondary">Проверок нет.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-semibold mb-0">Обращения</h2>
+          <span class="badge text-bg-warning">новых: {{ feedback_new }}</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light"><tr><th>Тема</th><th>Автор</th><th>Статус</th></tr></thead>
+            <tbody>
+              {% for item in recent_feedback %}
+                <tr>
+                  <td class="small">{{ item.subject|truncatechars:35 }}</td>
+                  <td class="small">{{ item.name }}</td>
+                  <td class="small">{{ item.get_status_display }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="3" class="text-center py-3 small text-secondary">Обращений нет.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-3">Быстрые действия</h2>
+        <div class="list-group list-group-flush">
+          <a class="list-group-item list-group-item-action px-0" href="{% url 'ml:model_list' %}">
+            <i class="bi bi-boxes me-2"></i>Модели и метрики
+          </a>
+          <a class="list-group-item list-group-item-action px-0" href="{% url 'ml:dataset_list' %}">
+            <i class="bi bi-database me-2"></i>Наборы данных
+          </a>
+          <a class="list-group-item list-group-item-action px-0" href="{% url 'documents:list' %}">
+            <i class="bi bi-folder2-open me-2"></i>Корпус документов
+          </a>
+          <a class="list-group-item list-group-item-action px-0" href="{% url 'reports:list' %}">
+            <i class="bi bi-file-earmark-text me-2"></i>Отчёты
+          </a>
+          <a class="list-group-item list-group-item-action px-0" href="{% url 'core:feedback' %}">
+            <i class="bi bi-envelope me-2"></i>Обратная связь
+          </a>
+        </div>
+        <div class="small text-secondary mt-3">
+          Запусков обучения: {{ training_total }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
