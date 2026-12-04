@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Отчёты{% endblock %}
+{% block breadcrumb_current %}Отчёты{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Отчёты</h1>
+    <p class="text-secondary mb-0">Сформированные отчёты по результатам проверок (DOCX и XLSX).</p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'similarity:history' %}">
+    <i class="bi bi-clock-history me-1"></i>История проверок
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Отчёт</th>
+          <th>Формат</th>
+          <th>Автор</th>
+          <th>Создан</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for report in page_obj %}
+          <tr>
+            <td>
+              <div class="fw-semibold small">{{ report.title|truncatechars:80 }}</div>
+              {% if report.comparison %}
+                <a class="small" href="{% url 'similarity:result' report.comparison.pk %}">Результат проверки</a>
+              {% endif %}
+            </td>
+            <td><span class="badge text-bg-light border">{{ report.format|upper }}</span></td>
+            <td class="small">{{ report.owner.display_name }}</td>
+            <td class="small text-secondary">{{ report.created_at|date:"d.m.Y H:i" }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'reports:download' report.pk %}">
+                <i class="bi bi-download me-1"></i>Скачать
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center py-5 text-secondary">
+              <i class="bi bi-file-earmark-text fs-3 d-block mb-2"></i>
+              Отчётов пока нет. Откройте результат проверки и нажмите
+              «Скачать DOCX» или «Скачать XLSX».
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between mt-3 small text-secondary">
+  <span>Всего отчётов: {{ total }}</span>
+  {% if page_obj.has_other_pages %}
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперёд</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

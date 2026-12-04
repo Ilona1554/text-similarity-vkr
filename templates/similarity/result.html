@@ -14,6 +14,20 @@
     </div>
   </div>
   <div class="d-flex gap-2">
+    <form method="post" action="{% url 'reports:create' comparison.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="format" value="docx">
+      <button type="submit" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-file-earmark-word me-1"></i>Скачать DOCX
+      </button>
+    </form>
+    <form method="post" action="{% url 'reports:create' comparison.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="format" value="xlsx">
+      <button type="submit" class="btn btn-sm btn-outline-success">
+        <i class="bi bi-file-earmark-excel me-1"></i>Скачать XLSX
+      </button>
+    </form>
     <a class="btn btn-outline-secondary btn-sm" href="{% url 'similarity:compare' %}">
       <i class="bi bi-arrow-repeat me-1"></i>Новая проверка
     </a>

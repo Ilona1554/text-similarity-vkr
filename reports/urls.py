@@ -1,10 +1,12 @@
-"""Маршруты раздела отчётов (полная реализация — этап 5)."""
+"""Маршруты раздела отчётов."""
 from django.urls import path
 
-from core.views import stub
+from reports import views
 
 app_name = "reports"
 
 urlpatterns = [
-    path("", stub, name="list"),
+    path("", views.report_list, name="list"),
+    path("create/<int:pk>/", views.report_create, name="create"),
+    path("<int:pk>/download/", views.report_download, name="download"),
 ]
