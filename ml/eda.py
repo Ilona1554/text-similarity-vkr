@@ -1,9 +1,10 @@
 """Разведочный анализ датасета: баланс классов и распределение длин.
 
-Запуск: python -m ml.eda
+Запуск: python -m ml.eda [ru|mrpc]
 """
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -12,7 +13,7 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
 
-from ml.dataset import TextPairSplit, dataset_summary, load_mrpc
+from ml.dataset import TextPairSplit, dataset_summary, load_dataset_by_name
 from ml.plots import FIGURES_DIR
 
 COLORS = {"train": "#0d6efd", "validation": "#fd7e14", "test": "#198754"}
@@ -56,11 +57,17 @@ def plot_length_distribution(splits: dict[str, TextPairSplit], path: Path) -> Pa
 
 
 def main() -> None:
-    splits = load_mrpc()
+    parser = argparse.ArgumentParser(description="Разведочный анализ датасета")
+    parser.add_argument("dataset", nargs="?", default="ru", choices=["ru", "mrpc"])
+    args = parser.parse_args()
+
+    title, splits = load_dataset_by_name(args.dataset)
+    target = FIGURES_DIR / args.dataset
     paths = [
-        plot_class_balance(splits, FIGURES_DIR / "class_balance.png"),
-        plot_length_distribution(splits, FIGURES_DIR / "length_distribution.png"),
+        plot_class_balance(splits, target / "class_balance.png"),
+        plot_length_distribution(splits, target / "length_distribution.png"),
     ]
+    print(title)
     for row in dataset_summary(splits):
         print(
             f"{row['name']:10} пар={row['pairs']:5} "
