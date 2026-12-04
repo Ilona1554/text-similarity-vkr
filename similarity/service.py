@@ -94,6 +94,8 @@ def compare_and_save(
     left_document: Document | None = None,
     right_document: Document | None = None,
     mode: str = Comparison.Mode.PAIR,
+    probability: float | None = None,
+    model_used=None,
 ) -> Comparison:
     """Сравнить тексты и сохранить результат вместе с найденными фрагментами."""
     result = compare_texts(left_text, right_text)
@@ -109,6 +111,8 @@ def compare_and_save(
         right_text=right_text,
         scores=result.scores,
         verdict=result.verdict,
+        probability=probability,
+        model_used=model_used,
         duration_ms=result.duration_ms,
     )
 

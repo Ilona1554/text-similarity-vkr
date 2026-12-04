@@ -35,16 +35,26 @@ def compare(request):
         if form.is_valid():
             left_document = form.cleaned_data["left_document"]
             right_document = form.cleaned_data["right_document"]
+            left_text = form.cleaned_data["resolved_left_text"]
+            right_text = form.cleaned_data["resolved_right_text"]
+
+            from ml.services import predict_pair
+
+            probability, ml_model = predict_pair(left_text, right_text)
+
             comparison = compare_and_save(
                 owner=request.user,
-                left_text=form.cleaned_data["resolved_left_text"],
-                right_text=form.cleaned_data["resolved_right_text"],
+                left_text=left_text,
+                right_text=right_text,
                 left_document=left_document,
                 right_document=right_document,
+                probability=probability,
+                model_used=ml_model,
             )
+            detail = f", вероятность модели: {probability:.3f}" if probability is not None else ""
             messages.success(
                 request,
-                f"Проверка выполнена за {comparison.duration_ms} мс. "
+                f"Проверка выполнена за {comparison.duration_ms} мс{detail}. "
                 f"Найдено фрагментов: {comparison.fragments.count()}.",
             )
             return redirect("similarity:result", pk=comparison.pk)

@@ -34,6 +34,10 @@
       Итоговый косинус TF-IDF: <strong>{{ comparison.scores.cosine }}</strong> ·
       вложенность: <strong>{{ comparison.scores.containment }}</strong> ·
       найдено фрагментов: <strong>{{ fragments|length }}</strong>
+      {% if comparison.probability is not None %}
+        · вероятность модели: <strong>{{ comparison.probability|floatformat:3 }}</strong>
+        {% if comparison.model_used %}<span class="text-secondary">({{ comparison.model_used.name }} v{{ comparison.model_used.version }})</span>{% endif %}
+      {% endif %}
     </div>
   </div>
   <div class="fs-2">
