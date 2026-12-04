@@ -102,5 +102,33 @@ class ModelUploadForm(forms.Form):
     )
     file = forms.FileField(
         label="Файл модели (.pkl)",
-        widget=forms.ClearableFileInput(attrs={"class": "form-control", "accept": ".pkl,application/octet-stream"}),
+        widget=forms.ClearableFileInput(
+            attrs={"class": "form-control", "accept": ".pkl,application/octet-stream"}
+        ),
     )
+
+    def clean_file(self):
+        uploaded = self.cleaned_data["file"]
+        if not uploaded.name.lower().endswith(".pkl"):
+            raise forms.ValidationError("Ожидается файл модели в формате .pkl.")
+
+        raw = uploaded.read()
+        uploaded.seek(0)
+
+        import io
+
+        import joblib
+
+        try:
+            model = joblib.load(io.BytesIO(raw))
+        except Exception as exc:  # noqa: BLE001 - любой сбой чтения = неверный файл
+            raise forms.ValidationError(
+                "Файл не удалось прочитать как модель. Загрузите .pkl, "
+                "сохранённый этим приложением."
+            ) from exc
+
+        if not (hasattr(model, "predict_proba") or hasattr(model, "predict")):
+            raise forms.ValidationError(
+                "Объект в файле не является моделью: нет метода predict/predict_proba."
+            )
+        return uploaded
