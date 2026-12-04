@@ -4,7 +4,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from ml.dataset import TextPairSplit, read_csv, write_csv
+from ml.dataset import TextPairSplit, map_paraphraser_label, read_csv, split_holdout, write_csv
+from ml.embeddings import cosine_rows
 from ml.features import FEATURE_NAMES, feature_importance_rows, features_matrix, pair_features
 from ml.registry import load_metrics, load_model, save_metrics, save_model
 from ml.training import (
@@ -94,6 +95,43 @@ def test_csv_roundtrip(tmp_path):
     assert loaded.positive_ratio == 0.6
 
 
+def test_map_paraphraser_label_binary():
+    assert map_paraphraser_label(1) == 1
+    assert map_paraphraser_label(0) == 1
+    assert map_paraphraser_label(-1) == 0
+    assert map_paraphraser_label("0") == 1
+
+    with pytest.raises(ValueError):
+        map_paraphraser_label(7)
+
+
+def test_split_holdout_is_deterministic_and_stratified():
+    split = TextPairSplit(
+        left=[f"левое {index}" for index in range(100)],
+        right=[f"правое {index}" for index in range(100)],
+        labels=[index % 2 for index in range(100)],
+    )
+
+    train_a, validation_a = split_holdout(split, ratio=0.2, seed=42)
+    train_b, validation_b = split_holdout(split, ratio=0.2, seed=42)
+
+    assert len(validation_a) == 20
+    assert len(train_a) == 80
+    assert validation_a.left == validation_b.left
+    assert train_a.labels == train_b.labels
+    assert sum(validation_a.labels) == 10
+
+
+def test_cosine_rows_computes_dot_product():
+    left = np.array([[1.0, 0.0], [0.0, 1.0]])
+    right = np.array([[1.0, 0.0], [1.0, 0.0]])
+
+    assert np.allclose(cosine_rows(left, right), [1.0, 0.0])
+
+    with pytest.raises(ValueError):
+        cosine_rows(np.zeros((2, 2)), np.zeros((3, 2)))
+
+
 # --- обучение ---
 
 def test_train_baseline_reaches_high_accuracy_on_separable_data():
@@ -139,6 +177,31 @@ def test_compare_experiments_builds_rows():
 
     assert rows[0]["version"] == "v1"
     assert rows[0]["accuracy"] == result.metrics["accuracy"]
+
+
+def test_train_accepts_extra_feature_column():
+    train = make_split(10, 10)
+    validation = make_split(4, 4, 50)
+    test = make_split(4, 4, 90)
+
+    extra = {
+        name: np.full(len(split), 0.5, dtype=float)
+        for name, split in (("train", train), ("validation", validation), ("test", test))
+    }
+
+    result = train_baseline(
+        train,
+        validation,
+        test,
+        c_grid=(1.0,),
+        cv_folds=2,
+        extra_features=extra,
+        extra_names=("embedding_cosine",),
+    )
+
+    assert result.metrics["feature_count"] == len(FEATURE_NAMES) + 1
+    assert result.metrics["extra_features"] == ["embedding_cosine"]
+    assert any(row["feature"] == "embedding_cosine" for row in result.feature_importance)
 
 
 # --- реестр моделей ---
