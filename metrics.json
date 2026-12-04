@@ -18,6 +18,7 @@
   ],
   "model": "logistic_regression",
   "feature_count": 12,
+  "extra_features": [],
   "train_size": 7227,
   "validation_size": 723,
   "test_size": 1924,
@@ -42,5 +43,7 @@
       "accuracy": 0.7828
     }
   ],
-  "dataset": "ru"
+  "dataset": "ru",
+  "model_kind": "lexical",
+  "embedding_model": null
 }
