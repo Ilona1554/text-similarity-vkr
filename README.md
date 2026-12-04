@@ -116,6 +116,18 @@ python -m ml.eda ru                                  # графики разве
 Артефакты: `model1.pkl`, `model2.pkl`, `metrics*.json`, `docs/model_comparison.json`,
 `docs/figures/**`, `notebooks/01_eda.ipynb`, `notebooks/02_train.ipynb`.
 
+## Интерфейс: прототипы и скриншоты
+
+```bash
+python scripts/make_wireframes.py     # 18 SVG-прототипов → docs/mockups/
+python scripts/capture_screens.py     # 96 снимков → docs/screens/ (нужен запущенный сервер)
+python scripts/make_audit_report.py   # отчёт → docs/interface_audit.md
+```
+
+Для скриншотов нужен Playwright: `pip install playwright` и `playwright install chromium firefox`.
+
+Галереи: `docs/mockups/index.html`, `docs/screens/index.html`.
+
 ## Полезные команды
 
 ```bash
@@ -149,8 +161,8 @@ pytest                                # тесты
 | 3 | Метрики схожести, подсветка фрагментов | готово |
 | 4 | Данные, обучение модели, метрики качества | готово |
 | 5 | Сценарии, API, экспорт отчётов | готово |
-| 6 | Интерфейс: 14 страниц, адаптив | в работе |
-| 7 | Тестирование: 4 метода, тест-план, баг-репорты | план |
+| 6 | Интерфейс: 14 страниц, адаптив | готово |
+| 7 | Тестирование: 4 метода, тест-план, баг-репорты | в работе |
 | 8 | Развёртывание, планы интеграции и поддержки | план |
 | 9 | Отчёт по практике | план |
 
