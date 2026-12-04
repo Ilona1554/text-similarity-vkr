@@ -12,10 +12,6 @@ PUBLIC_PAGES = [
     HOME,
     HELP,
     FEEDBACK,
-    reverse("ml:dataset_upload"),
-    reverse("ml:train"),
-    reverse("ml:model_list"),
-    reverse("ml:metrics"),
 ]
 
 
