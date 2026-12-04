@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Доступ запрещён{% endblock %}
+{% block breadcrumb_current %}Доступ запрещён{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4 p-lg-5 text-center">
+    <div class="display-5 text-warning mb-3"><i class="bi bi-shield-lock"></i></div>
+    <h1 class="h4 fw-semibold mb-2">Недостаточно прав</h1>
+    <p class="text-secondary mb-4">
+      Раздел доступен другой роли. Если доступ необходим, обратитесь к администратору системы.
+    </p>
+    <div class="d-flex justify-content-center gap-2">
+      <a class="btn btn-primary" href="{% url 'core:home' %}">На главную</a>
+      <a class="btn btn-outline-secondary" href="{% url 'core:help' %}">Справка</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
