@@ -78,3 +78,20 @@ def test_normalized_scores_scale_to_unit_range():
     assert normalized_scores([0, 5, 10]) == [0.0, 0.5, 1.0]
     assert normalized_scores([0, 0]) == [0.0, 0.0]
     assert normalized_scores([]) == []
+
+
+def test_sequence_ratio_uses_prefix_for_long_texts():
+    """Регрессия B-02: на длинных текстах сравнивается префикс, а не весь текст."""
+    base = "слово " * 1500  # ~9000 символов
+    left = base + "совершенно другой конец"
+    right = base + "иное завершение"
+
+    assert sequence_ratio(left, right) == 1.0
+
+
+def test_levenshtein_ratio_uses_prefix_for_long_texts():
+    base = "символ " * 4000  # ~28000 символов
+    left = base + "конец один"
+    right = base + "конец два"
+
+    assert levenshtein_ratio(left, right) == 1.0

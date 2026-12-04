@@ -16,6 +16,10 @@ MIN_TOKENS = 6
 GAP_TOKENS = 2
 MAX_FRAGMENTS = 20
 
+# SequenceMatcher по токенам тоже квадратичный: на очень больших документах
+# поиск фрагментов ограничивается началом текста.
+MAX_TOKENS_FOR_MATCH = 8_000
+
 
 @dataclass(frozen=True)
 class Token:
@@ -62,8 +66,8 @@ def find_matching_fragments(
     max_fragments: int = MAX_FRAGMENTS,
 ) -> list[dict]:
     """Найти общие фрагменты и вернуть их с символьными позициями и схожестью."""
-    left_tokens = tokenize_with_spans(left)
-    right_tokens = tokenize_with_spans(right)
+    left_tokens = tokenize_with_spans(left)[:MAX_TOKENS_FOR_MATCH]
+    right_tokens = tokenize_with_spans(right)[:MAX_TOKENS_FOR_MATCH]
     if not left_tokens or not right_tokens:
         return []
 

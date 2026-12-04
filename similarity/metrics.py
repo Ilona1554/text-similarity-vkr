@@ -18,6 +18,11 @@ from similarity.textproc import normalize_text, tokenize
 
 DEFAULT_SHINGLE_SIZE = 3
 
+# Ограничения для квадратичных метрик: на длинных текстах они растут как O(n²).
+# Косинус, шинглы и пересечение токенов считаются по всему тексту — они линейны.
+SEQUENCE_LIMIT = 5_000
+LEVENSHTEIN_LIMIT = 20_000
+
 
 def _words(text: str) -> list[str]:
     """Нормализованные токены для сравнения."""
@@ -103,18 +108,28 @@ def containment_max(left: str, right: str, *, size: int = DEFAULT_SHINGLE_SIZE) 
 
 
 def levenshtein_ratio(left: str, right: str) -> float:
-    """Нормированная схожесть по Левенштейну (0…1), rapidfuzz."""
-    first, second = normalize_text(left), normalize_text(right)
+    """Нормированная схожесть по Левенштейну (0…1), rapidfuzz.
+
+    Для текстов длиннее LEVENSHTEIN_LIMIT сравнивается начало строки:
+    полное расстояние на сотнях тысяч символов неприемлемо по времени.
+    """
+    first = normalize_text(left)[:LEVENSHTEIN_LIMIT]
+    second = normalize_text(right)[:LEVENSHTEIN_LIMIT]
     if not first and not second:
         return 0.0
     return round(fuzz.ratio(first, second) / 100, 4)
 
 
 def sequence_ratio(left: str, right: str) -> float:
-    """Коэффициент SequenceMatcher (Ratcliff/Obershelp) по нормализованному тексту."""
+    """Коэффициент SequenceMatcher (Ratcliff/Obershelp) по нормализованному тексту.
+
+    Алгоритм квадратичный, поэтому на длинных текстах используется префикс
+    длиной SEQUENCE_LIMIT символов (ограничение зафиксировано в отчёте).
+    """
     from difflib import SequenceMatcher
 
-    first, second = normalize_text(left), normalize_text(right)
+    first = normalize_text(left)[:SEQUENCE_LIMIT]
+    second = normalize_text(right)[:SEQUENCE_LIMIT]
     if not first and not second:
         return 0.0
     return round(SequenceMatcher(None, first, second, autojunk=False).ratio(), 4)
