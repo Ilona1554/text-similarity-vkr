@@ -1,26 +1,39 @@
-"""Подготовка набора данных MRPC: скачивание и сохранение в репозиторий."""
-from django.core.management.base import BaseCommand
+"""Подготовка наборов данных: ParaPhraser (RU) и MRPC (EN)."""
+from pathlib import Path
 
-from ml.dataset import DEFAULT_DATA_DIR, dataset_summary, load_mrpc
+from django.core.management.base import BaseCommand, CommandError
+
+from ml.dataset import (
+    DEFAULT_DATA_DIR,
+    DEFAULT_RU_DIR,
+    dataset_summary,
+    download_mrpc,
+    download_ru_paraphraser,
+)
 
 
 class Command(BaseCommand):
-    help = "Скачивает MRPC и сохраняет train/validation/test в data/mrpc/*.csv"
+    help = "Скачивает датасет и сохраняет train/validation/test в data/ (CSV)"
 
     def add_arguments(self, parser):
         parser.add_argument(
-            "--data-dir",
-            default=str(DEFAULT_DATA_DIR),
-            help="Каталог для CSV (по умолчанию data/mrpc)",
+            "--dataset",
+            choices=["ru", "mrpc", "all"],
+            default="ru",
+            help="ru — ParaPhraser (основной), mrpc — английский, all — оба",
         )
 
     def handle(self, *args, **options):
-        from pathlib import Path
+        choice = options["dataset"]
 
-        target = Path(options["data_dir"])
-        self.stdout.write(f"Каталог данных: {target}")
+        if choice in ("ru", "all"):
+            self._report("ParaPhraser (RU)", DEFAULT_RU_DIR, download_ru_paraphraser())
+        if choice in ("mrpc", "all"):
+            self._report("MRPC (EN)", DEFAULT_DATA_DIR, download_mrpc())
 
-        splits = load_mrpc(target)
+    def _report(self, title: str, target: Path, splits: dict) -> None:
+        self.stdout.write(self.style.MIGRATE_HEADING(f"\n{title}"))
+        self.stdout.write(f"Каталог: {target}")
 
         for row in dataset_summary(splits):
             self.stdout.write(
@@ -30,4 +43,6 @@ class Command(BaseCommand):
             )
 
         total = sum(len(split) for split in splits.values())
-        self.stdout.write(self.style.SUCCESS(f"Готово. Всего пар: {total}. Файлы сохранены в {target}."))
+        if total == 0:
+            raise CommandError(f"{title}: не удалось подготовить данные")
+        self.stdout.write(self.style.SUCCESS(f"  всего пар: {total}"))
