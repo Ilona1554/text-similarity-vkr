@@ -1,0 +1,30 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0
+django: version: 5.1.15, settings: config.settings (from ini)
+rootdir: D:\amirj\python_projects\Ilona_univer\╨┐╤А╨╡╨┤╨┤╨╕╨┐╨╗╨╛╨╝\textsim
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, django-4.14.0
+collected 151 items
+
+tests\acceptance\test_negative.py ........                               [  5%]
+tests\acceptance\test_positive.py .......                                [  9%]
+tests\acceptance\test_smoke.py .....                                     [ 13%]
+tests\acceptance\test_ui.py .......                                      [ 17%]
+tests\test_documents_views.py ......                                     [ 21%]
+tests\test_ingestion.py ..........                                       [ 28%]
+tests\test_ml_views.py ................                                  [ 39%]
+tests\test_pages.py ........                                             [ 44%]
+tests\test_reports_api.py ..............                                 [ 53%]
+tests\test_service.py ...                                                [ 55%]
+tests\test_similarity_views.py .........                                 [ 61%]
+tests\acceptance\test_smoke.py .                                         [ 62%]
+tests\test_extraction.py ........                                        [ 67%]
+tests\test_ingestion.py .                                                [ 68%]
+tests\test_matching.py ........                                          [ 73%]
+tests\test_metrics.py .........                                          [ 79%]
+tests\test_ml.py .................                                       [ 90%]
+tests\test_service.py ...                                                [ 92%]
+tests\test_textproc.py ...........                                       [100%]
+
+============================ 151 passed in 37.77s =============================
