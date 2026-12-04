@@ -12,6 +12,7 @@ urlpatterns = [
     path("similarity/", include("similarity.urls")),
     path("ml/", include("ml.urls")),
     path("reports/", include("reports.urls")),
+    path("api/", include("similarity.api_urls")),
 ]
 
 if settings.DEBUG:
