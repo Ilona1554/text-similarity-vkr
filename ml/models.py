@@ -12,6 +12,13 @@ class Dataset(models.Model):
         URL = "url", "Внешний источник по ссылке"
 
     name = models.CharField("Название", max_length=255, unique=True)
+    slug = models.CharField(
+        "Код встроенного набора",
+        max_length=32,
+        blank=True,
+        db_index=True,
+        help_text="ru / mrpc для встроенных наборов; пусто для загруженных",
+    )
     description = models.TextField("Описание", blank=True)
     source = models.CharField("Источник", max_length=16, choices=Source.choices, default=Source.BUILTIN)
     source_url = models.URLField("Ссылка на источник", blank=True)
