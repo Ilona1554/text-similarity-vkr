@@ -131,6 +131,18 @@ def _train_worker(run_id: int) -> None:
             f"Accuracy={result.metrics['accuracy']:.4f}, F1={result.metrics['f1']:.4f}, "
             f"ROC-AUC={result.metrics['roc_auc']:.4f}\nМодель: {ROOT_MODEL_FILES[kind]}"
         )
+
+        # Построчные метрики — для сравнения версий и графиков в админке
+        from ml.models import Metric
+
+        Metric.objects.filter(training_run=run).delete()
+        Metric.objects.bulk_create(
+            [
+                Metric(training_run=run, name=name, value=float(value))
+                for name, value in result.metrics.items()
+                if isinstance(value, (int, float)) and not isinstance(value, bool)
+            ]
+        )
     except Exception as exc:  # noqa: BLE001 - статус и лог для пользователя
         run.status = TrainingRun.Status.FAILED
         run.log += f"\nОшибка: {exc}\n{traceback.format_exc(limit=3)}"

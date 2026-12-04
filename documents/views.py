@@ -55,6 +55,9 @@ def document_upload(request):
             except ValidationError as exc:
                 form.add_error(None, exc)
             else:
+                from core.audit import log_action
+
+                log_action(request, "document.upload", obj=document)
                 messages.success(
                     request,
                     f"Документ «{document.title}» загружен: "

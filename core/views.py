@@ -54,7 +54,7 @@ def health(request):
 def admin_dashboard(request):
     """Панель администратора: сводка по системе и последние действия."""
     from accounts.models import User
-    from core.models import Feedback
+    from core.models import AuditLog, Feedback
     from documents.models import Document
     from ml.models import MLModel, TrainingRun
     from similarity.models import Comparison
@@ -79,6 +79,7 @@ def admin_dashboard(request):
         "recent_users": User.objects.order_by("-date_joined")[:5],
         "recent_comparisons": Comparison.objects.select_related("owner").order_by("-created_at")[:6],
         "recent_feedback": Feedback.objects.order_by("-created_at")[:5],
+        "recent_audit": AuditLog.objects.select_related("user").order_by("-created_at")[:6],
     }
     return render(request, "core/admin_dashboard.html", context)
 

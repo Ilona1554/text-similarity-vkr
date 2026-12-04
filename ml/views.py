@@ -71,6 +71,14 @@ def train(request):
                 created_by=request.user,
             )
             start_training(run)
+            from core.audit import log_action
+
+            log_action(
+                request,
+                "training.start",
+                obj=run,
+                details={"model_kind": run.params.get("model_kind")},
+            )
             messages.info(
                 request,
                 f"Обучение #{run.pk} запущено в фоне. Страница обновится автоматически.",
@@ -132,6 +140,9 @@ def model_activate(request, pk: int):
     model = get_object_or_404(MLModel, pk=pk)
     model.is_active = True
     model.save()
+    from core.audit import log_action
+
+    log_action(request, "model.activate", obj=model)
     messages.success(request, f"Активная модель: {model.name} v{model.version}.")
     return redirect("ml:model_list")
 

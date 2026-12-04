@@ -54,6 +54,9 @@ def report_create(request, pk: int):
         return redirect("similarity:result", pk=comparison.pk)
 
     messages.success(request, f"Отчёт сформирован: {report.title} ({fmt.upper()}).")
+    from core.audit import log_action
+
+    log_action(request, "report.create", obj=report, details={"format": fmt})
     return redirect("reports:list")
 
 
