@@ -1,45 +1,46 @@
 {
-  "accuracy": 0.7571,
-  "precision": 0.783,
-  "recall": 0.8779,
-  "f1": 0.8278,
-  "roc_auc": 0.8121,
-  "threshold": 0.31,
-  "support": 1725,
+  "accuracy": 0.7089,
+  "precision": 0.6984,
+  "recall": 0.9045,
+  "f1": 0.7882,
+  "roc_auc": 0.8084,
+  "threshold": 0.3,
+  "support": 1924,
   "confusion_matrix": [
     [
-      299,
-      279
+      322,
+      450
     ],
     [
-      140,
-      1007
+      110,
+      1042
     ]
   ],
   "model": "logistic_regression",
   "feature_count": 12,
-  "train_size": 4076,
-  "validation_size": 408,
-  "test_size": 1725,
-  "cv_mean": 0.7116,
-  "cv_std": 0.0091,
+  "train_size": 7227,
+  "validation_size": 723,
+  "test_size": 1924,
+  "cv_mean": 0.7703,
+  "cv_std": 0.017,
   "cv_folds": 5,
   "c_value": 0.1,
   "param_search": [
     {
       "C": 0.1,
-      "f1": 0.8467,
-      "accuracy": 0.7745
+      "f1": 0.8471,
+      "accuracy": 0.7842
     },
     {
       "C": 1.0,
-      "f1": 0.8463,
-      "accuracy": 0.7721
+      "f1": 0.8468,
+      "accuracy": 0.7842
     },
     {
       "C": 10.0,
-      "f1": 0.8463,
-      "accuracy": 0.7721
+      "f1": 0.8456,
+      "accuracy": 0.7828
     }
-  ]
+  ],
+  "dataset": "ru"
 }

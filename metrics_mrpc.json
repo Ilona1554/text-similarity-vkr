@@ -1,0 +1,49 @@
+{
+  "accuracy": 0.7571,
+  "precision": 0.783,
+  "recall": 0.8779,
+  "f1": 0.8278,
+  "roc_auc": 0.8121,
+  "threshold": 0.31,
+  "support": 1725,
+  "confusion_matrix": [
+    [
+      299,
+      279
+    ],
+    [
+      140,
+      1007
+    ]
+  ],
+  "model": "logistic_regression",
+  "feature_count": 12,
+  "extra_features": [],
+  "train_size": 4076,
+  "validation_size": 408,
+  "test_size": 1725,
+  "cv_mean": 0.7116,
+  "cv_std": 0.0091,
+  "cv_folds": 5,
+  "c_value": 0.1,
+  "param_search": [
+    {
+      "C": 0.1,
+      "f1": 0.8467,
+      "accuracy": 0.7745
+    },
+    {
+      "C": 1.0,
+      "f1": 0.8463,
+      "accuracy": 0.7721
+    },
+    {
+      "C": 10.0,
+      "f1": 0.8463,
+      "accuracy": 0.7721
+    }
+  ],
+  "dataset": "mrpc",
+  "model_kind": "lexical",
+  "embedding_model": null
+}

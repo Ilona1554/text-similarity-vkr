@@ -1,0 +1,61 @@
+{
+  "features": [
+    {
+      "feature": "embedding_cosine",
+      "coefficient": 2.2146
+    },
+    {
+      "feature": "cosine_char",
+      "coefficient": 0.4943
+    },
+    {
+      "feature": "dice_3",
+      "coefficient": -0.2722
+    },
+    {
+      "feature": "cosine_combined",
+      "coefficient": 0.239
+    },
+    {
+      "feature": "shared_tokens_ratio",
+      "coefficient": 0.1746
+    },
+    {
+      "feature": "jaccard_3",
+      "coefficient": -0.1188
+    },
+    {
+      "feature": "cosine_word",
+      "coefficient": -0.0802
+    },
+    {
+      "feature": "containment",
+      "coefficient": 0.0692
+    },
+    {
+      "feature": "token_overlap",
+      "coefficient": 0.0472
+    },
+    {
+      "feature": "levenshtein",
+      "coefficient": -0.0389
+    },
+    {
+      "feature": "sequence",
+      "coefficient": 0.0213
+    },
+    {
+      "feature": "length_ratio",
+      "coefficient": 0.0112
+    },
+    {
+      "feature": "length_diff_rel",
+      "coefficient": -0.0112
+    }
+  ],
+  "params": {
+    "C": 0.1,
+    "threshold": 0.34,
+    "cv_folds": 5
+  }
+}

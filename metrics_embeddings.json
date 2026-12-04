@@ -1,0 +1,51 @@
+{
+  "accuracy": 0.7698,
+  "precision": 0.764,
+  "recall": 0.8906,
+  "f1": 0.8224,
+  "roc_auc": 0.8605,
+  "threshold": 0.34,
+  "support": 1924,
+  "confusion_matrix": [
+    [
+      455,
+      317
+    ],
+    [
+      126,
+      1026
+    ]
+  ],
+  "model": "logistic_regression",
+  "feature_count": 13,
+  "extra_features": [
+    "embedding_cosine"
+  ],
+  "train_size": 7227,
+  "validation_size": 723,
+  "test_size": 1924,
+  "cv_mean": 0.8204,
+  "cv_std": 0.0135,
+  "cv_folds": 5,
+  "c_value": 0.1,
+  "param_search": [
+    {
+      "C": 0.1,
+      "f1": 0.886,
+      "accuracy": 0.8437
+    },
+    {
+      "C": 1.0,
+      "f1": 0.884,
+      "accuracy": 0.8409
+    },
+    {
+      "C": 10.0,
+      "f1": 0.8842,
+      "accuracy": 0.8409
+    }
+  ],
+  "dataset": "ru",
+  "model_kind": "embeddings",
+  "embedding_model": "cointegrated/rubert-tiny2"
+}
