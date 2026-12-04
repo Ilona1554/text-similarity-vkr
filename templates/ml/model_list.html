@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Модели{% endblock %}
+{% block breadcrumb_current %}Модели{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Модели</h1>
+    <p class="text-secondary mb-0">
+      Активная модель используется при проверке пар текстов.
+    </p>
+  </div>
+  {% if can_train %}
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'ml:model_upload' %}">
+        <i class="bi bi-file-earmark-arrow-up me-1"></i>Загрузить из файла
+      </a>
+      <a class="btn btn-primary btn-sm" href="{% url 'ml:train' %}">
+        <i class="bi bi-play-fill me-1"></i>Обучить
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% if active_model %}
+  <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <strong>Активная модель:</strong> {{ active_model.name }} v{{ active_model.version }}
+      <span class="text-secondary small ms-2">{{ active_model.get_kind_display }}</span>
+    </div>
+    <div class="small">
+      Accuracy: <strong>{{ active_model.metrics.accuracy|default:"—" }}</strong> ·
+      F1: <strong>{{ active_model.metrics.f1|default:"—" }}</strong>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-secondary small">
+    Активная модель не выбрана — проверки выполняются только по лексическим метрикам.
+  </div>
+{% endif %}
+
+<div class="row g-3">
+  {% for model in models %}
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <div class="fw-semibold">{{ model.name }} <span class="text-secondary">v{{ model.version }}</span></div>
+              <div class="small text-secondary">{{ model.get_kind_display }}</div>
+            </div>
+            {% if model.is_active %}
+              <span class="badge text-bg-success">активна</span>
+            {% endif %}
+          </div>
+
+          <dl class="row small mb-3">
+            <dt class="col-5">Accuracy</dt><dd class="col-7">{{ model.metrics.accuracy|default:"—" }}</dd>
+            <dt class="col-5">F1</dt><dd class="col-7">{{ model.metrics.f1|default:"—" }}</dd>
+            <dt class="col-5">ROC-AUC</dt><dd class="col-7">{{ model.metrics.roc_auc|default:"—" }}</dd>
+            <dt class="col-5">Порог</dt><dd class="col-7">{{ model.threshold }}</dd>
+            <dt class="col-5">Признаков</dt><dd class="col-7">{{ model.metrics.feature_count|default:"—" }}</dd>
+            <dt class="col-5">Обучена</dt>
+            <dd class="col-7">{{ model.trained_at|date:"d.m.Y H:i"|default:"загружена" }}</dd>
+          </dl>
+
+          <div class="d-flex gap-2">
+            {% if model.file %}
+              <a class="btn btn-sm btn-outline-secondary" href="{{ model.file.url }}">Скачать файл</a>
+            {% endif %}
+            {% if can_train and not model.is_active %}
+              <form method="post" action="{% url 'ml:model_activate' model.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-primary">Сделать активной</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center py-5 text-secondary">
+          <i class="bi bi-boxes fs-3 d-block mb-2"></i>
+          Моделей пока нет.
+          {% if can_train %}<a href="{% url 'ml:train' %}">Запустите обучение</a>.{% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

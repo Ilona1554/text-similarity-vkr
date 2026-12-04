@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Обучение модели{% endblock %}
+{% block breadcrumb_current %}Обучение модели{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Обучение модели</h1>
+    <p class="text-secondary mb-0">
+      Запуск обучения в фоне: модель сохраняется в файл, метрики — в журнал и в корень проекта.
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'ml:model_list' %}">
+    <i class="bi bi-boxes me-1"></i>Модели
+  </a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-3">Параметры обучения</h2>
+
+        {% if not form.fields.dataset.queryset %}
+          <div class="alert alert-warning small">
+            Нет активных наборов данных. Сначала
+            <a href="{% url 'ml:dataset_list' %}">подготовьте или загрузите набор</a>.
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.dataset.id_for_label }}">{{ form.dataset.label }}</label>
+            {{ form.dataset }}
+            {% for error in form.dataset.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="{{ form.model_kind.id_for_label }}">{{ form.model_kind.label }}</label>
+            {{ form.model_kind }}
+            {% for error in form.model_kind.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-play-fill me-1"></i>Запустить обучение
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="alert alert-light border small mt-3 mb-0">
+      Обучение меняет модель для всех пользователей, поэтому доступно только администратору.
+      Результат сохраняется как <code>model1.pkl</code> (лексическая) или
+      <code>model2.pkl</code> (с эмбеддингами).
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 fw-semibold mb-3">Последние запуски</h2>
+
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr><th>#</th><th>Набор</th><th>Тип</th><th>Статус</th><th class="text-end">Accuracy</th><th>Время</th></tr>
+            </thead>
+            <tbody>
+              {% for run in runs %}
+                <tr>
+                  <td>{{ run.pk }}</td>
+                  <td class="small">{{ run.dataset.name }}</td>
+                  <td class="small">{{ run.params.model_kind|default:"—" }}</td>
+                  <td>
+                    {% if run.status == "done" %}
+                      <span class="badge text-bg-success">завершено</span>
+                    {% elif run.status == "running" %}
+                      <span class="badge text-bg-warning">выполняется</span>
+                    {% elif run.status == "failed" %}
+                      <span class="badge text-bg-danger">ошибка</span>
+                    {% else %}
+                      <span class="badge text-bg-secondary">ожидает</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end small">{{ run.metrics.accuracy|default:"—" }}</td>
+                  <td class="small text-secondary">{{ run.started_at|date:"d.m H:i" }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="6" class="text-center py-4 text-secondary">Запусков ещё не было.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        {% if active_run %}
+          <hr>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="spinner-border spinner-border-sm text-warning" role="status"></div>
+            <span class="small">Обучение #{{ active_run.pk }}:</span>
+            <span class="badge text-bg-warning" id="run-status">{{ active_run.get_status_display }}</span>
+          </div>
+          <pre class="small bg-body-tertiary border rounded p-2 mb-0" id="run-log"
+               style="max-height: 180px; overflow:auto; white-space: pre-wrap;">{{ active_run.log }}</pre>
+
+          <script>
+            const statusUrl = "{% url 'ml:run_status' active_run.pk %}";
+            async function pollRun() {
+              try {
+                const response = await fetch(statusUrl, {headers: {"X-Requested-With": "XMLHttpRequest"}});
+                const data = await response.json();
+                document.getElementById("run-status").textContent = data.status_display;
+                document.getElementById("run-log").textContent = data.log;
+                if (data.status === "done" || data.status === "failed") {
+                  setTimeout(() => window.location.reload(), 1000);
+                  return;
+                }
+              } catch (error) { /* повторим на следующем шаге */ }
+              setTimeout(pollRun, 3000);
+            }
+            pollRun();
+          </script>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

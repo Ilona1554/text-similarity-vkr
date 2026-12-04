@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Метрики качества{% endblock %}
+{% block breadcrumb_current %}Метрики качества{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Метрики качества</h1>
+    <p class="text-secondary mb-0">Результаты обученных версий модели и их сравнение.</p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'ml:model_list' %}">
+    <i class="bi bi-boxes me-1"></i>Модели
+  </a>
+</div>
+
+{% if comparison %}
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="h6 fw-semibold mb-3">Сравнение версий</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Версия</th>
+              <th class="text-end">Accuracy</th>
+              <th class="text-end">Precision</th>
+              <th class="text-end">Recall</th>
+              <th class="text-end">F1</th>
+              <th class="text-end">ROC-AUC</th>
+              <th class="text-end">CV</th>
+              <th class="text-end">Признаков</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in comparison %}
+              <tr>
+                <td class="small">{{ row.version }}</td>
+                <td class="text-end fw-semibold">{{ row.accuracy|floatformat:4 }}</td>
+                <td class="text-end">{{ row.precision|floatformat:4 }}</td>
+                <td class="text-end">{{ row.recall|floatformat:4 }}</td>
+                <td class="text-end">{{ row.f1|floatformat:4 }}</td>
+                <td class="text-end">{{ row.roc_auc|floatformat:4 }}</td>
+                <td class="text-end">{{ row.cv_mean|floatformat:4 }}</td>
+                <td class="text-end">{{ row.feature_count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<div class="row g-3">
+  {% for block in blocks %}
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 fw-semibold mb-1">{{ block.title }}</h2>
+          <div class="small text-secondary mb-3"><code>{{ block.filename }}</code></div>
+
+          <dl class="row small mb-3">
+            <dt class="col-6">Accuracy</dt><dd class="col-6">{{ block.data.accuracy|floatformat:4 }}</dd>
+            <dt class="col-6">Precision</dt><dd class="col-6">{{ block.data.precision|floatformat:4 }}</dd>
+            <dt class="col-6">Recall</dt><dd class="col-6">{{ block.data.recall|floatformat:4 }}</dd>
+            <dt class="col-6">F1</dt><dd class="col-6">{{ block.data.f1|floatformat:4 }}</dd>
+            <dt class="col-6">ROC-AUC</dt><dd class="col-6">{{ block.data.roc_auc|floatformat:4 }}</dd>
+            <dt class="col-6">Порог</dt><dd class="col-6">{{ block.data.threshold|floatformat:2 }}</dd>
+            <dt class="col-6">CV</dt>
+            <dd class="col-6">{{ block.data.cv_mean|floatformat:4 }} ± {{ block.data.cv_std|floatformat:4 }}</dd>
+            <dt class="col-6">Тест</dt><dd class="col-6">{{ block.data.test_size }} пар</dd>
+          </dl>
+
+          <div class="small text-secondary">Матрица ошибок</div>
+          <table class="table table-bordered table-sm text-center mb-0" style="max-width: 240px;">
+            <tbody>
+              <tr>
+                <td class="text-secondary small">TN</td>
+                <td>{{ block.data.confusion_matrix.0.0 }}</td>
+                <td class="text-secondary small">FP</td>
+                <td>{{ block.data.confusion_matrix.0.1 }}</td>
+              </tr>
+              <tr>
+                <td class="text-secondary small">FN</td>
+                <td>{{ block.data.confusion_matrix.1.0 }}</td>
+                <td class="text-secondary small">TP</td>
+                <td>{{ block.data.confusion_matrix.1.1 }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-secondary">
+        Метрики не найдены. Обучите модель: <code>python main.py train_model</code>.
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

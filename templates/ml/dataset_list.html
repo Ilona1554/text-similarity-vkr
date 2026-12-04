@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Данные для обучения{% endblock %}
+{% block breadcrumb_current %}Данные для обучения{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-semibold mb-1">Данные для обучения</h1>
+    <p class="text-secondary mb-0">
+      Наборы пар текстов с метками. Встроенные наборы хранятся в репозитории,
+      свои можно загрузить в CSV.
+    </p>
+  </div>
+  {% if can_manage %}
+    <a class="btn btn-primary" href="{% url 'ml:dataset_upload' %}">
+      <i class="bi bi-upload me-1"></i>Загрузить набор
+    </a>
+  {% endif %}
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Название</th>
+          <th>Источник</th>
+          <th class="text-end">Пар</th>
+          <th class="text-end">Доля пересказов</th>
+          <th>Активен</th>
+          <th>Создан</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for dataset in datasets %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ dataset.name }}</div>
+              <div class="small text-secondary">{{ dataset.description|default:""|truncatechars:100 }}</div>
+            </td>
+            <td>
+              <span class="badge text-bg-light border">{{ dataset.get_source_display }}</span>
+              {% if dataset.slug %}<code class="small ms-1">{{ dataset.slug }}</code>{% endif %}
+            </td>
+            <td class="text-end">{{ dataset.rows|default:"—" }}</td>
+            <td class="text-end">
+              {{ dataset.positive_ratio|default_if_none:"—" }}
+            </td>
+            <td>
+              {% if dataset.is_active %}
+                <span class="badge text-bg-success">да</span>
+              {% else %}
+                <span class="badge text-bg-light border">нет</span>
+              {% endif %}
+            </td>
+            <td class="small text-secondary">{{ dataset.created_at|date:"d.m.Y H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-5 text-secondary">
+              <i class="bi bi-database fs-3 d-block mb-2"></i>
+              Наборов нет. Подготовьте встроенные:
+              <code>python main.py prepare_data --dataset all</code>
+              {% if can_manage %}или <a href="{% url 'ml:dataset_upload' %}">загрузите CSV</a>.{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="alert alert-light border mt-3 small mb-0">
+  <strong>Формат своего набора:</strong> CSV с колонками <code>text1</code>, <code>text2</code>,
+  <code>label</code> (1 — пересказ, 0 — нет), не менее 30 строк, кодировка UTF-8.
+  Из загруженного набора автоматически формируются train / validation / test.
+</div>
+{% endblock %}

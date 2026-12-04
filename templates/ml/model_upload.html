@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка модели{% endblock %}
+{% block breadcrumb_current %}Загрузка модели{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-semibold mb-1">Загрузка модели из файла</h1>
+        <p class="text-secondary small mb-4">
+          Подойдёт файл, сохранённый этим приложением (<code>.pkl</code>):
+          пайплайн «масштабирование + классификатор».
+        </p>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+            {{ form.name }}
+            {% for error in form.name.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.kind.id_for_label }}">{{ form.kind.label }}</label>
+            {{ form.kind }}
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="{{ form.file.id_for_label }}">{{ form.file.label }}</label>
+            {{ form.file }}
+            {% for error in form.file.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-upload me-1"></i>Загрузить
+            </button>
+            <a class="btn btn-outline-secondary" href="{% url 'ml:model_list' %}">Отмена</a>
+          </div>
+        </form>
+
+        <div class="alert alert-light border small mt-4 mb-0">
+          После загрузки модель появится в списке. Активируйте её, чтобы она использовалась
+          при проверках. Для DL-модели тип должен быть «DL (эмбеддинги + классификатор)».
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
