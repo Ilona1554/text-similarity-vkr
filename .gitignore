@@ -32,3 +32,6 @@ desktop.ini
 
 # РќРѕСѓС‚Р±СѓРєРё
 .ipynb_checkpoints/
+
+# Кэш эмбеддингов (пересчитывается автоматически)
+data/embeddings/

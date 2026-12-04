@@ -94,29 +94,27 @@ main.py            точка входа
 
 ## Машинное обучение
 
-Датасет: **MRPC** (пары пересказов, GLUE) — 3 668 пар train, 408 validation, 1 725 test.
-Данные лежат в `data/mrpc/*.csv` (в репозитории, требование п. 10).
+**Основной датасет — ParaPhraser (RU)**: русские новостные заголовки, 6 504 / 723 / 1 924 пар.
+Бинарная разметка: 1 и 0 — «пересказ / близкий пересказ», −1 — «не пересказ».
+**Дополнительно — MRPC (EN)** как кросс-языковая проверка. Данные лежат в `data/` (в репозитории).
 
 ```bash
-python main.py prepare_data     # скачать MRPC и сохранить CSV (нужен интернет)
-python main.py train_model      # обучить baseline, сохранить model1.pkl и metrics.json
-python -m ml.eda                # графики разведочного анализа
-pytest tests/test_ml.py         # тесты ML-части
+python main.py prepare_data --dataset ru             # скачать и сохранить CSV
+python main.py train_model                           # v1: model1.pkl + metrics.json
+python main.py train_model --model-kind embeddings   # v2: model2.pkl + metrics_embeddings.json
+python main.py train_model --dataset mrpc            # контроль на английском
+python main.py model_report                          # сводная таблица версий
+python -m ml.eda ru                                  # графики разведочного анализа
 ```
 
-Baseline: 12 признаков пары → стандартизация → логистическая регрессия.
+| Версия | Accuracy | F1 | ROC-AUC | CV |
+|---|---|---|---|---|
+| v1 — лексические признаки (RU) | 0,7089 | 0,7882 | 0,8084 | 0,7703 |
+| v2 — + эмбеддинги `rubert-tiny2` (RU) | **0,7698** | 0,8224 | 0,8605 | 0,8204 |
+| контроль — лексические (EN, MRPC) | 0,7571 | 0,8278 | 0,8121 | 0,7116 |
 
-| Метрика | Значение |
-|---|---|
-| Accuracy | **0.7571** |
-| Precision | 0.7830 |
-| Recall | 0.8779 |
-| F1 | 0.8278 |
-| ROC-AUC | 0.8121 |
-| CV (5 фолдов) | 0.7116 ± 0.0091 |
-
-Артефакты: `model1.pkl`, `metrics.json`, `docs/figures/*.png`,
-`notebooks/01_eda.ipynb`, `notebooks/02_train.ipynb`.
+Артефакты: `model1.pkl`, `model2.pkl`, `metrics*.json`, `docs/model_comparison.json`,
+`docs/figures/**`, `notebooks/01_eda.ipynb`, `notebooks/02_train.ipynb`.
 
 ## Полезные команды
 
