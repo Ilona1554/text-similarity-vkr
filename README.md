@@ -5,7 +5,7 @@
 по направлению **09.03.03 «Прикладная информатика»**, профиль «Искусственный интеллект
 и анализ данных».
 
-## Возможности (целевые)
+## Возможности
 
 - загрузка документов TXT / DOCX / PDF и извлечение текста;
 - попарное сравнение текстов: косинус TF-IDF, Jaccard и Dice по шинглам, вложенность,
@@ -31,6 +31,8 @@
 
 ## Быстрый старт
 
+Нужно: **Python 3.12**. PostgreSQL необязателен: без DATABASE_URL проект работает на SQLite.
+
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
@@ -42,9 +44,12 @@ copy .env.example .env      # Windows
 # cp .env.example .env      # Linux/macOS
 
 python main.py migrate
-python main.py seed_roles
+python main.py seed_roles        # три демо-пользователя
+python main.py seed_datasets     # встроенные наборы данных для обучения
 python main.py runserver
 ```
+
+Проверка: pytest — 177 тестов.
 
 Приложение: http://127.0.0.1:8000
 Админка Django: http://127.0.0.1:8000/admin/
@@ -96,7 +101,8 @@ main.py            точка входа
 
 **Основной датасет — ParaPhraser (RU)**: русские новостные заголовки, 6 504 / 723 / 1 924 пар.
 Бинарная разметка: 1 и 0 — «пересказ / близкий пересказ», −1 — «не пересказ».
-**Дополнительно — MRPC (EN)** как кросс-языковая проверка. Данные лежат в `data/` (в репозитории).
+**Дополнительно — MRPC (EN)** как кросс-языковая проверка. Данные и обученные модели
+уже лежат в репозитории: команды ниже нужны только для переобучения.
 
 ```bash
 python main.py prepare_data --dataset ru             # скачать и сохранить CSV
@@ -125,6 +131,8 @@ python scripts/make_audit_report.py   # отчёт → docs/interface_audit.md
 ```
 
 Для скриншотов нужен Playwright: `pip install playwright` и `playwright install chromium firefox`.
+Для DL-модели (эмбеддинги) нужен PyTorch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
+и `pip install sentence-transformers`; без него работает лексическая `model1.pkl`.
 
 Галереи: `docs/mockups/index.html`, `docs/screens/index.html`.
 
@@ -135,6 +143,7 @@ python main.py check                  # проверка конфигураци�
 python main.py makemigrations         # миграции
 python main.py migrate                # применить миграции
 python main.py seed_roles             # создать 3 демо-пользователя
+python main.py seed_datasets          # зарегистрировать встроенные наборы данных
 python main.py collectstatic          # собрать статику (перед деплоем)
 python main.py shell                  # интерактивная консоль
 pytest                                # тесты
@@ -161,14 +170,14 @@ pytest                                # тесты
 | 3 | Метрики схожести, подсветка фрагментов | готово |
 | 4 | Данные, обучение модели, метрики качества | готово |
 | 5 | Сценарии, API, экспорт отчётов | готово |
-| 6 | Интерфейс: 14 страниц, адаптив | готово |
+| 6 | Интерфейс: 26 страниц, адаптив, кросс-браузерность | готово |
 | 7 | Тестирование: 4 метода, тест-план, баг-репорты | готово |
 | 8 | Развёртывание, планы интеграции и поддержки | в работе |
 | 9 | Отчёт по практике | план |
 
 ## Ссылки
 
-- Репозиторий: *(указать ссылку после публикации на GitFlic / GitHub)*
+- Репозиторий: https://github.com/Ilona1554/text-similarity-vkr
 - Демонстрационная версия: *(указать ссылку после деплоя на бесплатном хостинге)*
 - Полное описание проекта: `docs/ПРОЕКТ_ОБЗОР.md`
 - Журнал разработки: `docs/Журнал_разработки.md`
