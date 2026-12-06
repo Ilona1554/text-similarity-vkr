@@ -274,6 +274,11 @@ PAIRS = [
 
 REPORT_FORMATS = ["docx", "xlsx", "docx", "xlsx"]
 
+# следы тестовых прогонов: проверки без осмысленных названий
+NOISE_TITLES = {"", "Вставленный текст", "Текст 1", "Текст 2"}
+
+TITLES = {key: title for key, title, *_rest in DOCUMENTS}
+
 
 class Command(BaseCommand):
     help = "Заполняет базу демонстрационными документами, проверками и отчётами"
@@ -292,13 +297,15 @@ class Command(BaseCommand):
             document.title: document
             for document in Document.objects.filter(title__in=[item[1] for item in DOCUMENTS])
         }
+        removed_noise = self._cleanup_noise_comparisons()
         created_comparisons = self._seed_comparisons(users, documents)
-        created_reports = self._seed_reports(users)
+        created_reports = self._seed_reports()
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Демо-данные: документов +{created_documents}, "
                 f"проверок +{created_comparisons}, отчётов +{created_reports}. "
+                f"Удалено тестовых проверок: {removed_noise}. "
                 f"Всего: документов {Document.objects.count()}, "
                 f"проверок {Comparison.objects.count()}, "
                 f"отчётов {GeneratedReport.objects.count()}."
@@ -350,11 +357,19 @@ class Command(BaseCommand):
             created += 1
         return created
 
-    def _seed_reports(self, users) -> int:
-        if GeneratedReport.objects.count() >= len(REPORT_FORMATS):
-            return 0
+    @staticmethod
+    def _cleanup_noise_comparisons() -> int:
+        """Удалить проверки, оставшиеся от тестовых прогонов без названий."""
+        noise = Comparison.objects.filter(
+            left_title__in=NOISE_TITLES, right_title__in=NOISE_TITLES
+        )
+        count = noise.count()
+        noise.delete()
+        return count
 
-        comparisons = list(Comparison.objects.order_by("created_at")[: len(REPORT_FORMATS)])
+    def _seed_reports(self) -> int:
+        """Отчёты привязываются к осмысленным проверкам из набора PAIRS."""
+        comparisons = self._curated_comparisons()[: len(REPORT_FORMATS)]
         created = 0
         for comparison, fmt in zip(comparisons, REPORT_FORMATS):
             if GeneratedReport.objects.filter(comparison=comparison, format=fmt).exists():
@@ -362,6 +377,21 @@ class Command(BaseCommand):
             create_report(comparison=comparison, fmt=fmt, owner=comparison.owner)
             created += 1
         return created
+
+    @staticmethod
+    def _curated_comparisons() -> list[Comparison]:
+        result = []
+        for left_key, right_key, _note in PAIRS:
+            comparison = (
+                Comparison.objects.filter(
+                    left_title=TITLES[left_key], right_title=TITLES[right_key]
+                )
+                .order_by("id")
+                .first()
+            )
+            if comparison is not None:
+                result.append(comparison)
+        return result
 
     @staticmethod
     def _document_by_key(documents, key: str) -> Document | None:

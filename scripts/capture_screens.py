@@ -42,20 +42,30 @@ PAGES = [
     ("feedback", "/feedback/"),
 ]
 
-def open_ready_result(page) -> None:
+def open_ready_result(page, prefer=("Обработка естественного языка", "Пересказ")) -> None:
     """Открыть готовый результат из истории, не создавая новую проверку."""
-    page.goto(f"{BASE}/similarity/history/", wait_until="networkidle")
-    rows = page.locator("tbody tr")
     target = None
-    for index in range(rows.count()):
-        row = rows.nth(index)
-        if "Пересказ" in row.inner_text():
-            target = row
+    for page_number in range(1, 4):
+        url = f"{BASE}/similarity/history/"
+        if page_number > 1:
+            url += f"?page={page_number}"
+        page.goto(url, wait_until="networkidle")
+        rows = page.locator("tbody tr")
+        if rows.count() == 0:
             break
-    if target is None and rows.count():
-        target = rows.first
+        for label in prefer:
+            for index in range(rows.count()):
+                row = rows.nth(index)
+                if label in row.inner_text():
+                    target = row
+                    break
+            if target is not None:
+                break
+        if target is not None or "Вперёд" not in page.content():
+            break
+
     if target is None:
-        raise RuntimeError("В истории нет проверок: сначала выполните seed_demo")
+        raise RuntimeError("В истории нет подходящих проверок: сначала выполните seed_demo")
 
     target.locator("a", has_text="Открыть").first.click()
     page.wait_for_url("**/similarity/result/**", timeout=30000)
