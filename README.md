@@ -50,7 +50,7 @@ python main.py seed_datasets     # встроенные наборы данны�
 python main.py runserver
 ```
 
-Проверка: pytest — 177 тестов.
+Проверка: pytest — 178 тестов.
 
 Приложение: http://127.0.0.1:8000
 Админка Django: http://127.0.0.1:8000/admin/

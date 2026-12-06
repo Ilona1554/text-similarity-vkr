@@ -61,6 +61,20 @@ def test_compare_post_creates_comparison_and_redirects(client, user):
 
 
 @pytest.mark.django_db
+def test_pasted_texts_get_readable_titles(client, user):
+    client.force_login(user)
+    client.post(
+        reverse("similarity:compare"),
+        {"left_text": LEFT, "right_text": RIGHT},
+    )
+
+    comparison = Comparison.objects.get(owner=user)
+    assert comparison.left_title.startswith("Проверка текстовых документов")
+    assert comparison.right_title.startswith("Бухгалтерский учёт")
+    assert comparison.left_title != comparison.right_title
+
+
+@pytest.mark.django_db
 def test_compare_uses_selected_documents(client, user):
     client.force_login(user)
     first = ingest_document(

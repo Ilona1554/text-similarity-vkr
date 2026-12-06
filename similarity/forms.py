@@ -12,6 +12,17 @@ from documents.services import extract_text, validate_upload
 MIN_TEXT_LENGTH = 30
 
 
+def _snippet(text: str, limit: int = 48) -> str:
+    """Название для вставленного текста — первые слова, а не общая подпись."""
+    compact = " ".join(text.split())
+    if len(compact) <= limit:
+        return compact
+    cut = compact[:limit]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,.;:") + "…"
+
+
 def _document_choices(user):
     queryset = Document.objects.filter(status=Document.Status.EXTRACTED)
     if not getattr(user, "is_analyst_role", False):
@@ -91,7 +102,7 @@ class CompareForm(forms.Form):
             return text, None, Path(uploaded.name).stem
 
         if text:
-            return text, None, "Вставленный текст"
+            return text, None, _snippet(text)
 
         if document is not None:
             return document.content, document, document.title
