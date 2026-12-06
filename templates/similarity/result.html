@@ -51,7 +51,7 @@
       Решение: <strong>{{ comparison.get_verdict_source_display }}</strong>
       · по метрикам: <strong>{{ comparison.get_verdict_metrics_display }}</strong>
       {% if comparison.probability is not None %}
-        · по модели: <strong>{{ comparison.get_verdict_model_display }}</strong>
+        · по модели: <strong>{{ comparison.verdict_model_label }}</strong>
         (p = {{ comparison.probability|floatformat:3 }}{% if comparison.model_used %}, {{ comparison.model_used.name }} v{{ comparison.model_used.version }}{% endif %})
       {% endif %}
     </div>
@@ -69,14 +69,23 @@
   </div>
 </div>
 
-{% if comparison.probability is not None and comparison.verdict_model != "unknown" and comparison.verdict_metrics != comparison.verdict_model %}
+{% if comparison.verdict_refinement %}
+  <div class="alert alert-info small d-flex align-items-start gap-2">
+    <i class="bi bi-info-circle mt-1"></i>
+    <div>
+      Модель распознала <strong>пересказ</strong>: лексические метрики видят только
+      «{{ comparison.get_verdict_metrics_display|lower }}», потому что слова разные,
+      а смысл сохранён. Это уточнение, а не ошибка.
+    </div>
+  </div>
+{% elif comparison.verdict_conflict %}
   <div class="alert alert-warning small d-flex align-items-start gap-2">
     <i class="bi bi-exclamation-triangle mt-1"></i>
     <div>
-      Метрики и модель расходятся: по метрикам — «{{ comparison.get_verdict_metrics_display }}»,
-      по модели — «{{ comparison.get_verdict_model_display }}».
-      Решение принято {{ comparison.get_verdict_source_display|lower }}.
-      Рекомендуется проверить совпавшие фрагменты вручную.
+      Модель уверенно говорит «не пересказ», хотя метрики видят
+      «{{ comparison.get_verdict_metrics_display|lower }}».
+      Возможен лексический «ложный друг» (общие слова без общего смысла).
+      Решение принято по модели — проверьте фрагменты вручную.
     </div>
   </div>
 {% endif %}

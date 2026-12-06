@@ -87,6 +87,36 @@ def test_hard_duplicate_wins_over_uncertain_model():
     assert source == Comparison.VerdictSource.METRICS
 
 
+def test_verdict_refinement_and_conflict_flags():
+    """Уточнение и конфликт — разные ситуации, их нельзя смешивать."""
+    refinement = Comparison(
+        verdict_metrics=Comparison.Verdict.RELATED,
+        verdict_model=Comparison.Verdict.PARAPHRASE,
+        probability=0.9,
+    )
+    assert refinement.verdict_refinement is True
+    assert refinement.verdict_conflict is False
+    assert refinement.verdict_model_label == "Пересказ"
+
+    conflict = Comparison(
+        verdict_metrics=Comparison.Verdict.PARAPHRASE,
+        verdict_model=Comparison.Verdict.DIFFERENT,
+        probability=0.05,
+    )
+    assert conflict.verdict_conflict is True
+    assert conflict.verdict_refinement is False
+    assert conflict.verdict_model_label == "Не пересказ"
+
+    uncertain = Comparison(
+        verdict_metrics=Comparison.Verdict.RELATED,
+        verdict_model=Comparison.Verdict.UNKNOWN,
+        probability=0.5,
+    )
+    assert uncertain.verdict_model_label == "Не уверена"
+    assert uncertain.verdict_conflict is False
+    assert uncertain.verdict_refinement is False
+
+
 def test_compare_identical_texts_returns_duplicate():
     result = compare_texts(LEFT, LEFT)
     assert result.verdict == Comparison.Verdict.DUPLICATE

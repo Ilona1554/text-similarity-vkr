@@ -106,6 +106,33 @@ class Comparison(models.Model):
     def jaccard(self) -> float | None:
         return (self.scores or {}).get("jaccard")
 
+    @property
+    def verdict_model_label(self) -> str:
+        """Подпись вердикта модели: модель бинарная, категории «близость» у неё нет."""
+        if self.verdict_model == self.Verdict.PARAPHRASE:
+            return "Пересказ"
+        if self.verdict_model == self.Verdict.DIFFERENT:
+            return "Не пересказ"
+        return "Не уверена"
+
+    @property
+    def verdict_conflict(self) -> bool:
+        """Реальное противоречие: метрики видят пересказ, а модель уверенно отрицает."""
+        return (
+            self.probability is not None
+            and self.verdict_model == self.Verdict.DIFFERENT
+            and self.verdict_metrics in {self.Verdict.DUPLICATE, self.Verdict.PARAPHRASE}
+        )
+
+    @property
+    def verdict_refinement(self) -> bool:
+        """Модель уточняет: нашла пересказ там, где метрики видят только близость."""
+        return (
+            self.probability is not None
+            and self.verdict_model == self.Verdict.PARAPHRASE
+            and self.verdict_metrics in {self.Verdict.RELATED, self.Verdict.DIFFERENT}
+        )
+
 
 class MatchFragment(models.Model):
     """Совпавший фрагмент: интервалы в левом и правом текстах."""
