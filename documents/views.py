@@ -103,6 +103,43 @@ def document_detail(request, pk: int):
 
 
 @login_required
+@require_POST
+def document_delete(request, pk: int):
+    """Удалить документ. История проверок сохраняется."""
+    document = get_object_or_404(visible_documents(request.user), pk=pk)
+    title = document.title
+    file_field = document.file
+    storage = file_field.storage if file_field else None
+    file_name = file_field.name if file_field else ""
+
+    from core.audit import log_action
+
+    log_action(
+        request,
+        "document.delete",
+        obj=document,
+        details={"title": title, "owner_id": document.owner_id},
+    )
+
+    # Фрагменты удаляются каскадом; в проверках ссылки на документ обнуляются
+    # (on_delete=SET_NULL), поэтому тексты и результаты остаются в истории.
+    document.delete()
+
+    if file_name and storage is not None:
+        try:
+            if storage.exists(file_name):
+                storage.delete(file_name)
+        except (OSError, NotImplementedError):
+            pass
+
+    messages.success(
+        request,
+        f"Документ «{title}» удалён. Проверки с ним остались в истории.",
+    )
+    return redirect("documents:list")
+
+
+@login_required
 @analyst_required
 @require_POST
 def toggle_corpus(request, pk: int):

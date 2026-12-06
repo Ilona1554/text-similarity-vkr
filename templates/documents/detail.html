@@ -29,6 +29,9 @@
         <i class="bi bi-download me-1"></i>Оригинал
       </a>
     {% endif %}
+    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteDocumentModal">
+      <i class="bi bi-trash me-1"></i>Удалить
+    </button>
   </div>
 </div>
 
@@ -98,6 +101,32 @@
           <div class="small text-secondary">Показаны первые 20 000 символов.</div>
         {% endif %}
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="deleteDocumentModal" tabindex="-1" aria-labelledby="deleteDocumentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form method="post" action="{% url 'documents:delete' document.pk %}">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="deleteDocumentModalLabel">Удалить документ?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">Документ «{{ document.title }}» будет удалён вместе с фрагментами.</p>
+          <p class="small text-secondary mb-0">
+            Проверки, в которых он участвовал, останутся в истории: тексты, метрики и вердикты сохранятся.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash me-1"></i>Удалить
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

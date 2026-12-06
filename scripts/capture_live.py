@@ -69,6 +69,9 @@ def main() -> None:
         page.wait_for_load_state("networkidle", timeout=180000)
         shot("compare_result")
 
+        page.goto(f"{BASE}/documents/", wait_until="networkidle", timeout=120000)
+        shot("documents")
+
         page.goto(f"{BASE}/ml/models/", wait_until="networkidle", timeout=120000)
         shot("ml_models")
 

@@ -1,13 +1,17 @@
 """Тесты страниц раздела документов."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
 from accounts.models import User
-from documents.models import Document
+from core.models import AuditLog
+from documents.models import Document, DocumentChunk
 from documents.services import ingest_document
+from similarity.service import compare_and_save
 
 TEXT = "Текст документа для проверки загрузки через веб-интерфейс. " * 10
 
@@ -123,3 +127,99 @@ def test_user_cannot_toggle_corpus_role(client, user):
     assert response.status_code == 403
     document.refresh_from_db()
     assert document.is_corpus is False
+
+
+# --- удаление документов ---
+
+@pytest.mark.django_db
+def test_owner_deletes_document_with_chunks_and_file(client, user, media_root):
+    document = ingest_document(
+        user=user,
+        uploaded_file=SimpleUploadedFile("own.txt", TEXT.encode("utf-8")),
+        title="Свой документ",
+    )
+    file_path = Path(document.file.path)
+    assert file_path.exists()
+    assert DocumentChunk.objects.filter(document=document).exists()
+    client.force_login(user)
+
+    response = client.post(reverse("documents:delete", args=[document.pk]))
+
+    assert response.status_code == 302
+    assert response.url == reverse("documents:list")
+    assert not Document.objects.filter(pk=document.pk).exists()
+    assert not DocumentChunk.objects.filter(document_id=document.pk).exists()
+    assert not file_path.exists()
+
+
+@pytest.mark.django_db
+def test_user_cannot_delete_foreign_document(client, user, other_user, media_root):
+    document = ingest_document(
+        user=other_user,
+        uploaded_file=SimpleUploadedFile("foreign.txt", TEXT.encode("utf-8")),
+        title="Чужой документ",
+    )
+    client.force_login(user)
+
+    response = client.post(reverse("documents:delete", args=[document.pk]))
+
+    assert response.status_code == 404
+    assert Document.objects.filter(pk=document.pk).exists()
+
+
+@pytest.mark.django_db
+def test_analyst_deletes_foreign_document(client, analyst, user, media_root):
+    document = ingest_document(
+        user=user,
+        uploaded_file=SimpleUploadedFile("student.txt", TEXT.encode("utf-8")),
+        title="Работа студента",
+    )
+    client.force_login(analyst)
+
+    response = client.post(reverse("documents:delete", args=[document.pk]))
+
+    assert response.status_code == 302
+    assert not Document.objects.filter(pk=document.pk).exists()
+
+
+@pytest.mark.django_db
+def test_delete_requires_post(client, user, media_root):
+    document = ingest_document(
+        user=user,
+        uploaded_file=SimpleUploadedFile("own.txt", TEXT.encode("utf-8")),
+        title="Свой документ",
+    )
+    client.force_login(user)
+
+    response = client.get(reverse("documents:delete", args=[document.pk]))
+
+    assert response.status_code == 405
+    assert Document.objects.filter(pk=document.pk).exists()
+
+
+@pytest.mark.django_db
+def test_delete_keeps_comparison_history(client, user, media_root):
+    document = ingest_document(
+        user=user,
+        uploaded_file=SimpleUploadedFile("own.txt", TEXT.encode("utf-8")),
+        title="Свой документ",
+    )
+    comparison = compare_and_save(
+        owner=user,
+        left_text=document.content,
+        right_text=document.content,
+        left_title=document.title,
+        right_title=document.title,
+        left_document=document,
+        right_document=document,
+    )
+    client.force_login(user)
+
+    client.post(reverse("documents:delete", args=[document.pk]))
+
+    comparison.refresh_from_db()
+    assert comparison.left_document is None
+    assert comparison.right_document is None
+    assert comparison.left_title == "Свой документ"
+    assert comparison.left_text.startswith("Текст документа")
+    assert AuditLog.objects.filter(action="document.delete").exists()

@@ -7,6 +7,7 @@
 | `home.jpg` | главная страница |
 | `login.jpg` | страница входа |
 | `compare_result.jpg` | результат проверки пары текстов |
+| `documents.jpg` | список документов с удалением |
 | `ml_models.jpg` | список моделей, активная лексическая |
 | `ml_datasets.jpg` | подключённые датасеты ParaPhraser и MRPC |
 | `reports.jpg` | архив отчётов |

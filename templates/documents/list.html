@@ -79,10 +79,17 @@
               {% endif %}
             </td>
             <td class="small text-secondary">{{ document.created_at|date:"d.m.Y H:i" }}</td>
-            <td class="text-end">
+            <td class="text-end text-nowrap">
               <a class="btn btn-sm btn-outline-primary" href="{% url 'documents:detail' document.pk %}">
                 Открыть
               </a>
+              <form method="post" action="{% url 'documents:delete' document.pk %}" class="d-inline"
+                    onsubmit="return confirm('Удалить документ «{{ document.title|escapejs }}»? Проверки останутся в истории.');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Удалить документ">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
             </td>
           </tr>
         {% empty %}

@@ -9,5 +9,6 @@ urlpatterns = [
     path("", views.document_list, name="list"),
     path("upload/", views.document_upload, name="upload"),
     path("<int:pk>/", views.document_detail, name="detail"),
+    path("<int:pk>/delete/", views.document_delete, name="delete"),
     path("<int:pk>/toggle-corpus/", views.toggle_corpus, name="toggle_corpus"),
 ]
