@@ -23,7 +23,9 @@
     <span class="navbar-text small d-none d-md-inline">анализ схожести текстов</span>
     <div class="ms-auto d-flex align-items-center gap-3">
       {% if user.is_authenticated %}
+        {% if user.display_name != user.get_role_display %}
         <span class="text-white-50 small d-none d-sm-inline">{{ user.display_name }}</span>
+        {% endif %}
         <span class="badge text-bg-light">{{ user.get_role_display }}</span>
         <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
           {% csrf_token %}
