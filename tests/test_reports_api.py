@@ -169,7 +169,18 @@ def test_reports_link_is_visible_in_navigation(client, user):
     html = client.get(reverse("core:home")).content.decode("utf-8")
 
     assert reverse("reports:list") in html
-    assert "Отчёты проверок" in html
+    assert "Архив отчётов" in html
+
+
+@pytest.mark.django_db
+def test_history_has_export_buttons(client, user, media_root):
+    comparison = compare_and_save(owner=user, left_text=LEFT, right_text=LEFT)
+    client.force_login(user)
+
+    html = client.get(reverse("similarity:history")).content.decode("utf-8")
+
+    assert reverse("reports:create", args=[comparison.pk]) in html
+    assert "DOCX" in html and "XLSX" in html
 
 
 @pytest.mark.django_db

@@ -25,6 +25,7 @@
           <th class="text-end">Косинус</th>
           <th class="text-end">Фрагментов</th>
           <th>Дата</th>
+          <th>Отчёт</th>
           <th></th>
         </tr>
       </thead>
@@ -44,6 +45,24 @@
             <td class="text-end small">{{ item.scores.cosine|default:"—" }}</td>
             <td class="text-end small">{{ item.fragments.count }}</td>
             <td class="small text-secondary">{{ item.created_at|date:"d.m.Y H:i" }}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <form method="post" action="{% url 'reports:create' item.pk %}" class="m-0">
+                  {% csrf_token %}
+                  <input type="hidden" name="format" value="docx">
+                  <button type="submit" class="btn btn-sm btn-outline-secondary" title="Скачать DOCX">
+                    DOCX
+                  </button>
+                </form>
+                <form method="post" action="{% url 'reports:create' item.pk %}" class="m-0">
+                  {% csrf_token %}
+                  <input type="hidden" name="format" value="xlsx">
+                  <button type="submit" class="btn btn-sm btn-outline-secondary" title="Скачать XLSX">
+                    XLSX
+                  </button>
+                </form>
+              </div>
+            </td>
             <td class="text-end">
               <a class="btn btn-sm btn-outline-primary" href="{% url 'similarity:result' item.pk %}">
                 Открыть
@@ -52,7 +71,7 @@
           </tr>
         {% empty %}
           <tr>
-            <td colspan="7" class="text-center py-5 text-secondary">
+            <td colspan="8" class="text-center py-5 text-secondary">
               <i class="bi bi-clock-history fs-3 d-block mb-2"></i>
               Проверок пока нет. <a href="{% url 'similarity:compare' %}">Выполните первую проверку</a>.
             </td>
