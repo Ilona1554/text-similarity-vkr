@@ -28,6 +28,7 @@ NAV_ITEMS: list[dict] = [
         "icon": "clock-history",
         "enabled": True,
     },
+    {"label": "Отчёты", "url_name": "reports:list", "icon": "file-earmark-text", "enabled": True},
     {"label": "Личный кабинет", "url_name": "accounts:profile", "icon": "person-circle", "enabled": True},
     {
         "label": "Администрирование",

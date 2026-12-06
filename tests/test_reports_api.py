@@ -163,6 +163,16 @@ def test_foreign_comparison_report_is_forbidden(client, user, other_user, media_
 
 
 @pytest.mark.django_db
+def test_reports_link_is_visible_in_navigation(client, user):
+    """Кнопка перехода к отчётам должна быть видна в меню (замечание по UX)."""
+    client.force_login(user)
+    html = client.get(reverse("core:home")).content.decode("utf-8")
+
+    assert reverse("reports:list") in html
+    assert ">Отчёты<" in html
+
+
+@pytest.mark.django_db
 def test_reports_list_shows_own_reports(client, user, media_root):
     comparison = compare_and_save(owner=user, left_text=LEFT, right_text=LEFT)
     client.force_login(user)
