@@ -4,13 +4,15 @@ from __future__ import annotations
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.core.files.base import ContentFile
 from django.core.paginator import Paginator
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from reports.models import GeneratedReport
-from reports.services import create_report
+from reports.services import BUILDERS, create_report
 from similarity.models import Comparison
 
 
@@ -67,6 +69,21 @@ def report_download(request, pk: int):
     if not report.file:
         messages.error(request, "Файл отчёта отсутствует.")
         return redirect("reports:list")
+
+    # На бесплатном хостинге диск временный: после перезапуска файла может не быть.
+    # Тогда отчёт формируется заново из сохранённого результата проверки.
+    try:
+        exists = report.file.storage.exists(report.file.name)
+    except (NotImplementedError, OSError):
+        exists = True
+
+    if not exists:
+        payload = BUILDERS[report.format](report.comparison)
+        report.file.save(
+            f"report_{report.comparison_id}_{timezone.now():%Y%m%d_%H%M%S}.{report.format}",
+            ContentFile(payload),
+            save=True,
+        )
 
     return FileResponse(
         report.file.open("rb"),

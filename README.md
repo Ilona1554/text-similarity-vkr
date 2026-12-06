@@ -47,10 +47,12 @@ copy .env.example .env      # Windows
 python main.py migrate
 python main.py seed_roles        # три демо-пользователя
 python main.py seed_datasets     # встроенные наборы данных для обучения
+python main.py seed_models       # регистрация model*.pkl
+python main.py seed_demo         # 26 документов, 12 проверок, 4 отчёта
 python main.py runserver
 ```
 
-Проверка: pytest — 178 тестов.
+Проверка: pytest — 179 тестов.
 
 Приложение: http://127.0.0.1:8000
 Админка Django: http://127.0.0.1:8000/admin/
@@ -74,17 +76,19 @@ python main.py runserver
 
 ### Деплой на Render
 
-В репозитории есть ender.yaml (Blueprint) и uild.sh. Порядок:
+В репозитории есть `render.yaml` (Blueprint) и `build.sh`. Порядок:
 
 1. Запушить актуальный код в GitHub.
 2. Render → **New** → **Blueprint** → выбрать репозиторий → **Apply**.
-3. Render создаст web-сервис, PostgreSQL и применит переменные из ender.yaml.
+3. Render создаст web-сервис, PostgreSQL и применит переменные из `render.yaml`.
 
-Стартовая команда сама выполняет миграции и регистрирует демо-данные:
+Стартовая команда сама выполняет миграции и наполняет демо-данными:
 
-`
-migrate → seed_roles → seed_datasets → seed_models → gunicorn
-`
+```
+migrate → seed_roles → seed_datasets → seed_models → seed_demo → gunicorn
+```
+
+Демо-данные: 26 документов, 12 проверок с разными вердиктами, 4 отчёта.
 
 Ограничения free-tier (важно для отчёта):
 
@@ -93,11 +97,14 @@ migrate → seed_roles → seed_datasets → seed_models → gunicorn
 | RAM | 512 МБ |
 | Простой | засыпает через 15 минут, пробуждение ~1 минута |
 | PostgreSQL | бесплатная БД живёт 30 дней (потом 14 дней на перенос) |
-| Диск | временный: загруженные документы теряются при перезапуске |
+| Диск | временный: загруженные документы и отчёты теряются при перезапуске |
 | DL-модель | не разворачивается (PyTorch не влезает); активна model1.pkl |
 
+Отчёты, созданные до перезапуска, собираются заново при скачивании: результат
+проверки хранится в базе, файл восстанавливается из него.
+
 Постоянная БД: вместо Render Postgres можно подключить Neon/Supabase — удалить блок
-databases из ender.yaml и задать DATABASE_URL в переменных сервиса.
+`databases` из `render.yaml` и задать `DATABASE_URL` в переменных сервиса.
 
 ### Демонстрационные учётные записи
 
@@ -172,6 +179,8 @@ python main.py makemigrations         # миграции
 python main.py migrate                # применить миграции
 python main.py seed_roles             # создать 3 демо-пользователя
 python main.py seed_datasets          # зарегистрировать встроенные наборы данных
+python main.py seed_models            # зарегистрировать model*.pkl
+python main.py seed_demo              # 26 документов, 12 проверок, 4 отчёта
 python main.py collectstatic          # собрать статику (перед деплоем)
 python main.py shell                  # интерактивная консоль
 pytest                                # тесты
@@ -200,7 +209,7 @@ pytest                                # тесты
 | 5 | Сценарии, API, экспорт отчётов | готово |
 | 6 | Интерфейс: 26 страниц, адаптив, кросс-браузерность | готово |
 | 7 | Тестирование: 4 метода, тест-план, баг-репорты | готово |
-| 8 | Развёртывание, планы интеграции и поддержки | готово (конфиг) |
+| 8 | Развёртывание, планы интеграции и поддержки | готово |
 
 ## Ссылки
 
@@ -208,4 +217,7 @@ pytest                                # тесты
 - Демонстрационная версия: https://textsim-i4qg.onrender.com
 - Полное описание проекта: `docs/ПРОЕКТ_ОБЗОР.md`
 - Журнал разработки: `docs/Журнал_разработки.md`
+- Установка и развёртывание: `docs/Установка_и_развёртывание.md`
+- План интеграции: `docs/План_интеграции.md`
+- Обновления и поддержка: `docs/Обновления_и_поддержка.md`
 - Тестирование: `docs/testing/README.md`

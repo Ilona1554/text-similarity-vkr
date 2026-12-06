@@ -42,14 +42,24 @@ PAGES = [
     ("feedback", "/feedback/"),
 ]
 
-LEFT_TEXT = (
-    "Проверка текстовых документов на заимствования включает сравнение пар текстов. "
-    "Система рассчитывает метрики схожести и находит совпадающие фрагменты. "
-) * 2
-RIGHT_TEXT = (
-    "Проверка текстовых документов на заимствования включает сравнение пар текстов. "
-    "Сервис вычисляет метрики схожести и определяет совпавшие фрагменты. "
-) * 2
+def open_ready_result(page) -> None:
+    """Открыть готовый результат из истории, не создавая новую проверку."""
+    page.goto(f"{BASE}/similarity/history/", wait_until="networkidle")
+    rows = page.locator("tbody tr")
+    target = None
+    for index in range(rows.count()):
+        row = rows.nth(index)
+        if "Пересказ" in row.inner_text():
+            target = row
+            break
+    if target is None and rows.count():
+        target = rows.first
+    if target is None:
+        raise RuntimeError("В истории нет проверок: сначала выполните seed_demo")
+
+    target.locator("a", has_text="Открыть").first.click()
+    page.wait_for_url("**/similarity/result/**", timeout=30000)
+    page.wait_for_load_state("networkidle")
 
 
 def login(page) -> None:
@@ -132,12 +142,8 @@ def main() -> None:
                     path = OUT_DIR / engine_name / device / f"{name}.jpg"
                     capture(page, url, path, results, name, engine_name, device)
 
-                # Страница результата: выполняется реальная проверка
-                page.goto(f"{BASE}/similarity/compare/", wait_until="networkidle")
-                page.fill("#id_left_text", LEFT_TEXT)
-                page.fill("#id_right_text", RIGHT_TEXT)
-                page.locator("form:has(#id_left_text) button[type=submit]").click()
-                page.wait_for_url("**/similarity/result/**", timeout=30000)
+                # Страница результата: открываем готовую проверку из истории
+                open_ready_result(page)
                 path = OUT_DIR / engine_name / device / "result.jpg"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 page.screenshot(path=str(path), full_page=True, type="jpeg", quality=80)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+from pathlib import Path
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -149,6 +150,23 @@ def test_report_download_returns_file(client, user, media_root):
     assert response["Content-Disposition"].startswith("attachment")
     payload = b"".join(response.streaming_content)
     assert payload.startswith(b"PK")  # DOCX — это zip-архив
+
+
+@pytest.mark.django_db
+def test_report_download_rebuilds_missing_file(client, user, media_root):
+    """После перезапуска на free-tier файл теряется — отчёт должен собраться заново."""
+    comparison = compare_and_save(owner=user, left_text=LEFT, right_text=LEFT)
+    client.force_login(user)
+    client.post(reverse("reports:create", args=[comparison.pk]), {"format": "docx"})
+    report = GeneratedReport.objects.get(owner=user)
+    Path(report.file.path).unlink()
+
+    response = client.get(reverse("reports:download", args=[report.pk]))
+
+    assert response.status_code == 200
+    assert b"".join(response.streaming_content).startswith(b"PK")
+    report.refresh_from_db()
+    assert report.file.storage.exists(report.file.name)
 
 
 @pytest.mark.django_db

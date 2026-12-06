@@ -16,15 +16,6 @@ PASSWORD = "Textsim2026!"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = PROJECT_ROOT / "docs" / "screens" / "live"
 
-LEFT_TEXT = (
-    "Центральный банк Российской Федерации повысил ключевую ставку до 16 процентов годовых. "
-    "Решение принято на заседании совета директоров и вступает в силу с понедельника."
-)
-RIGHT_TEXT = (
-    "ЦБ РФ поднял ключевую ставку до 16% годовых. Совет директоров принял такое решение, "
-    "оно начнёт действовать с понедельника."
-)
-
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -50,12 +41,20 @@ def main() -> None:
         page.click("button[type=submit]")
         page.wait_for_load_state("networkidle", timeout=180000)
 
-        page.goto(f"{BASE}/similarity/compare/", wait_until="networkidle", timeout=120000)
-        page.fill("#id_left_text", LEFT_TEXT)
-        page.fill("#id_right_text", RIGHT_TEXT)
-        # именно кнопка формы сравнения, а не «Выйти» в навигации
-        page.click("button.btn-primary[type=submit]")
-        page.wait_for_url("**/similarity/result/**", timeout=240000)
+        page.goto(f"{BASE}/similarity/history/", wait_until="networkidle", timeout=120000)
+        rows = page.locator("tbody tr")
+        target = None
+        for index in range(rows.count()):
+            row = rows.nth(index)
+            if "Пересказ" in row.inner_text():
+                target = row
+                break
+        if target is None and rows.count():
+            target = rows.first
+        if target is None:
+            raise RuntimeError("В истории нет проверок: сначала выполните seed_demo")
+        target.locator("a", has_text="Открыть").first.click()
+        page.wait_for_url("**/similarity/result/**", timeout=120000)
         page.wait_for_load_state("networkidle", timeout=180000)
         shot("compare_result")
 

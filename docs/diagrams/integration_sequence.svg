@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="780" viewBox="0 0 1180 780" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="780" fill="#ffffff"/>
+
+  <text x="590" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">
+    Интеграция: проверка пары текстов и выгрузка отчёта
+  </text>
+
+  <!-- участники -->
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="20" y="56" width="180" height="46" rx="7" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="110" y="76">Внешняя</text>
+    <text x="110" y="93">система</text>
+
+    <rect x="240" y="56" width="180" height="46" rx="7" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="330" y="76">REST API /</text>
+    <text x="330" y="93">веб-интерфейс</text>
+
+    <rect x="460" y="56" width="160" height="46" rx="7" fill="#dcfce7" stroke="#4ade80"/>
+    <text x="540" y="76">Сервис</text>
+    <text x="540" y="93">схожести</text>
+
+    <rect x="660" y="56" width="150" height="46" rx="7" fill="#fef3c7" stroke="#fbbf24"/>
+    <text x="735" y="76">ML-сервис</text>
+    <text x="735" y="93">(модель)</text>
+
+    <rect x="850" y="56" width="150" height="46" rx="7" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="925" y="76">PostgreSQL</text>
+    <text x="925" y="93">(данные)</text>
+
+    <rect x="1030" y="56" width="130" height="46" rx="7" fill="#ffe4e6" stroke="#fb7185"/>
+    <text x="1095" y="76">Сервис</text>
+    <text x="1095" y="93">отчётов</text>
+  </g>
+
+  <!-- линии жизни -->
+  <g stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5">
+    <line x1="110" y1="102" x2="110" y2="700"/>
+    <line x1="330" y1="102" x2="330" y2="700"/>
+    <line x1="540" y1="102" x2="540" y2="700"/>
+    <line x1="735" y1="102" x2="735" y2="700"/>
+    <line x1="925" y1="102" x2="925" y2="700"/>
+    <line x1="1095" y1="102" x2="1095" y2="700"/>
+  </g>
+
+  <!-- шаг 1 -->
+  <line x1="110" y1="140" x2="322" y2="140" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="216" y="132" text-anchor="middle" font-size="13" fill="#1e293b">POST /api/compare/ (JSON)</text>
+
+  <!-- шаг 2 -->
+  <line x1="330" y1="182" x2="532" y2="182" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="431" y="174" text-anchor="middle" font-size="13" fill="#1e293b">проверить пару текстов</text>
+
+  <!-- шаг 3 -->
+  <line x1="540" y1="224" x2="727" y2="224" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="633" y="216" text-anchor="middle" font-size="13" fill="#1e293b">вероятность пересказа</text>
+
+  <!-- шаг 4 -->
+  <line x1="735" y1="266" x2="548" y2="266" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-return)"/>
+  <text x="641" y="258" text-anchor="middle" font-size="13" fill="#1d4ed8">p и активная модель</text>
+
+  <!-- шаг 5 -->
+  <line x1="540" y1="308" x2="917" y2="308" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="728" y="300" text-anchor="middle" font-size="13" fill="#1e293b">сохранить проверку, метрики, фрагменты</text>
+
+  <!-- шаг 6 -->
+  <line x1="925" y1="350" x2="338" y2="350" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-return)"/>
+  <text x="631" y="342" text-anchor="middle" font-size="13" fill="#1d4ed8">id проверки</text>
+
+  <!-- шаг 7 -->
+  <line x1="330" y1="392" x2="118" y2="392" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-return)"/>
+  <text x="224" y="384" text-anchor="middle" font-size="13" fill="#1d4ed8">201: вердикт, метрики, p</text>
+
+  <!-- шаг 8 -->
+  <line x1="110" y1="444" x2="322" y2="444" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="216" y="436" text-anchor="middle" font-size="13" fill="#1e293b">запрос отчёта DOCX</text>
+
+  <!-- шаг 9 -->
+  <line x1="330" y1="486" x2="1087" y2="486" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="708" y="478" text-anchor="middle" font-size="13" fill="#1e293b">сформировать отчёт по проверке</text>
+
+  <!-- шаг 10 -->
+  <line x1="1095" y1="528" x2="933" y2="528" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="1014" y="520" text-anchor="middle" font-size="13" fill="#1e293b">метаданные отчёта</text>
+
+  <!-- шаг 11 -->
+  <line x1="1095" y1="570" x2="338" y2="570" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-return)"/>
+  <text x="716" y="562" text-anchor="middle" font-size="13" fill="#1d4ed8">файл DOCX / XLSX</text>
+
+  <!-- шаг 12 -->
+  <line x1="330" y1="612" x2="118" y2="612" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-return)"/>
+  <text x="224" y="604" text-anchor="middle" font-size="13" fill="#1d4ed8">файл отчёта</text>
+
+  <!-- примечание -->
+  <rect x="20" y="716" width="1140" height="46" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="36" y="737" font-size="12" fill="#475569">
+    Тёмные стрелки — прямые вызовы, синие — ответы. Гибридный вердикт объединяет лексические метрики и вероятность модели.
+  </text>
+  <text x="36" y="754" font-size="12" fill="#475569">
+    Результат хранится в PostgreSQL, поэтому отчёт можно сформировать повторно без повторного расчёта.
+  </text>
+</svg>
