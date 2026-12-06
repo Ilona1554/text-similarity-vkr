@@ -37,7 +37,7 @@ NAV_ITEMS: list[dict] = [
         "enabled": True,
         "min_role": "admin",
     },
-    {"label": "Справка", "url_name": "core:help", "icon": "question-circle", "enabled": True},
     {"label": "Обратная связь", "url_name": "core:feedback", "icon": "envelope", "enabled": True},
     {"label": "Мои обращения", "url_name": "core:my_feedback", "icon": "envelope-open", "enabled": True},
+    {"label": "Справка", "url_name": "core:help", "icon": "question-circle", "enabled": True},
 ]

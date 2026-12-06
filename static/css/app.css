@@ -117,7 +117,7 @@ code {
   border-color: #b6d4fe;
 }
 
-/* --- Кнопки: единая форма и мягкий hover --- */
+/* --- Кнопки: только форма, цвета остаются стандартными --- */
 .btn {
   border-radius: 0.55rem;
   font-weight: 500;
@@ -127,50 +127,11 @@ code {
   border-radius: 0.5rem;
 }
 
-.btn-primary:hover,
-.btn-primary:focus {
-  background-color: #0b5ed7;
-  border-color: #0a58ca;
-}
-
-.btn-outline-secondary {
-  border-color: #ced4da;
-  color: #495057;
-}
-
-.btn-outline-secondary:hover {
-  background-color: #f1f3f5;
-  color: #212529;
-  border-color: #adb5bd;
-}
-
-.btn-outline-primary:hover {
-  background-color: #e7f0ff;
-  color: #0a58ca;
-}
-
-.btn-outline-success:hover {
-  background-color: #e3f3ea;
-  color: #146c43;
-}
-
-.btn-outline-warning:hover {
-  background-color: #fff6df;
-  color: #8a6d00;
-}
-
-/* --- Фильтры-таблетки: счётчик не выглядит кнопкой --- */
+/* --- Фильтры-таблетки: активная вкладка обычная, счётчик — плотный бейдж --- */
 .nav-pills .nav-link {
   font-size: 0.9rem;
   padding: 0.32rem 0.72rem;
   border-radius: 0.55rem;
-  color: #495057;
-}
-
-.nav-pills .nav-link.active {
-  background-color: #e7f0ff;
-  color: #084298;
-  font-weight: 600;
 }
 
 .nav-pills .nav-link .badge-count {
@@ -180,11 +141,16 @@ code {
   padding: 0.05rem 0.4rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
+  color: #495057;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
   border-radius: 0.45rem;
-  opacity: 0.75;
+}
+
+.nav-pills .nav-link.active .badge-count {
+  color: #0a58ca;
+  background-color: #ffffff;
+  border-color: #9ec5fe;
 }
 
 /* --- Поля ввода: одинаковые подсказки --- */
