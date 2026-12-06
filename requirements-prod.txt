@@ -1,0 +1,17 @@
+# Базовые зависимости приложения (без DL-модели).
+# Полный набор, включая PyTorch, — в requirements.txt.
+Django>=5.0,<5.2
+psycopg2-binary>=2.9
+dj-database-url>=2.1
+python-dotenv>=1.0
+whitenoise>=6.6
+gunicorn>=21.2
+djangorestframework>=3.15
+python-docx>=1.1
+openpyxl>=3.1
+pypdf>=4.0
+rapidfuzz>=3.6
+scikit-learn>=1.4
+pandas>=2.1
+numpy>=1.26
+joblib>=1.3

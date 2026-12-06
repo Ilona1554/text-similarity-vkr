@@ -1,0 +1,30 @@
+databases:
+  - name: textsim-db
+    plan: free
+    databaseName: textsim
+    user: textsim
+
+services:
+  - type: web
+    name: textsim
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "python main.py migrate --no-input && python main.py seed_roles && python main.py seed_datasets && python main.py seed_models && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.1"
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: textsim-db
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: DEMO_PASSWORD
+        value: "Textsim2026!"

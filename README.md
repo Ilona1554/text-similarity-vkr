@@ -26,7 +26,7 @@
 | БД | PostgreSQL (в разработке допускается SQLite) |
 | ML | scikit-learn, pandas, numpy; эмбеддинги — sentence-transformers |
 | Интерфейс | Django templates, Bootstrap 5 |
-| Развёртывание | gunicorn, whitenoise, бесплатный хостинг |
+| Развёртывание | gunicorn, whitenoise, Render (free tier) |
 
 ## Быстрый старт
 
@@ -37,7 +37,9 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # Linux/macOS: source .venv/bin/activate
 
-pip install -r requirements.txt
+pip install -r requirements.txt        # полный набор (с PyTorch)
+# или только базовое, без DL-модели:
+# pip install -r requirements-prod.txt
 
 copy .env.example .env      # Windows
 # cp .env.example .env      # Linux/macOS
@@ -69,6 +71,33 @@ python main.py runserver
 ```
 
 Если `DATABASE_URL` не задан, приложение работает на SQLite — это удобно для тестов.
+
+### Деплой на Render
+
+В репозитории есть ender.yaml (Blueprint) и uild.sh. Порядок:
+
+1. Запушить актуальный код в GitHub.
+2. Render → **New** → **Blueprint** → выбрать репозиторий → **Apply**.
+3. Render создаст web-сервис, PostgreSQL и применит переменные из ender.yaml.
+
+Стартовая команда сама выполняет миграции и регистрирует демо-данные:
+
+`
+migrate → seed_roles → seed_datasets → seed_models → gunicorn
+`
+
+Ограничения free-tier (важно для отчёта):
+
+| Параметр | Значение |
+|---|---|
+| RAM | 512 МБ |
+| Простой | засыпает через 15 минут, пробуждение ~1 минута |
+| PostgreSQL | бесплатная БД живёт 30 дней (потом 14 дней на перенос) |
+| Диск | временный: загруженные документы теряются при перезапуске |
+| DL-модель | не разворачивается (PyTorch не влезает); активна model1.pkl |
+
+Постоянная БД: вместо Render Postgres можно подключить Neon/Supabase — удалить блок
+databases из ender.yaml и задать DATABASE_URL в переменных сервиса.
 
 ### Демонстрационные учётные записи
 
@@ -171,7 +200,7 @@ pytest                                # тесты
 | 5 | Сценарии, API, экспорт отчётов | готово |
 | 6 | Интерфейс: 26 страниц, адаптив, кросс-браузерность | готово |
 | 7 | Тестирование: 4 метода, тест-план, баг-репорты | готово |
-| 8 | Развёртывание, планы интеграции и поддержки | в работе |
+| 8 | Развёртывание, планы интеграции и поддержки | готово (конфиг) |
 
 ## Ссылки
 

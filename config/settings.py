@@ -180,3 +180,18 @@ LOGGING = {
         "textsim": {"handlers": ["console"], "level": "INFO", "propagate": False},
     },
 }
+# --- Production-настройки (включаются при DEBUG=False) ---
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    # Проверка живости не должна редиректиться: Render опрашивает её по HTTP
+    SECURE_REDIRECT_EXEMPT = [r"^health/$"]
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = "DENY"
+
+    for origin in ("https://*.onrender.com", "https://*.railway.app"):
+        if origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(origin)

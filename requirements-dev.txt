@@ -1,0 +1,7 @@
+# Зависимости для разработки и тестирования.
+# Устанавливаются поверх полного набора или поверх requirements-prod.txt.
+pytest>=8.0
+pytest-django>=4.8
+matplotlib>=3.8
+datasets>=2.18
+playwright>=1.40

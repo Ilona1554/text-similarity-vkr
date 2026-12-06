@@ -1,0 +1,4 @@
+# Скрипты для Linux должны сохранять LF, иначе Render не сможет их выполнить
+*.sh text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
