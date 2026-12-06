@@ -49,13 +49,13 @@ def test_tc_s_04_login_all_roles(client, user, analyst, admin):
 
 @pytest.mark.django_db
 def test_tc_s_05_home_and_navigation(client, admin):
-    """TC-S-05: главная открывается, меню содержит 13 пунктов."""
+    """TC-S-05: главная открывается, меню содержит 14 пунктов."""
     client.force_login(admin)
     response = client.get(reverse("core:home"))
     content = response.content.decode("utf-8")
 
     assert response.status_code == 200
-    assert len(response.context["nav_items"]) == 13
+    assert len(response.context["nav_items"]) == 14
     assert "Сервис анализа схожести текстов" in content
 
 

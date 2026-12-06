@@ -1,13 +1,16 @@
 """Представления служебных разделов: главная, справка, обратная связь, health, админ-панель."""
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db.models import Count
 from django.http import JsonResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from accounts.permissions import admin_required
-from core.forms import FeedbackForm
+from core.audit import log_action
+from core.forms import FeedbackForm, FeedbackProcessForm
+from core.models import Feedback
 
 
 def home(request):
@@ -42,6 +45,72 @@ def feedback(request):
         form = FeedbackForm(initial=initial)
 
     return render(request, "core/feedback.html", {"form": form})
+
+
+@login_required
+def my_feedback(request):
+    """Обращения текущего пользователя и ответы администратора."""
+    queryset = Feedback.objects.filter(user=request.user).order_by("-created_at")
+    paginator = Paginator(queryset, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    return render(
+        request,
+        "core/my_feedback.html",
+        {"page_obj": page_obj, "total": paginator.count},
+    )
+
+
+@login_required
+@admin_required
+def feedback_list(request):
+    """Список обращений для администратора с фильтром по статусу."""
+    queryset = Feedback.objects.select_related("user").order_by("-created_at")
+    status = request.GET.get("status", "")
+    if status in Feedback.Status.values:
+        queryset = queryset.filter(status=status)
+
+    counts = {
+        row["status"]: row["total"]
+        for row in Feedback.objects.values("status").annotate(total=Count("id"))
+    }
+    statuses = [
+        (value, label, counts.get(value, 0)) for value, label in Feedback.Status.choices
+    ]
+    paginator = Paginator(queryset, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    context = {
+        "page_obj": page_obj,
+        "total": paginator.count,
+        "all_total": sum(counts.values()),
+        "status": status,
+        "counts": counts,
+        "statuses": statuses,
+    }
+    return render(request, "core/feedback_list.html", context)
+
+
+@login_required
+@admin_required
+def feedback_detail(request, pk: int):
+    """Просмотр и обработка обращения: статус, ответ, отметка времени."""
+    entry = get_object_or_404(Feedback, pk=pk)
+
+    if request.method == "POST":
+        form = FeedbackProcessForm(request.POST, instance=entry)
+        if form.is_valid():
+            entry = form.save(commit=False)
+            if entry.status == Feedback.Status.CLOSED and entry.processed_at is None:
+                entry.processed_at = timezone.now()
+            entry.save()
+            log_action(request, "feedback.process", obj=entry, details={"status": entry.status})
+            messages.success(request, "Обращение обновлено.")
+            return redirect("core:feedback_list")
+        messages.error(request, "Проверьте заполнение полей.")
+    else:
+        form = FeedbackProcessForm(instance=entry)
+
+    return render(request, "core/feedback_detail.html", {"entry": entry, "form": form})
 
 
 def health(request):

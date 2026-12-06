@@ -18,3 +18,21 @@ class FeedbackForm(forms.ModelForm):
                 attrs={"class": "form-control", "rows": 6, "placeholder": "Опишите вопрос или предложение"}
             ),
         }
+
+
+class FeedbackProcessForm(forms.ModelForm):
+    """Обработка обращения администратором: статус и ответ."""
+
+    class Meta:
+        model = Feedback
+        fields = ["status", "response"]
+        widgets = {
+            "status": forms.Select(attrs={"class": "form-select"}),
+            "response": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "rows": 5,
+                    "placeholder": "Ответ пользователю (виден в его списке обращений)",
+                }
+            ),
+        }

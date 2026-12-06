@@ -5,13 +5,18 @@
 
 {% block content %}
 <div class="row g-4">
-  <div class="col-lg-7">
+  <div class="col-lg-8">
     <div class="card border-0 shadow-sm">
       <div class="card-body p-4">
-        <h1 class="h4 fw-semibold mb-1">Обратная связь</h1>
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
+          <h1 class="h4 fw-semibold mb-0">Обратная связь</h1>
+          <a class="btn btn-outline-secondary btn-sm" href="{% url 'core:my_feedback' %}">
+            <i class="bi bi-envelope-open me-1"></i>Мои обращения
+          </a>
+        </div>
         <p class="text-secondary small mb-4">
           Сообщите об ошибке, задайте вопрос или предложите улучшение.
-          Обращение сохраняется в системе и обрабатывается администратором.
+          Обращение сохраняется в системе, администратор увидит его и ответит.
         </p>
 
         <form method="post" novalidate>
@@ -54,18 +59,7 @@
     </div>
   </div>
 
-  <div class="col-lg-5">
-    <div class="card border-0 shadow-sm mb-3">
-      <div class="card-body">
-        <h2 class="h6 fw-semibold mb-3">Контакты подразделения</h2>
-        <dl class="row small mb-0">
-          <dt class="col-5">Подразделение</dt><dd class="col-7">Кафедра информационных систем</dd>
-          <dt class="col-5">Ответственный</dt><dd class="col-7">руководитель практики</dd>
-          <dt class="col-5">E-mail</dt><dd class="col-7">уточняется в ЛК</dd>
-          <dt class="col-5">Часы работы</dt><dd class="col-7">пн–пт, 9:00–18:00</dd>
-        </dl>
-      </div>
-    </div>
+  <div class="col-lg-4">
     <div class="card border-0 shadow-sm">
       <div class="card-body">
         <h2 class="h6 fw-semibold mb-2">Что указать в обращении</h2>

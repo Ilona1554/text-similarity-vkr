@@ -22,7 +22,12 @@ NAV_ITEMS: list[dict] = [
     },
     {"label": "Модели", "url_name": "ml:model_list", "icon": "boxes", "enabled": True},
     {"label": "Метрики качества", "url_name": "ml:metrics", "icon": "graph-up", "enabled": True},
-    {"label": "История проверок", "url_name": "similarity:history", "icon": "clock-history", "enabled": True},
+    {
+        "label": "История проверок",
+        "url_name": "similarity:history",
+        "icon": "clock-history",
+        "enabled": True,
+    },
     {"label": "Личный кабинет", "url_name": "accounts:profile", "icon": "person-circle", "enabled": True},
     {
         "label": "Администрирование",
@@ -33,4 +38,5 @@ NAV_ITEMS: list[dict] = [
     },
     {"label": "Справка", "url_name": "core:help", "icon": "question-circle", "enabled": True},
     {"label": "Обратная связь", "url_name": "core:feedback", "icon": "envelope", "enabled": True},
+    {"label": "Мои обращения", "url_name": "core:my_feedback", "icon": "envelope-open", "enabled": True},
 ]

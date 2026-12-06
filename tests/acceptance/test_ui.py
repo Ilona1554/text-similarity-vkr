@@ -40,7 +40,7 @@ def test_tc_u_02_menu_has_thirteen_items(client, admin):
     """TC-U-02: верхнее/боковое меню содержит не менее 10 пунктов (факт — 13)."""
     client.force_login(admin)
     response = client.get(reverse("core:home"))
-    assert len(response.context["nav_items"]) == 13
+    assert len(response.context["nav_items"]) == 14
 
 
 @pytest.mark.django_db
