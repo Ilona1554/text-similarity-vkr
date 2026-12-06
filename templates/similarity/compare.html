@@ -8,8 +8,8 @@
   <div>
     <h1 class="h3 fw-semibold mb-1">Проверка пары текстов</h1>
     <p class="text-secondary mb-0">
-      Выберите документы из корпуса или вставьте тексты вручную. Проверка выполняется сразу
-      и сохраняется в истории.
+      Загрузите файл, выберите документ из базы или вставьте текст. Проверка выполняется
+      сразу и сохраняется в истории.
     </p>
   </div>
   <a class="btn btn-outline-secondary btn-sm" href="{% url 'similarity:history' %}">
@@ -17,7 +17,7 @@
   </a>
 </div>
 
-<form method="post" novalidate>
+<form method="post" enctype="multipart/form-data" novalidate>
   {% csrf_token %}
 
   {% if form.non_field_errors %}
@@ -29,15 +29,21 @@
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
           <h2 class="h6 fw-semibold mb-3">Текст 1</h2>
+
+          <div class="mb-3">
+            <label class="form-label small" for="{{ form.left_file.id_for_label }}">{{ form.left_file.label }}</label>
+            {{ form.left_file }}
+            {% for error in form.left_file.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
           <div class="mb-3">
             <label class="form-label small" for="{{ form.left_document.id_for_label }}">
               {{ form.left_document.label }}
             </label>
             {{ form.left_document }}
           </div>
-          <label class="form-label small" for="{{ form.left_text.id_for_label }}">
-            {{ form.left_text.label }}
-          </label>
+
+          <label class="form-label small" for="{{ form.left_text.id_for_label }}">{{ form.left_text.label }}</label>
           {{ form.left_text }}
           {% for error in form.left_text.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
         </div>
@@ -48,15 +54,21 @@
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
           <h2 class="h6 fw-semibold mb-3">Текст 2</h2>
+
+          <div class="mb-3">
+            <label class="form-label small" for="{{ form.right_file.id_for_label }}">{{ form.right_file.label }}</label>
+            {{ form.right_file }}
+            {% for error in form.right_file.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+
           <div class="mb-3">
             <label class="form-label small" for="{{ form.right_document.id_for_label }}">
               {{ form.right_document.label }}
             </label>
             {{ form.right_document }}
           </div>
-          <label class="form-label small" for="{{ form.right_text.id_for_label }}">
-            {{ form.right_text.label }}
-          </label>
+
+          <label class="form-label small" for="{{ form.right_text.id_for_label }}">{{ form.right_text.label }}</label>
           {{ form.right_text }}
           {% for error in form.right_text.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
         </div>
@@ -69,8 +81,7 @@
       <i class="bi bi-shuffle me-1"></i>Сравнить тексты
     </button>
     <span class="small text-secondary">
-      Минимум 30 символов в каждом тексте. Если поле текста заполнено, оно имеет приоритет
-      над выбранным документом.
+      Приоритет: файл → вставленный текст → выбранный документ. Минимум 30 символов.
     </span>
   </div>
 </form>

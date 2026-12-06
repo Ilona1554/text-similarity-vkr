@@ -31,10 +31,10 @@ def _clip_spans(spans: list[tuple[int, int]], limit: int) -> list[tuple[int, int
 def compare(request):
     """Форма сравнения пары текстов и запуск проверки."""
     if request.method == "POST":
-        form = CompareForm(request.POST, user=request.user)
+        form = CompareForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
-            left_document = form.cleaned_data["left_document"]
-            right_document = form.cleaned_data["right_document"]
+            left_document = form.cleaned_data["resolved_left_document"]
+            right_document = form.cleaned_data["resolved_right_document"]
             left_text = form.cleaned_data["resolved_left_text"]
             right_text = form.cleaned_data["resolved_right_text"]
 
@@ -46,6 +46,8 @@ def compare(request):
                 owner=request.user,
                 left_text=left_text,
                 right_text=right_text,
+                left_title=form.cleaned_data["resolved_left_title"],
+                right_title=form.cleaned_data["resolved_right_title"],
                 left_document=left_document,
                 right_document=right_document,
                 probability=probability,
@@ -117,7 +119,7 @@ def search(request):
             limit=int(form.cleaned_data["limit"]),
         )
         if not results:
-            messages.info(request, "Совпадений в корпусе не найдено.")
+            messages.info(request, "Совпадений среди источников не найдено.")
 
     return render(
         request,

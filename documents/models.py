@@ -50,7 +50,13 @@ class Document(models.Model):
     )
     error_message = models.TextField("Сообщение об ошибке", blank=True)
 
-    is_corpus = models.BooleanField("Входит в корпус для поиска", default=False, db_index=True)
+    is_corpus = models.BooleanField(
+        "Источник для поиска совпадений",
+        default=False,
+        db_index=True,
+        help_text="Эталонный документ (учебник, статья, прошлая работа), "
+        "с которым сравниваются проверяемые тексты.",
+    )
 
     created_at = models.DateTimeField("Создан", auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField("Обновлён", auto_now=True)

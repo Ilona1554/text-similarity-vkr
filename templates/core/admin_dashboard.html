@@ -37,7 +37,7 @@
       <div class="card-body">
         <div class="small text-secondary">Документы</div>
         <div class="fs-3 fw-semibold">{{ documents_total }}</div>
-        <div class="small text-secondary">в корпусе: {{ corpus_total }}</div>
+        <div class="small text-secondary">источников: {{ corpus_total }}</div>
       </div>
     </div>
   </div>
@@ -186,7 +186,7 @@
             <i class="bi bi-database me-2"></i>Наборы данных
           </a>
           <a class="list-group-item list-group-item-action px-0" href="{% url 'documents:list' %}">
-            <i class="bi bi-folder2-open me-2"></i>Корпус документов
+            <i class="bi bi-folder2-open me-2"></i>Документы
           </a>
           <a class="list-group-item list-group-item-action px-0" href="{% url 'reports:list' %}">
             <i class="bi bi-file-earmark-text me-2"></i>Отчёты

@@ -4,8 +4,8 @@ from __future__ import annotations
 NAV_ITEMS: list[dict] = [
     {"label": "Главная", "url_name": "core:home", "icon": "house", "enabled": True},
     {"label": "Проверка пары", "url_name": "similarity:compare", "icon": "shuffle", "enabled": True},
-    {"label": "Поиск по корпусу", "url_name": "similarity:search", "icon": "search", "enabled": True},
-    {"label": "Корпус документов", "url_name": "documents:list", "icon": "folder2-open", "enabled": True},
+    {"label": "Поиск по источникам", "url_name": "similarity:search", "icon": "search", "enabled": True},
+    {"label": "Документы", "url_name": "documents:list", "icon": "folder2-open", "enabled": True},
     {
         "label": "Данные для обучения",
         "url_name": "ml:dataset_list",

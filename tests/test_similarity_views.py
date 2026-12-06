@@ -93,6 +93,56 @@ def test_compare_rejects_short_texts(client, user):
 
 
 @pytest.mark.django_db
+def test_compare_accepts_uploaded_file(client, user, media_root):
+    client.force_login(user)
+    response = client.post(
+        reverse("similarity:compare"),
+        {
+            "left_file": SimpleUploadedFile("работа.txt", LEFT.encode("utf-8")),
+            "right_text": RIGHT,
+        },
+    )
+
+    comparison = Comparison.objects.latest("created_at")
+    assert response.status_code == 302
+    assert comparison.left_title == "работа"
+    assert comparison.left_document is None
+    assert comparison.left_text.startswith("Проверка текстовых документов")
+
+
+@pytest.mark.django_db
+def test_compare_file_has_priority_over_text(client, user, media_root):
+    client.force_login(user)
+    client.post(
+        reverse("similarity:compare"),
+        {
+            "left_file": SimpleUploadedFile("файл.txt", LEFT.encode("utf-8")),
+            "left_text": RIGHT,
+            "right_text": RIGHT,
+        },
+    )
+
+    comparison = Comparison.objects.latest("created_at")
+    assert comparison.left_text.startswith("Проверка текстовых документов")
+
+
+@pytest.mark.django_db
+def test_compare_rejects_invalid_uploaded_file(client, user, media_root):
+    client.force_login(user)
+    response = client.post(
+        reverse("similarity:compare"),
+        {
+            "left_file": SimpleUploadedFile("virus.exe", b"MZ"),
+            "right_text": RIGHT,
+        },
+    )
+
+    assert response.status_code == 200
+    assert Comparison.objects.count() == 0
+    assert "Неподдерживаемый формат" in response.content.decode("utf-8")
+
+
+@pytest.mark.django_db
 def test_result_page_shows_metrics_and_highlight(client, user):
     comparison = compare_and_save(owner=user, left_text=LEFT, right_text=LEFT)
     client.force_login(user)

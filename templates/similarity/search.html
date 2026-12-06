@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 
-{% block title %}Поиск по корпусу{% endblock %}
-{% block breadcrumb_current %}Поиск по корпусу{% endblock %}
+{% block title %}Поиск по источникам{% endblock %}
+{% block breadcrumb_current %}Поиск по источникам{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
-    <h1 class="h3 fw-semibold mb-1">Поиск похожих документов</h1>
+    <h1 class="h3 fw-semibold mb-1">Поиск по источникам</h1>
     <p class="text-secondary mb-0">
-      Ранжирование документов корпуса по BM25. В корпусе: {{ corpus_size }} документ(ов).
+      Ранжирование документов-источников по BM25. Источников в базе: {{ corpus_size }}.
     </p>
   </div>
   <a class="btn btn-outline-secondary btn-sm" href="{% url 'documents:list' %}?corpus=1">
-    <i class="bi bi-folder2-open me-1"></i>Состав корпуса
+    <i class="bi bi-folder2-open me-1"></i>Показать источники
   </a>
 </div>
 
@@ -83,7 +83,8 @@
   </div>
 {% elif request.method == "POST" %}
   <div class="alert alert-secondary">
-    По запросу ничего не найдено. Проверьте, что нужные документы отмечены как «в корпусе».
+    По запросу ничего не найдено. Проверьте, что нужные документы отмечены как «источник»
+    на странице «Документы».
   </div>
 {% endif %}
 {% endblock %}

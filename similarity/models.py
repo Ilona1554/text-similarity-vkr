@@ -8,7 +8,7 @@ class Comparison(models.Model):
 
     class Mode(models.TextChoices):
         PAIR = "pair", "Пара текстов"
-        CORPUS = "corpus", "Поиск по корпусу"
+        CORPUS = "corpus", "Поиск по источникам"
 
     class Verdict(models.TextChoices):
         DUPLICATE = "duplicate", "Полное совпадение"

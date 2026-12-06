@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}Корпус документов{% endblock %}
-{% block breadcrumb_current %}Корпус документов{% endblock %}
+{% block title %}Документы{% endblock %}
+{% block breadcrumb_current %}Документы{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
-    <h1 class="h3 fw-semibold mb-1">Корпус документов</h1>
+    <h1 class="h3 fw-semibold mb-1">Документы</h1>
     <p class="text-secondary mb-0">
-      Загруженные документы. Отмеченные как «в корпусе» участвуют в поиске совпадений.
+      Все загруженные документы. Отмеченные как «источник» участвуют в поиске совпадений —
+      с ними сравниваются проверяемые работы.
     </p>
   </div>
   <a class="btn btn-primary" href="{% url 'documents:upload' %}">
@@ -26,7 +27,7 @@
     <div class="form-check mt-4">
       <input class="form-check-input" type="checkbox" id="corpus" name="corpus" value="1"
              {% if only_corpus %}checked{% endif %}>
-      <label class="form-check-label small" for="corpus">Только документы корпуса</label>
+      <label class="form-check-label small" for="corpus">Только источники для поиска</label>
     </div>
   </div>
   <div class="col-md-2 d-grid">
@@ -44,7 +45,7 @@
           <th>Название</th>
           <th>Тип</th>
           <th class="text-end">Слов</th>
-          <th>Корпус</th>
+          <th>Роль</th>
           <th>Статус</th>
           <th>Загружен</th>
           <th></th>
@@ -63,9 +64,9 @@
             <td class="text-end">{{ document.word_count }}</td>
             <td>
               {% if document.is_corpus %}
-                <span class="badge text-bg-success">да</span>
+                <span class="badge text-bg-success">источник</span>
               {% else %}
-                <span class="badge text-bg-light border">нет</span>
+                <span class="badge text-bg-light border">проверяемый</span>
               {% endif %}
             </td>
             <td>

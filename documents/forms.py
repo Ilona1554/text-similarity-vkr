@@ -24,8 +24,13 @@ class DocumentUploadForm(forms.Form):
         ),
     )
     is_corpus = forms.BooleanField(
-        label="Добавить в корпус для поиска совпадений",
+        label="Сделать источником для поиска совпадений",
         required=False,
+        help_text=(
+            "Источник — эталонный документ (учебник, статья, работа прошлых лет). "
+            "С ним сравниваются проверяемые работы. Обычные загруженные документы "
+            "в поиск по источникам не попадают."
+        ),
         widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
     )
 

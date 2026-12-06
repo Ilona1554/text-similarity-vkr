@@ -1,9 +1,15 @@
 """Формы раздела сравнения текстов."""
 from __future__ import annotations
 
+from pathlib import Path
+
 from django import forms
+from django.core.exceptions import ValidationError
 
 from documents.models import Document
+from documents.services import extract_text, validate_upload
+
+MIN_TEXT_LENGTH = 30
 
 
 def _document_choices(user):
@@ -14,34 +20,52 @@ def _document_choices(user):
 
 
 class CompareForm(forms.Form):
-    """Сравнение пары текстов: из документов или вставкой вручную."""
+    """Сравнение пары текстов: файл, документ из базы или вставленный текст.
 
+    Приоритет источника: загруженный файл → вставленный текст → выбранный документ.
+    """
+
+    left_file = forms.FileField(
+        label="Файл (TXT, DOCX, PDF)",
+        required=False,
+        widget=forms.ClearableFileInput(
+            attrs={"class": "form-control", "accept": ".txt,.docx,.pdf"}
+        ),
+    )
     left_document = forms.ModelChoiceField(
-        label="Левый документ",
+        label="…или выбрать документ из загруженных",
         queryset=Document.objects.none(),
         required=False,
-        empty_label="— выбрать документ —",
+        empty_label="— не выбран —",
         widget=forms.Select(attrs={"class": "form-select"}),
     )
     left_text = forms.CharField(
-        label="Левый текст",
+        label="…или вставить текст",
         required=False,
         widget=forms.Textarea(
-            attrs={"class": "form-control", "rows": 9, "placeholder": "Вставьте текст или выберите документ выше"}
+            attrs={"class": "form-control", "rows": 8, "placeholder": "Вставьте текст"}
+        ),
+    )
+
+    right_file = forms.FileField(
+        label="Файл (TXT, DOCX, PDF)",
+        required=False,
+        widget=forms.ClearableFileInput(
+            attrs={"class": "form-control", "accept": ".txt,.docx,.pdf"}
         ),
     )
     right_document = forms.ModelChoiceField(
-        label="Правый документ",
+        label="…или выбрать документ из загруженных",
         queryset=Document.objects.none(),
         required=False,
-        empty_label="— выбрать документ —",
+        empty_label="— не выбран —",
         widget=forms.Select(attrs={"class": "form-select"}),
     )
     right_text = forms.CharField(
-        label="Правый текст",
+        label="…или вставить текст",
         required=False,
         widget=forms.Textarea(
-            attrs={"class": "form-control", "rows": 9, "placeholder": "Вставьте текст или выберите документ выше"}
+            attrs={"class": "form-control", "rows": 8, "placeholder": "Вставьте текст"}
         ),
     )
 
@@ -51,26 +75,54 @@ class CompareForm(forms.Form):
         self.fields["left_document"].queryset = choices
         self.fields["right_document"].queryset = choices
 
+    def _resolve(self, prefix: str, cleaned: dict) -> tuple[str, Document | None, str]:
+        """Определить текст, документ и название для одной стороны сравнения."""
+        uploaded = cleaned.get(f"{prefix}_file")
+        document = cleaned.get(f"{prefix}_document")
+        text = (cleaned.get(f"{prefix}_text") or "").strip()
+
+        if uploaded:
+            try:
+                validate_upload(uploaded)
+                text = extract_text(uploaded.name, uploaded.read())
+            except ValidationError as exc:
+                self.add_error(f"{prefix}_file", exc)
+                return "", None, ""
+            return text, None, Path(uploaded.name).stem
+
+        if text:
+            return text, None, "Вставленный текст"
+
+        if document is not None:
+            return document.content, document, document.title
+
+        return "", None, ""
+
     def clean(self):
         cleaned = super().clean()
-        left = (cleaned.get("left_text") or "").strip() or self._document_text(cleaned.get("left_document"))
-        right = (cleaned.get("right_text") or "").strip() or self._document_text(cleaned.get("right_document"))
 
-        if len(left) < 30 or len(right) < 30:
-            raise forms.ValidationError(
-                "Для сравнения нужны два текста длиной не менее 30 символов каждый."
+        left_text, left_document, left_title = self._resolve("left", cleaned)
+        right_text, right_document, right_title = self._resolve("right", cleaned)
+
+        if self.errors:
+            return cleaned
+
+        if len(left_text) < MIN_TEXT_LENGTH or len(right_text) < MIN_TEXT_LENGTH:
+            raise ValidationError(
+                f"Для сравнения нужны два текста длиной не менее {MIN_TEXT_LENGTH} символов каждый."
             )
-        cleaned["resolved_left_text"] = left
-        cleaned["resolved_right_text"] = right
-        return cleaned
 
-    @staticmethod
-    def _document_text(document: Document | None) -> str:
-        return document.content if document else ""
+        cleaned["resolved_left_text"] = left_text
+        cleaned["resolved_right_text"] = right_text
+        cleaned["resolved_left_document"] = left_document
+        cleaned["resolved_right_document"] = right_document
+        cleaned["resolved_left_title"] = left_title
+        cleaned["resolved_right_title"] = right_title
+        return cleaned
 
 
 class SearchForm(forms.Form):
-    """Поиск похожих документов в корпусе."""
+    """Поиск похожих документов среди источников."""
 
     query = forms.CharField(
         label="Текст для поиска",

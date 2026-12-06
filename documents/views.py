@@ -5,7 +5,9 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
+from accounts.permissions import analyst_required
 from documents.forms import DocumentUploadForm
 from documents.models import Document
 from documents.services import ingest_document, visible_documents
@@ -98,3 +100,28 @@ def document_detail(request, pk: int):
         "preview_truncated": len(document.content) > preview_limit,
     }
     return render(request, "documents/detail.html", context)
+
+
+@login_required
+@analyst_required
+@require_POST
+def toggle_corpus(request, pk: int):
+    """Переключить роль документа: источник для поиска ↔ проверяемый документ."""
+    document = get_object_or_404(visible_documents(request.user), pk=pk)
+    document.is_corpus = not document.is_corpus
+    document.save(update_fields=["is_corpus", "updated_at"])
+
+    from core.audit import log_action
+
+    log_action(
+        request,
+        "document.toggle_corpus",
+        obj=document,
+        details={"is_corpus": document.is_corpus},
+    )
+
+    if document.is_corpus:
+        messages.success(request, "Документ отмечен как источник для поиска совпадений.")
+    else:
+        messages.success(request, "Документ больше не участвует в поиске как источник.")
+    return redirect("documents:detail", pk=document.pk)

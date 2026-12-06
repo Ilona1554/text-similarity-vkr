@@ -89,3 +89,37 @@ def test_detail_is_not_available_for_foreign_document(client, user, other_user):
     client.force_login(user)
     response = client.get(reverse("documents:detail", args=[document.pk]))
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_analyst_toggles_corpus_role(client, analyst):
+    document = ingest_document(
+        user=analyst,
+        uploaded_file=SimpleUploadedFile("source.txt", TEXT.encode("utf-8")),
+        title="Источник",
+    )
+    client.force_login(analyst)
+
+    client.post(reverse("documents:toggle_corpus", args=[document.pk]))
+    document.refresh_from_db()
+    assert document.is_corpus is True
+
+    client.post(reverse("documents:toggle_corpus", args=[document.pk]))
+    document.refresh_from_db()
+    assert document.is_corpus is False
+
+
+@pytest.mark.django_db
+def test_user_cannot_toggle_corpus_role(client, user):
+    document = ingest_document(
+        user=user,
+        uploaded_file=SimpleUploadedFile("own.txt", TEXT.encode("utf-8")),
+        title="Свой",
+    )
+    client.force_login(user)
+
+    response = client.post(reverse("documents:toggle_corpus", args=[document.pk]))
+
+    assert response.status_code == 403
+    document.refresh_from_db()
+    assert document.is_corpus is False
