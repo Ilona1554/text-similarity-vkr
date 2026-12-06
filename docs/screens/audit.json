@@ -139,7 +139,7 @@
       "engine": "chromium",
       "device": "mobile",
       "page": "result",
-      "url": "/similarity/result/52/",
+      "url": "/similarity/result/62/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/chromium/mobile/result.jpg"
@@ -283,7 +283,7 @@
       "engine": "chromium",
       "device": "tablet",
       "page": "result",
-      "url": "/similarity/result/53/",
+      "url": "/similarity/result/63/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/chromium/tablet/result.jpg"
@@ -427,7 +427,7 @@
       "engine": "chromium",
       "device": "desktop",
       "page": "result",
-      "url": "/similarity/result/54/",
+      "url": "/similarity/result/64/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/chromium/desktop/result.jpg"
@@ -571,7 +571,7 @@
       "engine": "firefox",
       "device": "mobile",
       "page": "result",
-      "url": "/similarity/result/55/",
+      "url": "/similarity/result/65/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/firefox/mobile/result.jpg"
@@ -715,7 +715,7 @@
       "engine": "firefox",
       "device": "tablet",
       "page": "result",
-      "url": "/similarity/result/56/",
+      "url": "/similarity/result/66/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/firefox/tablet/result.jpg"
@@ -859,7 +859,7 @@
       "engine": "firefox",
       "device": "desktop",
       "page": "result",
-      "url": "/similarity/result/57/",
+      "url": "/similarity/result/67/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/firefox/desktop/result.jpg"

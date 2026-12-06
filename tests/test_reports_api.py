@@ -77,7 +77,7 @@ def test_profile_updates_user_data(client, user):
             "first_name": "Иван",
             "last_name": "Иванов",
             "email": "ivan@example.com",
-            "organization": "МУ им. Витте",
+            "organization": "ООО Пример",
             "position": "Студент",
         },
         follow=True,

@@ -19,7 +19,7 @@ class DatasetUploadForm(forms.ModelForm):
         model = Dataset
         fields = ["name", "description", "file"]
         widgets = {
-            "name": forms.TextInput(attrs={"class": "form-control", "placeholder": "Например: корпус кафедры"}),
+            "name": forms.TextInput(attrs={"class": "form-control", "placeholder": "Например: корпус документов"}),
             "description": forms.Textarea(attrs={"class": "form-control", "rows": 2}),
             "file": forms.ClearableFileInput(attrs={"class": "form-control", "accept": ".csv"}),
         }

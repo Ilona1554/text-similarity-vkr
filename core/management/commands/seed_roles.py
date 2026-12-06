@@ -15,7 +15,7 @@ DEMO_USERS = [
         "username": "admin",
         "email": "admin@textsim.local",
         "first_name": "Администратор",
-        "last_name": "Системы",
+        "last_name": "",
         "role": User.Role.ADMIN,
         "position": "Администратор сервиса",
         "is_staff": True,
@@ -24,18 +24,18 @@ DEMO_USERS = [
     {
         "username": "analyst",
         "email": "analyst@textsim.local",
-        "first_name": "Анна",
-        "last_name": "Аналитик",
+        "first_name": "Аналитик",
+        "last_name": "",
         "role": User.Role.ANALYST,
         "position": "Аналитик учебного отдела",
     },
     {
         "username": "user",
         "email": "user@textsim.local",
-        "first_name": "Иван",
-        "last_name": "Преподаватель",
+        "first_name": "Пользователь",
+        "last_name": "",
         "role": User.Role.USER,
-        "position": "Преподаватель кафедры",
+        "position": "Преподаватель",
     },
 ]
 
