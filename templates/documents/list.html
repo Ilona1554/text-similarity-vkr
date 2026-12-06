@@ -4,8 +4,8 @@
 {% block breadcrumb_current %}Документы{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-  <div>
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div class="me-3">
     <h1 class="h3 fw-semibold mb-1">Документы</h1>
     <p class="text-secondary mb-0">
       Все загруженные документы. Отмеченные как «источник» участвуют в поиске совпадений —
@@ -23,8 +23,8 @@
     <input type="search" id="q" name="q" value="{{ query }}" class="form-control"
            placeholder="Например: курсовая работа">
   </div>
-  <div class="col-md-4">
-    <div class="form-check mt-4">
+  <div class="col-md-4 d-flex align-items-end">
+    <div class="form-check mb-2">
       <input class="form-check-input" type="checkbox" id="corpus" name="corpus" value="1"
              {% if only_corpus %}checked{% endif %}>
       <label class="form-check-label small" for="corpus">Только источники для поиска</label>
@@ -60,22 +60,22 @@
               </a>
               <div class="small text-secondary">{{ document.short_content|truncatechars:90 }}</div>
             </td>
-            <td><span class="badge text-bg-light border">{{ document.get_file_type_display }}</span></td>
+            <td><span class="badge badge-soft badge-soft-secondary">{{ document.get_file_type_display }}</span></td>
             <td class="text-end">{{ document.word_count }}</td>
             <td>
               {% if document.is_corpus %}
-                <span class="badge text-bg-success">источник</span>
+                <span class="badge badge-soft badge-soft-success">Источник</span>
               {% else %}
-                <span class="badge text-bg-light border">проверяемый</span>
+                <span class="badge badge-soft badge-soft-secondary">Проверяемый</span>
               {% endif %}
             </td>
             <td>
               {% if document.status == "extracted" %}
-                <span class="badge text-bg-success">извлечён</span>
+                <span class="badge badge-soft badge-soft-success">Извлечён</span>
               {% elif document.status == "failed" %}
-                <span class="badge text-bg-danger">ошибка</span>
+                <span class="badge badge-soft badge-soft-danger">Ошибка</span>
               {% else %}
-                <span class="badge text-bg-secondary">{{ document.get_status_display }}</span>
+                <span class="badge badge-soft badge-soft-secondary">{{ document.get_status_display }}</span>
               {% endif %}
             </td>
             <td class="small text-secondary">{{ document.created_at|date:"d.m.Y H:i" }}</td>

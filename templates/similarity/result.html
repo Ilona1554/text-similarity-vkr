@@ -13,7 +13,7 @@
       {{ comparison.duration_ms }} мс
     </div>
   </div>
-  <div class="d-flex gap-2">
+  <div class="d-flex flex-wrap gap-2">
     <form method="post" action="{% url 'reports:create' comparison.pk %}">
       {% csrf_token %}
       <input type="hidden" name="format" value="docx">
@@ -35,7 +35,7 @@
       <i class="bi bi-clock-history me-1"></i>История
     </a>
     <a class="btn btn-outline-secondary btn-sm" href="{% url 'reports:list' %}">
-      <i class="bi bi-file-earmark-text me-1"></i>Все отчёты
+      <i class="bi bi-file-earmark-text me-1"></i>Отчёты проверок
     </a>
   </div>
 </div>
@@ -105,7 +105,7 @@
                     Текст 1: {{ fragment.left_start }}–{{ fragment.left_end }} ·
                     Текст 2: {{ fragment.right_start }}–{{ fragment.right_end }}
                   </span>
-                  <span class="badge text-bg-light border">{{ fragment.similarity|floatformat:2 }}</span>
+                  <span class="badge badge-soft badge-soft-secondary">{{ fragment.similarity|floatformat:2 }}</span>
                 </div>
                 <div class="small">{{ fragment.text|truncatechars:220 }}</div>
               </div>

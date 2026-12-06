@@ -62,3 +62,144 @@ code {
     padding-bottom: 2rem;
   }
 }
+
+/* --- Единый стиль бейджей: мягкий фон, тонкая рамка, тёмный текст --- */
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  text-align: center;
+  word-break: keep-all;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  padding: 0.34em 0.66em;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-soft-success {
+  color: #146c43;
+  background-color: #d1e7dd;
+  border-color: #a3cfbb;
+}
+
+.badge-soft-warning {
+  color: #8a6d00;
+  background-color: #fff3cd;
+  border-color: #ffe69c;
+}
+
+.badge-soft-danger {
+  color: #a52834;
+  background-color: #f8d7da;
+  border-color: #f1aeb5;
+}
+
+.badge-soft-info {
+  color: #055160;
+  background-color: #cff4fc;
+  border-color: #9eeaf9;
+}
+
+.badge-soft-secondary {
+  color: #41464b;
+  background-color: #e9ecef;
+  border-color: #cfd4d9;
+}
+
+.badge-soft-primary {
+  color: #084298;
+  background-color: #e7f0ff;
+  border-color: #b6d4fe;
+}
+
+/* --- Кнопки: единая форма и мягкий hover --- */
+.btn {
+  border-radius: 0.55rem;
+  font-weight: 500;
+}
+
+.btn-sm {
+  border-radius: 0.5rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.btn-outline-secondary {
+  border-color: #ced4da;
+  color: #495057;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f1f3f5;
+  color: #212529;
+  border-color: #adb5bd;
+}
+
+.btn-outline-primary:hover {
+  background-color: #e7f0ff;
+  color: #0a58ca;
+}
+
+.btn-outline-success:hover {
+  background-color: #e3f3ea;
+  color: #146c43;
+}
+
+.btn-outline-warning:hover {
+  background-color: #fff6df;
+  color: #8a6d00;
+}
+
+/* --- Фильтры-таблетки: счётчик не выглядит кнопкой --- */
+.nav-pills .nav-link {
+  font-size: 0.9rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 0.55rem;
+  color: #495057;
+}
+
+.nav-pills .nav-link.active {
+  background-color: #e7f0ff;
+  color: #084298;
+  font-weight: 600;
+}
+
+.nav-pills .nav-link .badge-count {
+  display: inline-block;
+  min-width: 1.4rem;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.45rem;
+  opacity: 0.75;
+}
+
+/* --- Поля ввода: одинаковые подсказки --- */
+.form-control::placeholder,
+.form-select::placeholder {
+  color: #9aa4b2;
+  opacity: 1;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+}
+
+.table td .badge-soft,
+.table th .badge-soft {
+  vertical-align: middle;
+}

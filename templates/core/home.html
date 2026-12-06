@@ -3,47 +3,31 @@
 {% block title %}Главная{% endblock %}
 {% block breadcrumb_current %}Главная{% endblock %}
 
+{% block breadcrumbs %}
+  <li class="breadcrumb-item active" aria-current="page">Главная</li>
+{% endblock %}
+
 {% block content %}
 <div class="p-4 p-lg-5 mb-4 bg-white rounded-4 shadow-sm">
-  <div class="row align-items-center g-4">
-    <div class="col-lg-8">
-      <span class="badge text-bg-primary mb-2">Преддипломная практика · ВКР</span>
-      <h1 class="h2 fw-semibold mb-3">Сервис анализа схожести текстов</h1>
-      <p class="lead mb-3">
-        Веб-приложение для проверки текстовых документов на заимствования и смысловую близость.
-        Сравнивает пары документов, ищет совпадения по базе источников и оценивает близость
-        с помощью методов обработки естественного языка и машинного обучения.
-      </p>
-      <p class="text-secondary mb-4">
-        Сервис предназначен для учебного подразделения: помогает эксперту быстро определить,
-        содержит ли работа фрагменты других документов, и формирует воспроизводимый отчёт
-        с указанием совпавших фрагментов.
-      </p>
-      <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-primary" href="{% url 'similarity:compare' %}">
-          <i class="bi bi-shuffle me-1"></i>Проверить пару текстов
-        </a>
-        <a class="btn btn-outline-secondary" href="{% url 'core:help' %}">
-          <i class="bi bi-question-circle me-1"></i>Как это работает
-        </a>
-      </div>
-    </div>
-    <div class="col-lg-4">
-      <div class="border rounded-3 p-3 bg-body-tertiary">
-        <div class="small text-secondary mb-1">Текущий статус разработки</div>
-        <div class="fw-semibold mb-2">Этап 1: модель данных и каркас</div>
-        <div class="progress" role="progressbar" aria-label="Готовность проекта"
-             aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
-          <div class="progress-bar" style="width: 30%"></div>
-        </div>
-        <ul class="small text-secondary mt-3 mb-0 ps-3">
-          <li>каркас и роли — готово</li>
-          <li>модель данных — готово</li>
-          <li>метрики схожести — в работе</li>
-          <li>модель ML — следующий этап</li>
-        </ul>
-      </div>
-    </div>
+  <span class="badge badge-soft badge-soft-primary mb-3">Анализ схожести текстов</span>
+  <h1 class="h2 fw-semibold mb-3">Сервис анализа схожести текстов</h1>
+  <p class="lead mb-3">
+    Веб-приложение для проверки текстовых документов на заимствования и смысловую близость.
+    Сравнивает пары документов, ищет совпадения по базе источников и оценивает близость
+    с помощью методов обработки естественного языка и машинного обучения.
+  </p>
+  <p class="text-secondary mb-4">
+    Сервис предназначен для учебного подразделения: помогает эксперту быстро определить,
+    содержит ли работа фрагменты других документов, и формирует воспроизводимый отчёт
+    с указанием совпавших фрагментов.
+  </p>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="{% url 'similarity:compare' %}">
+      <i class="bi bi-shuffle me-1"></i>Проверить пару текстов
+    </a>
+    <a class="btn btn-outline-secondary" href="{% url 'core:help' %}">
+      <i class="bi bi-question-circle me-1"></i>Как это работает
+    </a>
   </div>
 </div>
 
@@ -98,51 +82,27 @@
   </div>
 </div>
 
-<div class="row g-4">
-  <div class="col-lg-7">
-    <div class="card border-0 shadow-sm h-100">
-      <div class="card-body">
-        <h2 class="h5 fw-semibold mb-3">Как проходит проверка</h2>
-        <ol class="list-group list-group-numbered list-group-flush">
-          <li class="list-group-item bg-transparent px-0">
-            <span class="fw-semibold">Загрузка.</span> Документ в формате TXT, DOCX или PDF
-            загружается в систему, текст извлекается и сохраняется в базе данных.
-          </li>
-          <li class="list-group-item bg-transparent px-0">
-            <span class="fw-semibold">Нормализация.</span> Текст приводится к сравнимому виду:
-            регистр, пунктуация, ё→е, пробелы, разбиение на предложения и шинглы.
-          </li>
-          <li class="list-group-item bg-transparent px-0">
-            <span class="fw-semibold">Сравнение.</span> Вычисляются лексические метрики,
-            выполняется поиск по источникам и рассчитывается ML-оценка близости.
-          </li>
-          <li class="list-group-item bg-transparent px-0">
-            <span class="fw-semibold">Отчёт.</span> Формируется результат с подсветкой
-            совпавших фрагментов; отчёт сохраняется в историю и выгружается в файл.
-          </li>
-        </ol>
-      </div>
-    </div>
-  </div>
-  <div class="col-lg-5">
-    <div class="card border-0 shadow-sm h-100">
-      <div class="card-body">
-        <h2 class="h5 fw-semibold mb-3">Технологическая основа</h2>
-        <dl class="row small mb-0">
-          <dt class="col-5">Бэкенд</dt><dd class="col-7">Python 3.12, Django 5.1</dd>
-          <dt class="col-5">База данных</dt><dd class="col-7">PostgreSQL (SQLite локально)</dd>
-          <dt class="col-5">NLP</dt><dd class="col-7">scikit-learn, TF-IDF, шинглы</dd>
-          <dt class="col-5">Модель</dt><dd class="col-7">логистическая регрессия + эмбеддинги</dd>
-          <dt class="col-5">Интерфейс</dt><dd class="col-7">Bootstrap 5, адаптивная вёрстка</dd>
-          <dt class="col-5">Развёртывание</dt><dd class="col-7">бесплатный хостинг, git</dd>
-        </dl>
-        <hr>
-        <p class="small text-secondary mb-0">
-          Работа выполняется в рамках преддипломной практики и является основой
-          выпускной квалификационной работы по направлению 09.03.03 «Прикладная информатика».
-        </p>
-      </div>
-    </div>
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <h2 class="h5 fw-semibold mb-3">Как проходит проверка</h2>
+    <ol class="list-group list-group-numbered list-group-flush">
+      <li class="list-group-item bg-transparent px-0">
+        <span class="fw-semibold">Загрузка.</span> Документ в формате TXT, DOCX или PDF
+        загружается в систему, текст извлекается и сохраняется в базе данных.
+      </li>
+      <li class="list-group-item bg-transparent px-0">
+        <span class="fw-semibold">Нормализация.</span> Текст приводится к сравнимому виду:
+        регистр, пунктуация, ё→е, пробелы, разбиение на предложения и шинглы.
+      </li>
+      <li class="list-group-item bg-transparent px-0">
+        <span class="fw-semibold">Сравнение.</span> Вычисляются лексические метрики,
+        выполняется поиск по источникам и рассчитывается ML-оценка близости.
+      </li>
+      <li class="list-group-item bg-transparent px-0">
+        <span class="fw-semibold">Отчёт.</span> Формируется результат с подсветкой
+        совпавших фрагментов; отчёт сохраняется в историю и выгружается в файл.
+      </li>
+    </ol>
   </div>
 </div>
 {% endblock %}

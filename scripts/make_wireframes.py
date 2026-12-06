@@ -27,8 +27,8 @@ OK_SOFT = "#d1e7dd"
 NAV = [
     "Главная",
     "Проверка пары",
-    "Поиск по корпусу",
-    "Корпус документов",
+    "Поиск по источникам",
+    "Документы",
     "Данные для обучения",
     "Обучение модели",
     "Модели",
@@ -159,7 +159,7 @@ def page_home() -> str:
     ]
     card_w = (w - 3 * 16) / 4
     for index, (label, hint) in enumerate(
-        [("Попарное сравнение", "5 метрик"), ("Поиск по корпусу", "BM25"), ("ML-оценка", "вероятность"), ("Отчёты", "DOCX / XLSX")]
+        [("Попарное сравнение", "5 метрик"), ("Поиск по источникам", "BM25"), ("ML-оценка", "вероятность"), ("Отчёты", "DOCX / XLSX")]
     ):
         cx = x + index * (card_w + 16)
         b.append(rect(cx, y + 230, card_w, 120))
@@ -225,7 +225,7 @@ def page_documents_list() -> str:
         table(x, y + 84, w, ["Название", "Тип", "Слов", "Корпус", "Статус", "Дата"], rows=7,
               widths=[420, 70, 20, 90, 110, 130]),
     ]
-    return shell("Корпус документов", "".join(b), active="Корпус документов")
+    return shell("Документы", "".join(b), active="Документы")
 
 
 def page_upload() -> str:
@@ -237,7 +237,7 @@ def page_upload() -> str:
         field(x + 24, y + 100, 552, "Файл документа (TXT, DOCX, PDF)"),
         field(x + 24, y + 166, 552, "Название (необязательно)"),
         rect(x + 24, y + 226, 16, 16),
-        text(x + 48, y + 239, "Добавить в корпус для поиска", size=12, fill=INK),
+        text(x + 48, y + 239, "Сделать источником для поиска", size=12, fill=INK),
         button(x + 24, y + 270, "Загрузить и извлечь текст", w=260),
         rect(x + 624, y, w - 624, 190),
         text(x + 648, y + 34, "Требования к файлу", size=15, fill=INK, weight="700"),
@@ -246,7 +246,7 @@ def page_upload() -> str:
         text(x + 648, y + 242, "Что произойдёт дальше", size=15, fill=INK, weight="700"),
         lines_block(x + 648, y + 264, 320, count=3, gap=14),
     ]
-    return shell("Загрузка документа", "".join(b), active="Корпус документов")
+    return shell("Загрузка документа", "".join(b), active="Документы")
 
 
 def page_detail() -> str:
@@ -265,7 +265,7 @@ def page_detail() -> str:
     b.append(rect(x + 356, y + 146, w - 372, 236, fill="#f1f5f9", stroke=LINE))
     for index in range(8):
         b.append(lines_block(x + 376, y + 170 + index * 24, w - 412, count=1, gap=10))
-    return shell("Карточка документа", "".join(b), active="Корпус документов")
+    return shell("Карточка документа", "".join(b), active="Документы")
 
 
 def page_compare() -> str:
@@ -316,7 +316,7 @@ def page_search() -> str:
         button(x + 880, y + 50, "Найти", w=110),
         table(x, y + 196, w, ["#", "Документ", "Релевантность", "BM25"], rows=6, widths=[50, 560, 240, 120]),
     ]
-    return shell("Поиск по корпусу", "".join(b), active="Поиск по корпусу")
+    return shell("Поиск по источникам", "".join(b), active="Поиск по источникам")
 
 
 def page_history() -> str:
@@ -463,12 +463,12 @@ PAGES = {
     "01_home": ("Главная", page_home),
     "02_login": ("Вход", page_login),
     "03_profile": ("Личный кабинет", page_profile),
-    "04_documents_list": ("Корпус документов", page_documents_list),
+    "04_documents_list": ("Документы", page_documents_list),
     "05_document_upload": ("Загрузка документа", page_upload),
     "06_document_detail": ("Карточка документа", page_detail),
     "07_compare": ("Проверка пары текстов", page_compare),
     "08_result": ("Результат проверки", page_result),
-    "09_search": ("Поиск по корпусу", page_search),
+    "09_search": ("Поиск по источникам", page_search),
     "10_history": ("История проверок", page_history),
     "11_ml_datasets": ("Данные для обучения", page_datasets),
     "12_ml_train": ("Обучение модели", page_train),

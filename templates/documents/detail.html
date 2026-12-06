@@ -78,7 +78,7 @@
           <dt class="col-5">Язык</dt><dd class="col-7">{{ document.language }}</dd>
           <dt class="col-5">Статус</dt><dd class="col-7">{{ document.get_status_display }}</dd>
           <dt class="col-5">Источник для поиска</dt>
-          <dd class="col-7">{% if document.is_corpus %}да{% else %}нет{% endif %}</dd>
+          <dd class="col-7">{% if document.is_corpus %}<span class="badge badge-soft badge-soft-success">Да</span>{% else %}<span class="badge badge-soft badge-soft-secondary">Нет</span>{% endif %}</dd>
           <dt class="col-5">Хеш</dt>
           <dd class="col-7"><code class="small">{{ document.content_hash|slice:":16" }}…</code></dd>
         </dl>

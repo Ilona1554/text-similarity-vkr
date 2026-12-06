@@ -79,13 +79,13 @@
                   <td class="small">{{ run.params.model_kind|default:"—" }}</td>
                   <td>
                     {% if run.status == "done" %}
-                      <span class="badge text-bg-success">завершено</span>
+                      <span class="badge badge-soft badge-soft-success">Завершено</span>
                     {% elif run.status == "running" %}
-                      <span class="badge text-bg-warning">выполняется</span>
+                      <span class="badge badge-soft badge-soft-warning">Выполняется</span>
                     {% elif run.status == "failed" %}
-                      <span class="badge text-bg-danger">ошибка</span>
+                      <span class="badge badge-soft badge-soft-danger">Ошибка</span>
                     {% else %}
-                      <span class="badge text-bg-secondary">ожидает</span>
+                      <span class="badge badge-soft badge-soft-secondary">Ожидает</span>
                     {% endif %}
                   </td>
                   <td class="text-end small">{{ run.metrics.accuracy|default:"—" }}</td>
@@ -103,7 +103,7 @@
           <div class="d-flex align-items-center gap-2 mb-2">
             <div class="spinner-border spinner-border-sm text-warning" role="status"></div>
             <span class="small">Обучение #{{ active_run.pk }}:</span>
-            <span class="badge text-bg-warning" id="run-status">{{ active_run.get_status_display }}</span>
+            <span class="badge badge-soft badge-soft-warning" id="run-status">{{ active_run.get_status_display }}</span>
           </div>
           <pre class="small bg-body-tertiary border rounded p-2 mb-0" id="run-log"
                style="max-height: 180px; overflow:auto; white-space: pre-wrap;">{{ active_run.log }}</pre>

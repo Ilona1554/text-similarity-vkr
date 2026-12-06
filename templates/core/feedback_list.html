@@ -17,7 +17,7 @@
 <ul class="nav nav-pills mb-3">
   <li class="nav-item">
     <a class="nav-link {% if not status %}active{% endif %}" href="{% url 'core:feedback_list' %}">
-      Все <span class="badge text-bg-light border ms-1">{{ all_total }}</span>
+      Все <span class="badge-count">{{ all_total }}</span>
     </a>
   </li>
   {% for value, label, count in statuses %}
@@ -25,7 +25,7 @@
       <a class="nav-link {% if status == value %}active{% endif %}"
          href="{% url 'core:feedback_list' %}?status={{ value }}">
         {{ label }}
-        <span class="badge text-bg-light border ms-1">{{ count }}</span>
+        <span class="badge-count">{{ count }}</span>
       </a>
     </li>
   {% endfor %}
@@ -60,11 +60,11 @@
             <td class="small text-secondary">{{ item.created_at|date:"d.m.Y H:i" }}</td>
             <td>
               {% if item.status == "new" %}
-                <span class="badge text-bg-warning">новое</span>
+                <span class="badge badge-soft badge-soft-warning">Новое</span>
               {% elif item.status == "in_progress" %}
-                <span class="badge text-bg-info">в работе</span>
+                <span class="badge badge-soft badge-soft-info">В работе</span>
               {% else %}
-                <span class="badge text-bg-success">закрыто</span>
+                <span class="badge badge-soft badge-soft-success">Закрыто</span>
               {% endif %}
             </td>
             <td class="small text-secondary">{{ item.processed_at|date:"d.m.Y H:i"|default:"—" }}</td>

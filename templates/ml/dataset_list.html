@@ -40,7 +40,7 @@
               <div class="small text-secondary">{{ dataset.description|default:""|truncatechars:100 }}</div>
             </td>
             <td>
-              <span class="badge text-bg-light border">{{ dataset.get_source_display }}</span>
+              {% if dataset.source == "builtin" %}<span class="badge badge-soft badge-soft-primary">Встроенный</span>{% elif dataset.source == "upload" %}<span class="badge badge-soft badge-soft-secondary">Загруженный</span>{% else %}<span class="badge badge-soft badge-soft-secondary">По ссылке</span>{% endif %}
               {% if dataset.slug %}<code class="small ms-1">{{ dataset.slug }}</code>{% endif %}
             </td>
             <td class="text-end">{{ dataset.rows|default:"—" }}</td>
@@ -49,9 +49,9 @@
             </td>
             <td>
               {% if dataset.is_active %}
-                <span class="badge text-bg-success">да</span>
+                <span class="badge badge-soft badge-soft-success">Да</span>
               {% else %}
-                <span class="badge text-bg-light border">нет</span>
+                <span class="badge badge-soft badge-soft-secondary">Нет</span>
               {% endif %}
             </td>
             <td class="small text-secondary">{{ dataset.created_at|date:"d.m.Y H:i" }}</td>

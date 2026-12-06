@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}Отчёты{% endblock %}
-{% block breadcrumb_current %}Отчёты{% endblock %}
+{% block title %}Отчёты проверок{% endblock %}
+{% block breadcrumb_current %}Отчёты проверок{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
-    <h1 class="h3 fw-semibold mb-1">Отчёты</h1>
-    <p class="text-secondary mb-0">Сформированные отчёты по результатам проверок (DOCX и XLSX).</p>
+    <h1 class="h3 fw-semibold mb-1">Отчёты проверок</h1>
+    <p class="text-secondary mb-0">Отчёты DOCX и XLSX, сформированные по результатам проверок.</p>
   </div>
   <a class="btn btn-outline-secondary btn-sm" href="{% url 'similarity:history' %}">
     <i class="bi bi-clock-history me-1"></i>История проверок
@@ -35,7 +35,7 @@
                 <a class="small" href="{% url 'similarity:result' report.comparison.pk %}">Результат проверки</a>
               {% endif %}
             </td>
-            <td><span class="badge text-bg-light border">{{ report.format|upper }}</span></td>
+            <td><span class="badge badge-soft badge-soft-secondary">{{ report.format|upper }}</span></td>
             <td class="small">{{ report.owner.display_name }}</td>
             <td class="small text-secondary">{{ report.created_at|date:"d.m.Y H:i" }}</td>
             <td class="text-end">

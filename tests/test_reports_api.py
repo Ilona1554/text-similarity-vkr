@@ -169,7 +169,7 @@ def test_reports_link_is_visible_in_navigation(client, user):
     html = client.get(reverse("core:home")).content.decode("utf-8")
 
     assert reverse("reports:list") in html
-    assert ">Отчёты<" in html
+    assert "Отчёты проверок" in html
 
 
 @pytest.mark.django_db

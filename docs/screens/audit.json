@@ -15,7 +15,7 @@
       "page": "documents",
       "url": "/documents/",
       "overflow_px": 0,
-      "title": "Корпус документов — TextSim",
+      "title": "Документы — TextSim",
       "file": "docs/screens/chromium/mobile/documents.jpg"
     },
     {
@@ -42,7 +42,7 @@
       "page": "search",
       "url": "/similarity/search/",
       "overflow_px": 0,
-      "title": "Поиск по корпусу — TextSim",
+      "title": "Поиск по источникам — TextSim",
       "file": "docs/screens/chromium/mobile/search.jpg"
     },
     {
@@ -96,7 +96,7 @@
       "page": "reports",
       "url": "/reports/",
       "overflow_px": 0,
-      "title": "Отчёты — TextSim",
+      "title": "Отчёты проверок — TextSim",
       "file": "docs/screens/chromium/mobile/reports.jpg"
     },
     {
@@ -139,7 +139,7 @@
       "engine": "chromium",
       "device": "mobile",
       "page": "result",
-      "url": "/similarity/result/5/",
+      "url": "/similarity/result/21/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/chromium/mobile/result.jpg"
@@ -159,7 +159,7 @@
       "page": "documents",
       "url": "/documents/",
       "overflow_px": 0,
-      "title": "Корпус документов — TextSim",
+      "title": "Документы — TextSim",
       "file": "docs/screens/chromium/tablet/documents.jpg"
     },
     {
@@ -186,7 +186,7 @@
       "page": "search",
       "url": "/similarity/search/",
       "overflow_px": 0,
-      "title": "Поиск по корпусу — TextSim",
+      "title": "Поиск по источникам — TextSim",
       "file": "docs/screens/chromium/tablet/search.jpg"
     },
     {
@@ -240,7 +240,7 @@
       "page": "reports",
       "url": "/reports/",
       "overflow_px": 0,
-      "title": "Отчёты — TextSim",
+      "title": "Отчёты проверок — TextSim",
       "file": "docs/screens/chromium/tablet/reports.jpg"
     },
     {
@@ -283,7 +283,7 @@
       "engine": "chromium",
       "device": "tablet",
       "page": "result",
-      "url": "/similarity/result/6/",
+      "url": "/similarity/result/22/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/chromium/tablet/result.jpg"
@@ -303,7 +303,7 @@
       "page": "documents",
       "url": "/documents/",
       "overflow_px": 0,
-      "title": "Корпус документов — TextSim",
+      "title": "Документы — TextSim",
       "file": "docs/screens/chromium/desktop/documents.jpg"
     },
     {
@@ -330,7 +330,7 @@
       "page": "search",
       "url": "/similarity/search/",
       "overflow_px": 0,
-      "title": "Поиск по корпусу — TextSim",
+      "title": "Поиск по источникам — TextSim",
       "file": "docs/screens/chromium/desktop/search.jpg"
     },
     {
@@ -384,7 +384,7 @@
       "page": "reports",
       "url": "/reports/",
       "overflow_px": 0,
-      "title": "Отчёты — TextSim",
+      "title": "Отчёты проверок — TextSim",
       "file": "docs/screens/chromium/desktop/reports.jpg"
     },
     {
@@ -427,7 +427,7 @@
       "engine": "chromium",
       "device": "desktop",
       "page": "result",
-      "url": "/similarity/result/7/",
+      "url": "/similarity/result/23/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/chromium/desktop/result.jpg"
@@ -447,7 +447,7 @@
       "page": "documents",
       "url": "/documents/",
       "overflow_px": 0,
-      "title": "Корпус документов — TextSim",
+      "title": "Документы — TextSim",
       "file": "docs/screens/firefox/mobile/documents.jpg"
     },
     {
@@ -474,7 +474,7 @@
       "page": "search",
       "url": "/similarity/search/",
       "overflow_px": 0,
-      "title": "Поиск по корпусу — TextSim",
+      "title": "Поиск по источникам — TextSim",
       "file": "docs/screens/firefox/mobile/search.jpg"
     },
     {
@@ -528,7 +528,7 @@
       "page": "reports",
       "url": "/reports/",
       "overflow_px": 0,
-      "title": "Отчёты — TextSim",
+      "title": "Отчёты проверок — TextSim",
       "file": "docs/screens/firefox/mobile/reports.jpg"
     },
     {
@@ -571,7 +571,7 @@
       "engine": "firefox",
       "device": "mobile",
       "page": "result",
-      "url": "/similarity/result/8/",
+      "url": "/similarity/result/24/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/firefox/mobile/result.jpg"
@@ -591,7 +591,7 @@
       "page": "documents",
       "url": "/documents/",
       "overflow_px": 0,
-      "title": "Корпус документов — TextSim",
+      "title": "Документы — TextSim",
       "file": "docs/screens/firefox/tablet/documents.jpg"
     },
     {
@@ -618,7 +618,7 @@
       "page": "search",
       "url": "/similarity/search/",
       "overflow_px": 0,
-      "title": "Поиск по корпусу — TextSim",
+      "title": "Поиск по источникам — TextSim",
       "file": "docs/screens/firefox/tablet/search.jpg"
     },
     {
@@ -672,7 +672,7 @@
       "page": "reports",
       "url": "/reports/",
       "overflow_px": 0,
-      "title": "Отчёты — TextSim",
+      "title": "Отчёты проверок — TextSim",
       "file": "docs/screens/firefox/tablet/reports.jpg"
     },
     {
@@ -715,7 +715,7 @@
       "engine": "firefox",
       "device": "tablet",
       "page": "result",
-      "url": "/similarity/result/9/",
+      "url": "/similarity/result/25/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/firefox/tablet/result.jpg"
@@ -735,7 +735,7 @@
       "page": "documents",
       "url": "/documents/",
       "overflow_px": 0,
-      "title": "Корпус документов — TextSim",
+      "title": "Документы — TextSim",
       "file": "docs/screens/firefox/desktop/documents.jpg"
     },
     {
@@ -762,7 +762,7 @@
       "page": "search",
       "url": "/similarity/search/",
       "overflow_px": 0,
-      "title": "Поиск по корпусу — TextSim",
+      "title": "Поиск по источникам — TextSim",
       "file": "docs/screens/firefox/desktop/search.jpg"
     },
     {
@@ -816,7 +816,7 @@
       "page": "reports",
       "url": "/reports/",
       "overflow_px": 0,
-      "title": "Отчёты — TextSim",
+      "title": "Отчёты проверок — TextSim",
       "file": "docs/screens/firefox/desktop/reports.jpg"
     },
     {
@@ -859,7 +859,7 @@
       "engine": "firefox",
       "device": "desktop",
       "page": "result",
-      "url": "/similarity/result/10/",
+      "url": "/similarity/result/26/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/firefox/desktop/result.jpg"
