@@ -27,6 +27,12 @@ PARAPHRASE_THRESHOLD = 0.72
 RELATED_THRESHOLD = 0.40
 DIFFERENT_THRESHOLD = 0.15
 
+# Границы уверенности ML-модели для итогового вердикта.
+# Ниже LOW — уверенно «не пересказ», выше HIGH — уверенно «пересказ»,
+# между ними модель не уверена и решение принимают лексические метрики.
+MODEL_LOW_THRESHOLD = 0.35
+MODEL_HIGH_THRESHOLD = 0.65
+
 
 @dataclass(frozen=True)
 class ComparisonResult:
@@ -55,8 +61,8 @@ def compute_scores(left: str, right: str) -> dict[str, float]:
     return scores
 
 
-def judge_verdict(scores: dict[str, float]) -> str:
-    """Определить вердикт по совокупности метрик."""
+def judge_verdict_metrics(scores: dict[str, float]) -> str:
+    """Вердикт только по лексическим метрикам."""
     cosine = scores.get("cosine", 0.0)
     containment = scores.get("containment", 0.0)
     dice_score = scores.get("dice", 0.0)
@@ -73,11 +79,65 @@ def judge_verdict(scores: dict[str, float]) -> str:
     return Comparison.Verdict.RELATED
 
 
+def judge_verdict(
+    scores: dict[str, float], *, probability: float | None = None
+) -> tuple[str, str, str, str]:
+    """Итоговый вердикт, вердикт по метрикам, вердикт по модели и источник решения.
+
+    Схема:
+    1. Явное копирование (косинус или вложенность ≥ 0.95) — «полное совпадение»
+       независимо от модели.
+    2. Модель уверена (p ≥ 0.65 или p ≤ 0.35) — решает модель.
+    3. Модель не уверена (0.35…0.65) или отсутствует — решают метрики.
+    """
+    metrics_verdict = judge_verdict_metrics(scores)
+
+    model_verdict = Comparison.Verdict.UNKNOWN
+    if probability is not None:
+        if probability >= MODEL_HIGH_THRESHOLD:
+            model_verdict = Comparison.Verdict.PARAPHRASE
+        elif probability <= MODEL_LOW_THRESHOLD:
+            model_verdict = Comparison.Verdict.DIFFERENT
+
+    cosine = scores.get("cosine", 0.0)
+    containment = scores.get("containment", 0.0)
+    if cosine >= DUPLICATE_THRESHOLD or containment >= DUPLICATE_THRESHOLD:
+        return (
+            Comparison.Verdict.DUPLICATE,
+            metrics_verdict,
+            model_verdict,
+            Comparison.VerdictSource.METRICS,
+        )
+
+    if probability is None:
+        return (
+            metrics_verdict,
+            metrics_verdict,
+            model_verdict,
+            Comparison.VerdictSource.METRICS,
+        )
+
+    if model_verdict != Comparison.Verdict.UNKNOWN:
+        return (
+            model_verdict,
+            metrics_verdict,
+            model_verdict,
+            Comparison.VerdictSource.MODEL,
+        )
+
+    return (
+        metrics_verdict,
+        metrics_verdict,
+        model_verdict,
+        Comparison.VerdictSource.HYBRID,
+    )
+
+
 def compare_texts(left: str, right: str, *, with_fragments: bool = True) -> ComparisonResult:
     """Полное сравнение двух текстов: метрики, вердикт, совпавшие фрагменты."""
     started = time.perf_counter()
     scores = compute_scores(left, right)
-    verdict = judge_verdict(scores)
+    verdict = judge_verdict_metrics(scores)
     fragments = find_matching_fragments(left, right) if with_fragments else []
     duration_ms = int((time.perf_counter() - started) * 1000)
     return ComparisonResult(scores=scores, verdict=verdict, fragments=fragments, duration_ms=duration_ms)
@@ -99,6 +159,9 @@ def compare_and_save(
 ) -> Comparison:
     """Сравнить тексты и сохранить результат вместе с найденными фрагментами."""
     result = compare_texts(left_text, right_text)
+    verdict, verdict_metrics, verdict_model, verdict_source = judge_verdict(
+        result.scores, probability=probability
+    )
 
     comparison = Comparison.objects.create(
         owner=owner,
@@ -110,7 +173,10 @@ def compare_and_save(
         left_text=left_text,
         right_text=right_text,
         scores=result.scores,
-        verdict=result.verdict,
+        verdict=verdict,
+        verdict_metrics=verdict_metrics,
+        verdict_model=verdict_model,
+        verdict_source=verdict_source,
         probability=probability,
         model_used=model_used,
         duration_ms=result.duration_ms,

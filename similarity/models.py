@@ -17,6 +17,11 @@ class Comparison(models.Model):
         DIFFERENT = "different", "Разные тексты"
         UNKNOWN = "unknown", "Не определено"
 
+    class VerdictSource(models.TextChoices):
+        METRICS = "metrics", "По метрикам"
+        MODEL = "model", "По модели"
+        HYBRID = "hybrid", "Метрики + модель"
+
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name="Автор проверки",
@@ -50,6 +55,25 @@ class Comparison(models.Model):
     probability = models.FloatField("Вероятность близости (модель)", null=True, blank=True)
     verdict = models.CharField(
         "Вердикт", max_length=16, choices=Verdict.choices, default=Verdict.UNKNOWN, db_index=True
+    )
+    verdict_metrics = models.CharField(
+        "Вердикт по метрикам",
+        max_length=16,
+        choices=Verdict.choices,
+        default=Verdict.UNKNOWN,
+    )
+    verdict_model = models.CharField(
+        "Вердикт по модели",
+        max_length=16,
+        choices=Verdict.choices,
+        default=Verdict.UNKNOWN,
+    )
+    verdict_source = models.CharField(
+        "Источник вердикта",
+        max_length=8,
+        choices=VerdictSource.choices,
+        default=VerdictSource.METRICS,
+        db_index=True,
     )
     model_used = models.ForeignKey(
         "ml.MLModel",

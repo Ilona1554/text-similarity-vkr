@@ -103,7 +103,7 @@
                   {% if item.verdict == "duplicate" %}<span class="badge badge-soft badge-soft-danger">Совпадение</span>
                   {% elif item.verdict == "paraphrase" %}<span class="badge badge-soft badge-soft-warning">Пересказ</span>
                   {% elif item.verdict == "related" %}<span class="badge badge-soft badge-soft-info">Близость</span>
-                  {% else %}<span class="badge badge-soft badge-soft-secondary">Разные</span>{% endif %}
+                  {% else %}<span class="badge badge-soft badge-soft-secondary">Разные</span>{% endif %}<div class="small text-secondary mt-1">{{ item.get_verdict_source_display }}</div>
                 </td>
                 <td class="text-end small">{{ item.scores.cosine|default:"—" }}</td>
                 <td class="small text-secondary">{{ item.created_at|date:"d.m.Y H:i" }}</td>

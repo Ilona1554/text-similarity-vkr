@@ -48,6 +48,9 @@ def compare_api(request):
         {
             "id": comparison.pk,
             "verdict": comparison.verdict,
+            "verdict_metrics": comparison.verdict_metrics,
+            "verdict_model": comparison.verdict_model,
+            "verdict_source": comparison.verdict_source,
             "verdict_display": comparison.get_verdict_display(),
             "scores": comparison.scores,
             "probability": comparison.probability,

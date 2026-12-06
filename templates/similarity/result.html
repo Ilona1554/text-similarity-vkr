@@ -47,14 +47,18 @@
   {% else %}alert-secondary{% endif %} d-flex flex-wrap align-items-center justify-content-between gap-3">
   <div>
     <div class="fw-semibold">Вердикт: {{ comparison.get_verdict_display }}</div>
+    <div class="small mb-1">
+      Решение: <strong>{{ comparison.get_verdict_source_display }}</strong>
+      · по метрикам: <strong>{{ comparison.get_verdict_metrics_display }}</strong>
+      {% if comparison.probability is not None %}
+        · по модели: <strong>{{ comparison.get_verdict_model_display }}</strong>
+        (p = {{ comparison.probability|floatformat:3 }}{% if comparison.model_used %}, {{ comparison.model_used.name }} v{{ comparison.model_used.version }}{% endif %})
+      {% endif %}
+    </div>
     <div class="small">
       Итоговый косинус TF-IDF: <strong>{{ comparison.scores.cosine }}</strong> ·
       вложенность: <strong>{{ comparison.scores.containment }}</strong> ·
       найдено фрагментов: <strong>{{ fragments|length }}</strong>
-      {% if comparison.probability is not None %}
-        · вероятность модели: <strong>{{ comparison.probability|floatformat:3 }}</strong>
-        {% if comparison.model_used %}<span class="text-secondary">({{ comparison.model_used.name }} v{{ comparison.model_used.version }})</span>{% endif %}
-      {% endif %}
     </div>
   </div>
   <div class="fs-2">
@@ -64,6 +68,18 @@
     {% else %}<i class="bi bi-check-circle"></i>{% endif %}
   </div>
 </div>
+
+{% if comparison.probability is not None and comparison.verdict_model != "unknown" and comparison.verdict_metrics != comparison.verdict_model %}
+  <div class="alert alert-warning small d-flex align-items-start gap-2">
+    <i class="bi bi-exclamation-triangle mt-1"></i>
+    <div>
+      Метрики и модель расходятся: по метрикам — «{{ comparison.get_verdict_metrics_display }}»,
+      по модели — «{{ comparison.get_verdict_model_display }}».
+      Решение принято {{ comparison.get_verdict_source_display|lower }}.
+      Рекомендуется проверить совпавшие фрагменты вручную.
+    </div>
+  </div>
+{% endif %}
 
 <div class="row g-4">
   <div class="col-lg-5">
