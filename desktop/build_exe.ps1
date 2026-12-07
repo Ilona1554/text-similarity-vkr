@@ -1,4 +1,4 @@
-# Сборка TextSimModel.exe (Windows)
+﻿# Сборка TextSimModel.exe (Windows)
 # Запуск из корня проекта: .\desktop\build_exe.ps1
 $ErrorActionPreference = "Stop"
 
