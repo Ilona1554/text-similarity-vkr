@@ -17,7 +17,7 @@ $upx = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Fil
 $upxArgs = @()
 if ($upx) { $upxArgs = @("--upx-dir", $upx.DirectoryName) }
 
-$args = @(
+$pyArgs = @(
     "-m", "PyInstaller",
     "--noconfirm", "--clean", "--onefile", "--windowed",
     "--name", "TextSimModel",
@@ -41,7 +41,7 @@ $args = @(
     "--specpath", "build_desktop"
 ) + $upxArgs + @("desktop\app.py")
 
-& python @args
+& python @pyArgs
 if ($LASTEXITCODE -ne 0) { throw "Сборка PyInstaller завершилась ошибкой" }
 if (-not (Test-Path "dist_desktop\TextSimModel.exe")) { throw "EXE не создан" }
 
