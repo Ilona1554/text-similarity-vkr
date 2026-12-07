@@ -99,6 +99,8 @@ python main.py runserver
 | временный диск | файлы отчётов теряются | отчёт пересобирается из БД при скачивании |
 | 0,1 CPU | обучение DL невозможно | обучение локально, артефакты в репозитории |
 
+Для демонстрации рекомендуется бесплатный монитор UptimeRobot, который каждые 5 минут запрашивает `/health/` и не даёт сервису заснуть; порядок настройки описан в `docs/Поддержание_сайта_активным.md`.
+
 Проверка после развёртывания включает десять шагов: доступность `/health/`, открытие главной, вход администратора, список документов, проверка пары, скачивание DOCX, архив отчётов, вызов API, список моделей и загрузка статики. Все шаги успешно выполнены на живом сайте.
 
 ## 3.3 План интеграции с существующими информационными системами
@@ -164,50 +166,39 @@ python main.py runserver
 
 # СПИСОК ИСПОЛЬЗУЕМЫХ ИСТОЧНИКОВ И ЛИТЕРАТУРЫ
 
-1. ГОСТ 34.602-2020. Информационные технологии. Комплекс стандартов на автоматизированные системы. Техническое задание на создание автоматизированной системы. — Москва : Стандартинформ, 2020.
-2. ГОСТ Р 7.0.100-2018. Библиографическая запись. Библиографическое описание. Общие требования и правила составления. — Москва : Стандартинформ, 2018.
-3. ГОСТ 34.601-90. Информационные технологии. Комплекс стандартов на автоматизированные системы. Автоматизированные системы. Стадии создания. — Москва : Издательство стандартов, 1991.
-4. Об образовании в Российской Федерации : Федеральный закон от 29.12.2012 № 273-ФЗ.
-5. Об информации, информационных технологиях и о защите информации : Федеральный закон от 27.07.2006 № 149-ФЗ.
-6. Федеральный государственный образовательный стандарт высшего образования по направлению подготовки 09.03.03 «Прикладная информатика». — Москва, 2021.
-7. Jurafsky, D. Speech and Language Processing / D. Jurafsky, J. H. Martin. — 3rd ed. — 2024. — URL: https://web.stanford.edu/~jurafsky/slp3/.
-8. Manning, C. D. Introduction to Information Retrieval / C. D. Manning, P. Raghavan, H. Schütze. — Cambridge : Cambridge University Press, 2008. — 544 p.
-9. Vaswani, A. Attention Is All You Need / A. Vaswani, N. Shazeer, N. Parmar et al. // Advances in Neural Information Processing Systems. — 2017. — Vol. 30.
-10. Devlin, J. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding / J. Devlin, M.-W. Chang, K. Lee, K. Toutanova // Proceedings of NAACL-HLT. — 2019. — P. 4171–4186.
-11. Reimers, N. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks / N. Reimers, I. Gurevych // Proceedings of EMNLP-IJCNLP. — 2019. — P. 3982–3992.
-12. Mikolov, T. Distributed Representations of Words and Phrases and their Compositionality / T. Mikolov, I. Sutskever, K. Chen et al. // Advances in Neural Information Processing Systems. — 2013. — Vol. 26.
-13. Robertson, S. The Probabilistic Relevance Framework: BM25 and Beyond / S. Robertson, H. Zaragoza // Foundations and Trends in Information Retrieval. — 2009. — Vol. 3, № 4. — P. 333–389.
-14. Salton, G. Term-weighting approaches in automatic text retrieval / G. Salton, C. Buckley // Information Processing & Management. — 1988. — Vol. 24, № 5. — P. 513–523.
-15. Broder, A. Z. On the resemblance and containment of documents / A. Z. Broder // Proceedings of the Compression and Complexity of Sequences. — 1997. — P. 21–29.
-16. Levenshtein, V. I. Binary codes capable of correcting deletions, insertions, and reversals / V. I. Levenshtein // Soviet Physics Doklady. — 1966. — Vol. 10, № 8. — P. 707–710.
-17. Ratcliff, J. W. Pattern Matching: The Gestalt Approach / J. W. Ratcliff, D. E. Metzener // Dr. Dobb's Journal. — 1988. — Vol. 13, № 7. — P. 46.
-18. Dolan, W. B. Automatically Constructing a Corpus of Sentential Paraphrases / W. B. Dolan, C. Brockett // Proceedings of the Third International Workshop on Paraphrasing. — 2005. — P. 9–16.
-19. Pivovarova, L. ParaPhraser: Russian Paraphrase Corpus and Shared Task / L. Pivovarova, E. Pronoza, E. Yagunova, A. Pronoza // Conference on Artificial Intelligence and Natural Language. — Springer, 2017. — P. 211–225.
-20. Gudkov, V. Automatically Ranked Russian Paraphrase Corpus for Text Generation / V. Gudkov, O. Mitrofanova, E. Filippskikh // Proceedings of the Fourth Workshop on Neural Generation and Translation. — 2020. — P. 54–59.
-21. Pedregosa, F. Scikit-learn: Machine Learning in Python / F. Pedregosa, G. Varoquaux, A. Gramfort et al. // Journal of Machine Learning Research. — 2011. — Vol. 12. — P. 2825–2830.
-22. Paszke, A. PyTorch: An Imperative Style, High-Performance Deep Learning Library / A. Paszke, S. Gross, F. Massa et al. // Advances in Neural Information Processing Systems. — 2019. — Vol. 32.
-23. Wolf, T. Transformers: State-of-the-Art Natural Language Processing / T. Wolf, L. Debut, V. Sanh et al. // Proceedings of EMNLP: System Demonstrations. — 2020. — P. 38–45.
-24. Django Documentation. — URL: https://docs.djangoproject.com/en/5.1/.
-25. PostgreSQL 16 Documentation. — URL: https://www.postgresql.org/docs/16/.
-26. Bootstrap 5 Documentation. — URL: https://getbootstrap.com/docs/5.3/.
-27. Python 3.12 Documentation. — URL: https://docs.python.org/3.12/.
-28. OWASP Top 10:2021. — URL: https://owasp.org/Top10/.
-29. Render Documentation. — URL: https://render.com/docs.
-30. Playwright Documentation. — URL: https://playwright.dev/python/.
+1. DeepSeek : большая языковая модель (ИИ-ассистент) — использовалась при подготовке текста и программного кода отчёта. — Текст : электронный. — URL: https://www.deepseek.com/ (дата обращения: 07.12.2026).
+2. ГОСТ 34.602-2020. Информационные технологии. Комплекс стандартов на автоматизированные системы. Техническое задание на создание автоматизированной системы. — Москва : Стандартинформ, 2020.
+3. ГОСТ Р 7.0.100-2018. Библиографическая запись. Библиографическое описание. Общие требования и правила составления. — Москва : Стандартинформ, 2018.
+4. ГОСТ 34.601-90. Информационные технологии. Комплекс стандартов на автоматизированные системы. Автоматизированные системы. Стадии создания. — Москва : Издательство стандартов, 1991.
+5. Об образовании в Российской Федерации : Федеральный закон от 29.12.2012 № 273-ФЗ.
+6. Об информации, информационных технологиях и о защите информации : Федеральный закон от 27.07.2006 № 149-ФЗ.
+7. Федеральный государственный образовательный стандарт высшего образования по направлению подготовки 09.03.03 «Прикладная информатика». — Москва, 2021.
+8. Jurafsky, D. Speech and Language Processing / D. Jurafsky, J. H. Martin. — 3rd ed. — 2024. — URL: https://web.stanford.edu/~jurafsky/slp3/.
+9. Manning, C. D. Introduction to Information Retrieval / C. D. Manning, P. Raghavan, H. Schütze. — Cambridge : Cambridge University Press, 2008. — 544 p.
+10. Vaswani, A. Attention Is All You Need / A. Vaswani, N. Shazeer, N. Parmar et al. // Advances in Neural Information Processing Systems. — 2017. — Vol. 30.
+11. Devlin, J. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding / J. Devlin, M.-W. Chang, K. Lee, K. Toutanova // Proceedings of NAACL-HLT. — 2019. — P. 4171–4186.
+12. Reimers, N. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks / N. Reimers, I. Gurevych // Proceedings of EMNLP-IJCNLP. — 2019. — P. 3982–3992.
+13. Mikolov, T. Distributed Representations of Words and Phrases and their Compositionality / T. Mikolov, I. Sutskever, K. Chen et al. // Advances in Neural Information Processing Systems. — 2013. — Vol. 26.
+14. Robertson, S. The Probabilistic Relevance Framework: BM25 and Beyond / S. Robertson, H. Zaragoza // Foundations and Trends in Information Retrieval. — 2009. — Vol. 3, № 4. — P. 333–389.
+15. Salton, G. Term-weighting approaches in automatic text retrieval / G. Salton, C. Buckley // Information Processing & Management. — 1988. — Vol. 24, № 5. — P. 513–523.
+16. Broder, A. Z. On the resemblance and containment of documents / A. Z. Broder // Proceedings of the Compression and Complexity of Sequences. — 1997. — P. 21–29.
+17. Levenshtein, V. I. Binary codes capable of correcting deletions, insertions, and reversals / V. I. Levenshtein // Soviet Physics Doklady. — 1966. — Vol. 10, № 8. — P. 707–710.
+18. Ratcliff, J. W. Pattern Matching: The Gestalt Approach / J. W. Ratcliff, D. E. Metzener // Dr. Dobb's Journal. — 1988. — Vol. 13, № 7. — P. 46.
+19. Dolan, W. B. Automatically Constructing a Corpus of Sentential Paraphrases / W. B. Dolan, C. Brockett // Proceedings of the Third International Workshop on Paraphrasing. — 2005. — P. 9–16.
+20. Pivovarova, L. ParaPhraser: Russian Paraphrase Corpus and Shared Task / L. Pivovarova, E. Pronoza, E. Yagunova, A. Pronoza // Conference on Artificial Intelligence and Natural Language. — Springer, 2017. — P. 211–225.
+21. Gudkov, V. Automatically Ranked Russian Paraphrase Corpus for Text Generation / V. Gudkov, O. Mitrofanova, E. Filippskikh // Proceedings of the Fourth Workshop on Neural Generation and Translation. — 2020. — P. 54–59.
+22. Pedregosa, F. Scikit-learn: Machine Learning in Python / F. Pedregosa, G. Varoquaux, A. Gramfort et al. // Journal of Machine Learning Research. — 2011. — Vol. 12. — P. 2825–2830.
+23. Paszke, A. PyTorch: An Imperative Style, High-Performance Deep Learning Library / A. Paszke, S. Gross, F. Massa et al. // Advances in Neural Information Processing Systems. — 2019. — Vol. 32.
+24. Wolf, T. Transformers: State-of-the-Art Natural Language Processing / T. Wolf, L. Debut, V. Sanh et al. // Proceedings of EMNLP: System Demonstrations. — 2020. — P. 38–45.
+25. Django Documentation. — URL: https://docs.djangoproject.com/en/5.1/.
+26. PostgreSQL 16 Documentation. — URL: https://www.postgresql.org/docs/16/.
+27. Bootstrap 5 Documentation. — URL: https://getbootstrap.com/docs/5.3/.
+28. Python 3.12 Documentation. — URL: https://docs.python.org/3.12/.
+29. OWASP Top 10:2021. — URL: https://owasp.org/Top10/.
+30. Render Documentation. — URL: https://render.com/docs.
+31. Playwright Documentation. — URL: https://playwright.dev/python/.
 
-# ПРИЛОЖЕНИЕ А. ПОДСЧЁТ ЛОГИЧЕСКИХ СТРОК КОДА
-
-Результаты подсчёта приведены в таблице 22.
-
-!loc
-
-# ПРИЛОЖЕНИЕ Б. ИСТОРИЯ КОММИТОВ
-
-История коммитов приведена в таблице 23.
-
-!gitlog
-
-# ПРИЛОЖЕНИЕ В. ФРАГМЕНТЫ РЕАЛИЗАЦИИ
+# ПРИЛОЖЕНИЕ А. ФРАГМЕНТЫ РЕАЛИЗАЦИИ
 
 !code Гибридный вердикт
 ```python
@@ -261,14 +252,8 @@ def compare_api(request):
     return Response({"id": comparison.pk, "verdict": comparison.verdict, ...}, status=201)
 ```
 
-# ПРИЛОЖЕНИЕ Г. СООТВЕТСТВИЕ ТРЕБОВАНИЯМ
+# ПРИЛОЖЕНИЕ Б. СООТВЕТСТВИЕ ТРЕБОВАНИЯМ
 
-Соответствие требованиям приведено в таблице 24.
+Соответствие требованиям приведено в таблице 22.
 
 !checklist
-
-# ПРИЛОЖЕНИЕ Д. ПЕРЕЧЕНЬ МАКЕТОВ СТРАНИЦ
-
-Перечень макетов приведён в таблице 25.
-
-!mockups

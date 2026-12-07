@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import re
-import subprocess
 from pathlib import Path
 
 import latex2mathml.converter
@@ -175,12 +174,14 @@ def style_table(table, font_size: float = 11) -> None:
             cell.width = Cm(16.2 / max(len(row.cells), 1))
 
 
-def add_caption(text: str, kind: str, number: int, align=WD_ALIGN_PARAGRAPH.CENTER) -> None:
+def add_caption(text: str, kind: str, number: int, align=WD_ALIGN_PARAGRAPH.CENTER, keep_with_next: bool = False) -> None:
     paragraph = OUT.add_paragraph()
     paragraph.alignment = align
     paragraph.paragraph_format.first_line_indent = Cm(0)
     paragraph.paragraph_format.space_before = Pt(6)
     paragraph.paragraph_format.space_after = Pt(6)
+    paragraph.paragraph_format.keep_together = True
+    paragraph.paragraph_format.keep_with_next = keep_with_next
     run = paragraph.add_run(f"{kind} {number} — {text}")
     set_run_font(run, size=12)
 
@@ -295,7 +296,7 @@ def add_picture(path: Path, caption: str) -> None:
 def add_table(caption: str, rows: list[list[str]], widths: list[float] | None = None, font_size: float = 10.5) -> None:
     global table_no
     table_no += 1
-    add_caption(caption, "Таблица", table_no, align=WD_ALIGN_PARAGRAPH.LEFT)
+    add_caption(caption, "Таблица", table_no, align=WD_ALIGN_PARAGRAPH.LEFT, keep_with_next=True)
 
     columns = max(len(row) for row in rows)
     table = OUT.add_table(rows=len(rows), cols=columns)
@@ -329,7 +330,7 @@ def add_table(caption: str, rows: list[list[str]], widths: list[float] | None = 
 def add_code(caption: str, code: str) -> None:
     global listing_no
     listing_no += 1
-    add_caption(caption, "Листинг", listing_no, align=WD_ALIGN_PARAGRAPH.LEFT)
+    add_caption(caption, "Листинг", listing_no, align=WD_ALIGN_PARAGRAPH.LEFT, keep_with_next=True)
 
     table = OUT.add_table(rows=1, cols=1)
     set_table_borders(table, color="94A3B8", size="8")
@@ -350,111 +351,6 @@ def add_code(caption: str, code: str) -> None:
 
 
 # --- приложения ---
-
-MOCKUPS = [
-    ("Главная", "01_home.svg"),
-    ("Вход", "02_login.svg"),
-    ("Личный кабинет", "03_profile.svg"),
-    ("Документы", "04_documents_list.svg"),
-    ("Загрузка документа", "05_document_upload.svg"),
-    ("Карточка документа", "06_document_detail.svg"),
-    ("Проверка пары текстов", "07_compare.svg"),
-    ("Результат проверки", "08_result.svg"),
-    ("Поиск по источникам", "09_search.svg"),
-    ("История проверок", "10_history.svg"),
-    ("Данные для обучения", "11_ml_datasets.svg"),
-    ("Обучение модели", "12_ml_train.svg"),
-    ("Модели", "13_ml_models.svg"),
-    ("Метрики качества", "14_ml_metrics.svg"),
-    ("Отчёты", "15_reports.svg"),
-    ("Администрирование", "16_admin_dashboard.svg"),
-    ("Справка", "17_help.svg"),
-    ("Обратная связь", "18_feedback.svg"),
-    ("Обращения (админ)", "19_feedback_list.svg"),
-    ("Карточка обращения", "20_feedback_detail.svg"),
-    ("Мои обращения", "21_my_feedback.svg"),
-    ("Загрузка набора данных", "22_dataset_upload.svg"),
-    ("Загрузка модели", "23_model_upload.svg"),
-]
-
-
-def add_mockup_table() -> None:
-    rows = [["№", "Страница", "Файл макета"]]
-    for index, (title, filename) in enumerate(MOCKUPS, 1):
-        rows.append([str(index), title, filename])
-    add_table("Перечень векторных макетов", rows, widths=[1.2, 9.0, 6.0])
-
-
-def count_lines(extensions: set[str]) -> tuple[int, list[tuple[str, int]]]:
-    skip = {".venv", "venv", "__pycache__", "migrations", "staticfiles", "media", ".git", ".pytest_cache"}
-    rows = []
-    for path in PROJECT_ROOT.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in extensions:
-            continue
-        if any(part in skip for part in path.parts):
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
-        lines = sum(
-            1
-            for line in text.splitlines()
-            if line.strip() and not line.strip().startswith(("#", "//"))
-        )
-        if lines:
-            rows.append((str(path.relative_to(PROJECT_ROOT)), lines))
-    rows.sort(key=lambda item: item[1], reverse=True)
-    return sum(value for _, value in rows), rows
-
-
-def add_loc_table() -> None:
-    py_total, py_rows = count_lines({".py"})
-    markup_total, markup_rows = count_lines({".html", ".css", ".js"})
-
-    rows = [["Файл", "Логических строк"]]
-    for name, value in py_rows[:18]:
-        rows.append([name, str(value)])
-    rows.append(["…", "…"])
-    rows.append(["Итого Python", str(py_total)])
-    rows.append(["Итого разметка и клиентские скрипты", str(markup_total)])
-    rows.append(["Всего", str(py_total + markup_total)])
-    add_table("Подсчёт логических строк кода", rows, widths=[12.2, 4.0])
-
-    paragraph = OUT.add_paragraph()
-    paragraph.paragraph_format.first_line_indent = Cm(1.5)
-    add_inline(
-        paragraph,
-        f"Требование к программному обеспечению — не менее 2 000 логических строк Python. "
-        f"Фактически реализовано {py_total} строк Python; с учётом шаблонов, стилей и клиентских "
-        f"скриптов — {py_total + markup_total} строк. Подсчёт выполняется скриптом "
-        f"`scripts/count_loc.py`; пустые строки и комментарии не учитываются.",
-    )
-
-
-def add_gitlog() -> None:
-    output = subprocess.check_output(
-        ["git", "log", "--date=short", "--pretty=format:%h|%ad|%s"],
-        cwd=PROJECT_ROOT,
-        text=True,
-        encoding="utf-8",
-    )
-    lines = [line for line in output.splitlines() if line.strip()]
-    rows = [["№", "Коммит", "Дата", "Сообщение"]]
-    for index, line in enumerate(lines, 1):
-        parts = line.split("|", 2)
-        if len(parts) != 3:
-            continue
-        rows.append([str(index), parts[0], parts[1], parts[2]])
-    add_table(f"История коммитов (всего {len(lines)})", rows, widths=[0.9, 1.8, 2.7, 10.8], font_size=8.5)
-    paragraph = OUT.add_paragraph()
-    paragraph.paragraph_format.first_line_indent = Cm(1.5)
-    add_inline(
-        paragraph,
-        f"История содержит {len(lines)} коммитов; изменения распределены по этапам разработки. "
-        "Полная история доступна командой `git log --oneline` в репозитории.",
-    )
-
 
 CHECKLIST = [
     ("Python + Django", "Django 5.1, Python 3.12"),
@@ -694,21 +590,6 @@ def build_content(document: Document) -> None:
                     index += 1
                 index += 1
                 add_code(caption, "\n".join(code_lines))
-                continue
-
-            if line.strip() == "!loc":
-                add_loc_table()
-                index += 1
-                continue
-
-            if line.strip() == "!gitlog":
-                add_gitlog()
-                index += 1
-                continue
-
-            if line.strip() == "!mockups":
-                add_mockup_table()
-                index += 1
                 continue
 
             if line.strip() == "!checklist":
