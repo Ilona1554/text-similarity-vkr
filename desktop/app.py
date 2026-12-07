@@ -112,7 +112,7 @@ def hybrid_verdict(scores: dict[str, float], probability: float | None) -> tuple
         return by_metrics, by_metrics, "метрики"
     if by_model != "unknown":
         return by_model, by_metrics, "модель"
-    return by_metrics, by_metrics, "метрики"
+    return by_metrics, by_metrics, "гибрид"
 
 
 def model_label(verdict: str) -> str:
@@ -255,12 +255,54 @@ class DesktopApp:
             command=lambda: self.load_file(widget),
             font=("Segoe UI", 9), padx=8, pady=3,
         ).pack(side=LEFT)
+        tk.Button(
+            toolbar, text="Вставить",
+            command=lambda: self.paste(widget),
+            font=("Segoe UI", 9), padx=8, pady=3,
+        ).pack(side=LEFT, padx=(6, 0))
         widget = tk.Text(frame, wrap="word", undo=True, height=12, font=("Segoe UI", 11), relief="flat")
         scroll = tk.Scrollbar(frame, command=widget.yview)
         widget.configure(yscrollcommand=scroll.set)
         widget.pack(side=LEFT, fill=BOTH, expand=True, padx=(8, 0), pady=8)
         scroll.pack(side=RIGHT, fill=Y, pady=8, padx=(0, 8))
+
+        for sequence in ("<Control-v>", "<Control-V>", "<Shift-Insert>"):
+            widget.bind(sequence, lambda event, w=widget: self._paste_event(w))
+        widget.bind("<Control-a>", lambda event, w=widget: self._select_all(w))
+        widget.bind("<Control-A>", lambda event, w=widget: self._select_all(w))
+        widget.bind("<Button-3>", lambda event, w=widget: self._context_menu(event, w))
         return widget
+
+    def _paste_event(self, widget: tk.Text) -> str:
+        self.paste(widget)
+        return "break"
+
+    def _select_all(self, widget: tk.Text) -> str:
+        widget.tag_add("sel", "1.0", END)
+        widget.mark_set("insert", "1.0")
+        return "break"
+
+    def paste(self, widget: tk.Text) -> None:
+        try:
+            data = self.root.clipboard_get()
+        except tk.TclError:
+            self.status.set("Буфер обмена пуст.")
+            return
+        widget.insert("insert", data)
+        widget.focus_set()
+        self.status.set("Текст вставлен из буфера обмена.")
+
+    def _context_menu(self, event, widget: tk.Text) -> None:
+        menu = tk.Menu(widget, tearoff=0)
+        menu.add_command(label="Вставить", command=lambda: self.paste(widget))
+        menu.add_command(label="Копировать", command=lambda: widget.event_generate("<<Copy>>"))
+        menu.add_command(label="Вырезать", command=lambda: widget.event_generate("<<Cut>>"))
+        menu.add_separator()
+        menu.add_command(label="Выделить всё", command=lambda: self._select_all(widget))
+        try:
+            menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            menu.grab_release()
 
     def load_file(self, widget: tk.Text) -> None:
         path = filedialog.askopenfilename(
