@@ -8,6 +8,7 @@
 
 - загрузка документов TXT / DOCX / PDF и извлечение текста;
 - удаление документа с сохранением истории проверок (удаляет владелец или аналитик);
+- автономный `.exe`-клиент модели на Tkinter для проверки пары текстов без интернета;
 - попарное сравнение текстов: косинус TF-IDF, Jaccard и Dice по шинглам, вложенность,
   нормированное расстояние Левенштейна, SequenceMatcher;
 - поиск похожих документов в корпусе (BM25 / косинусная близость);
@@ -114,6 +115,18 @@ migrate → seed_roles → seed_datasets → seed_models → seed_demo → gunic
 | `admin` | администратор | `Textsim2026!` (или `DEMO_PASSWORD` из `.env`) |
 | `analyst` | аналитик | `Textsim2026!` |
 | `user` | пользователь | `Textsim2026!` |
+
+## Настольный клиент (.exe)
+
+Для требования к исполняемому файлу собран автономный Tkinter-клиент модели:
+
+```bash
+python desktop/app.py                 # запуск из исходников
+python desktop/app.py --selftest      # проверка без окна
+powershell -File desktop/build_exe.ps1  # сборка TextSimModel.exe
+```
+
+Готовый файл: `..\dist\TextSimModel.exe`. Подробности — `desktop/README.md`.
 
 ## Структура проекта
 

@@ -51,3 +51,8 @@ python scripts/build_report.py           # сборка DOCX
 | `docs/report/assets/*` | коллажи браузеров и устройств, крупные макеты |
 | `docs/report/title.png` | титульный лист |
 | `scripts/build_report.py` | сборщик DOCX: стили, таблицы, рисунки, формулы, приложения |
+
+## Настольный клиент
+
+Скриншот клиента: `docs/report/assets/desktop_app.png`. Исходники — `desktop/app.py`,
+сборка `.exe` — `desktop/build_exe.ps1`, описание — `desktop/README.md`.
