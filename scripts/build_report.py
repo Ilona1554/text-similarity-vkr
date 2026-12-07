@@ -264,11 +264,6 @@ def add_picture_run(paragraph, png_path: Path, width_cm: float):
 
 def add_picture(path: Path, caption: str) -> None:
     global figure_no, in_landscape
-    is_diagram = "diagrams" in path.parts
-    if is_diagram and not in_landscape:
-        start_landscape()
-    if not is_diagram and in_landscape:
-        end_landscape()
     if not path.exists():
         paragraph = OUT.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -281,12 +276,11 @@ def add_picture(path: Path, caption: str) -> None:
     ratio = height_px / width_px
 
     figure_no += 1
-    width = 25.4 if in_landscape else 16.2
-    max_height = 15.0 if in_landscape else 21.0
-    if not in_landscape and ratio > 1.15:
+    width = 16.2
+    if ratio > 1.15:
         width = 14.0
-    if width * ratio > max_height:
-        width = max_height / ratio
+    if width * ratio > 21.0:
+        width = 21.0 / ratio
 
     paragraph = OUT.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -518,7 +512,7 @@ def make_document() -> Document:
     normal.font.size = Pt(14)
     normal.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
     normal.paragraph_format.line_spacing = 1.5
-    normal.paragraph_format.first_line_indent = Cm(1.5)
+    normal.paragraph_format.first_line_indent = Cm(0)
     normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     normal.paragraph_format.space_after = Pt(0)
 
@@ -580,6 +574,23 @@ def add_title_page(document: Document) -> None:
 
 
 def add_toc(document: Document) -> None:
+    from docx.enum.style import WD_STYLE_TYPE
+
+    for name, left in (("TOC 1", Cm(0)), ("TOC 2", Cm(0.75))):
+        try:
+            style = document.styles[name]
+        except KeyError:
+            style = document.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        style.base_style = document.styles["Normal"]
+        style.font.name = FONT
+        style.font.size = Pt(14)
+        style.paragraph_format.first_line_indent = Cm(0)
+        style.paragraph_format.left_indent = left
+        style.paragraph_format.right_indent = Cm(0)
+        style.paragraph_format.line_spacing = 1.5
+        style.paragraph_format.space_after = Pt(0)
+        style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
     heading = document.add_paragraph()
     heading.alignment = WD_ALIGN_PARAGRAPH.CENTER
     heading.paragraph_format.first_line_indent = Cm(0)
@@ -738,6 +749,8 @@ def build_content(document: Document) -> None:
             if in_bibliography:
                 paragraph.paragraph_format.first_line_indent = Cm(-1.25)
                 paragraph.paragraph_format.left_indent = Cm(1.25)
+            else:
+                paragraph.paragraph_format.first_line_indent = Cm(1.5)
             add_inline(paragraph, line)
             index += 1
 
