@@ -17,6 +17,9 @@ from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.opc.packuri import PackURI
+from docx.opc.part import Part
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -227,6 +230,38 @@ def end_landscape() -> None:
     in_landscape = False
 
 
+def add_picture_run(paragraph, png_path: Path, width_cm: float):
+    """Вставляет PNG с fallback и, если есть SVG, добавляет векторный слой Word."""
+    run = paragraph.add_run()
+    shape = run.add_picture(str(png_path), width=Cm(width_cm))
+
+    svg_path = png_path.with_suffix(".svg")
+    if not svg_path.exists():
+        return shape
+
+    try:
+        package = OUT.part.package
+        index = len([p for p in package.iter_parts() if str(p.partname).startswith("/word/media/image")]) + 1
+        partname = PackURI(f"/word/media/image{index}_vector.svg")
+        part = Part(partname, "image/svg+xml", svg_path.read_bytes(), package)
+        rel_id = OUT.part.relate_to(part, RT.IMAGE)
+
+        blip = shape._inline.graphic.graphicData.pic.blipFill.blip
+        ext_lst = parse_xml(
+            '<a:extLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+            'xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            '<a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}">'
+            f'<asvg:svgBlip r:embed="{rel_id}"/>'
+            "</a:ext></a:extLst>"
+        )
+        blip.append(ext_lst)
+    except Exception:
+        # векторный слой не критичен: остаётся PNG-версия
+        pass
+    return shape
+
+
 def add_picture(path: Path, caption: str) -> None:
     global figure_no, in_landscape
     is_diagram = "diagrams" in path.parts
@@ -259,7 +294,7 @@ def add_picture(path: Path, caption: str) -> None:
     paragraph.paragraph_format.space_before = Pt(6)
     paragraph.paragraph_format.space_after = Pt(2)
     paragraph.paragraph_format.keep_with_next = True
-    paragraph.add_run().add_picture(str(path), width=Cm(width))
+    add_picture_run(paragraph, path, width)
     add_caption(caption, "Рисунок", figure_no)
 
 
