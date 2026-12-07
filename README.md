@@ -173,7 +173,8 @@ python desktop/app.py --selftest
 **Обязательно** сначала создать venv и установить зависимости:
 
 ```powershell
-cd D:\amirj\python_projects\Ilona_univer\преддиплом\textsim
+# перейдите в папку проекта text-similarity-vkr
+cd text-similarity-vkr
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-prod.txt

@@ -37,7 +37,8 @@ python desktop/app.py --selftest
 может не содержать нужных библиотек, и тогда `.exe` соберётся, но не запустится.
 
 ```powershell
-cd D:\amirj\python_projects\Ilona_univer\преддиплом\textsim
+# перейдите в папку проекта text-similarity-vkr
+cd text-similarity-vkr
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-prod.txt
