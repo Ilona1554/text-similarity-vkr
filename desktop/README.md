@@ -33,27 +33,31 @@ python desktop/app.py --selftest
 
 ## Сборка `.exe`
 
-```powershell
-.\desktop\build_exe.ps1
-```
-
-Скрипт устанавливает PyInstaller (нужен интернет при первой сборке) и собирает
-один файл:
-
-```
-dist_desktop\TextSimModel.exe
-```
-
-Готовый файл копируется в `..\dist\TextSimModel.exe` для сдачи вместе с отчётом.
-Размер сборки — около 72 МБ (UPX сжимает библиотеки; без UPX — около 320 МБ).
-Модель `model1.pkl` и `metrics.json` упаковываются внутрь, Python на машине
-проверяющего не требуется.
-
-## Проверка сборки
+Сборка выполняется **только из виртуального окружения** проекта. Глобальный Python
+может не содержать нужных библиотек, и тогда `.exe` соберётся, но не запустится.
 
 ```powershell
-.\dist\TextSimModel.exe --selftest
-Get-Content "$env:TEMP\textsim_desktop_selftest.json"
+cd D:\amirj\python_projects\Ilona_univer\преддиплом\textsim
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-prod.txt
+powershell -File desktop\build_exe.ps1
 ```
 
-Ожидаемый результат: JSON с `probability`, `verdict`, `scores` и `fragments`.
+`build_exe.ps1`:
+
+1. проверяет наличие `.venv\Scripts\python.exe`;
+2. проверяет импорт `sklearn`, `numpy`, `joblib`, `rapidfuzz`;
+3. при необходимости ставит PyInstaller;
+4. собирает `dist_desktop\TextSimModel.exe` и копирует его в `..\dist\TextSimModel.exe`.
+
+Результат: `..\dist\TextSimModel.exe` (~72 МБ).
+
+## Переносимость
+
+- Для запуска из исходников `model1.pkl` и `metrics.json` должны лежать
+  в корне проекта: `desktop/app.py` ищет их на уровень выше.
+- Если перенести только папку `desktop`, приложение не запустится.
+- Готовый `.exe` самодостаточен: модель и метрики упакованы внутрь,
+  Python и папка проекта на другом компьютере не нужны.
+- Сборка предназначена для Windows x64.

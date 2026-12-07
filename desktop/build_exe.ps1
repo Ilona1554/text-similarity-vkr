@@ -5,9 +5,25 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 
-python -m pip install --upgrade pyinstaller
-if ($LASTEXITCODE -ne 0) { throw "Не удалось установить PyInstaller (проверьте интернет)" }
+$venvPython = Join-Path $root ".venv\Scripts\python.exe"
+if (-not (Test-Path $venvPython)) {
+    throw "Нет .venv. Создайте окружение и установите зависимости: python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements-prod.txt"
+}
 
+& $venvPython -c "import sklearn, numpy, joblib, rapidfuzz" 2>$null
+if ($LASTEXITCODE -ne 0) {
+    throw "В venv нет зависимостей. Выполните: .\.venv\Scripts\pip install -r requirements-prod.txt"
+}
+
+& $venvPython -c "import PyInstaller" 2>$null
+if ($LASTEXITCODE -ne 0) {
+    & $venvPython -m pip install --upgrade pyinstaller
+    if ($LASTEXITCODE -ne 0) { throw "Не удалось установить PyInstaller (проверьте интернет)" }
+}
+
+foreach ($file in @("model1.pkl", "metrics.json")) {
+    if (-not (Test-Path $file)) { throw "В корне проекта нет $file — без него exe не соберётся" }
+}
 $model = (Resolve-Path "model1.pkl").Path
 $metrics = (Resolve-Path "metrics.json").Path
 
@@ -41,7 +57,7 @@ $pyArgs = @(
     "--specpath", "build_desktop"
 ) + $upxArgs + @("desktop\app.py")
 
-& python @pyArgs
+& $venvPython @pyArgs
 if ($LASTEXITCODE -ne 0) { throw "Сборка PyInstaller завершилась ошибкой" }
 if (-not (Test-Path "dist_desktop\TextSimModel.exe")) { throw "EXE не создан" }
 

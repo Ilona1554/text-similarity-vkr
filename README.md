@@ -4,9 +4,23 @@
 Учебный проект: практическая реализация методов NLP и машинного обучения
 для анализа схожести текстов.
 
+## Содержание
+
+- [Карта репозитория](#карта-репозитория)
+- [Возможности](#возможности)
+- [Быстрый старт](#быстрый-старт)
+- [Настольный клиент и сборка `.exe`](#настольный-клиент-exe)
+  - [Сборка `.exe`](#сборка-exe)
+- [Структура проекта](#структура-проекта)
+- [Машинное обучение](#машинное-обучение)
+- [Полезные команды](#полезные-команды)
+- [Переменные окружения](#переменные-окружения)
+
+> Нужен готовый `.exe`? Сразу переходи к разделу [Сборка `.exe`](#сборка-exe).
+
 ## Карта репозитория
 
-Что где лежит и что открыть в первую очередь — `docs/КАРТА_РЕПОЗИТОРИЯ.md`.
+Что где лежит и что открыть в первую очередь — [карта репозитория](docs/КАРТА_РЕПОЗИТОРИЯ.md).
 Коротко: `main.py` — запуск, `config/` — настройки, приложения Django — в
 `accounts/`, `core/`, `documents/`, `similarity/`, `ml/`, `reports/`;
 `desktop/` — автономный `.exe`; `tests/` — тесты; `docs/` — документация,
@@ -127,15 +141,72 @@ migrate → seed_roles → seed_datasets → seed_models → seed_demo → gunic
 
 ## Настольный клиент (.exe)
 
-Для требования к исполняемому файлу собран автономный Tkinter-клиент модели:
+Автономный Tkinter-клиент для проверки пары текстов моделью `model1.pkl`.
+Работает без сервера и интернета. Готовый файл: `..\dist\TextSimModel.exe`.
+
+### Что обязательно нужно
+
+| Компонент | Требование |
+|---|---|
+| ОС | Windows x64 |
+| Python | 3.12 |
+| Виртуальное окружение | **обязательно**, `.venv` в корне проекта |
+| Зависимости | `requirements-prod.txt` (Django не нужен, но sklearn/numpy/joblib/rapidfuzz нужны) |
+| Файлы модели | `model1.pkl` и `metrics.json` **в корне проекта** |
+| Сборщик | PyInstaller (устанавливается скриптом) |
+
+Без venv и зависимостей собрать можно, но приложение не запустится:
+не будет `sklearn`, `numpy`, `joblib`, `rapidfuzz`.
+
+### Запуск из исходников
 
 ```bash
-python desktop/app.py                 # запуск из исходников
-python desktop/app.py --selftest      # проверка без окна
-powershell -File desktop/build_exe.ps1  # сборка TextSimModel.exe
+python desktop/app.py
+python desktop/app.py --selftest
 ```
 
-Готовый файл: `..\dist\TextSimModel.exe`. Подробности — `desktop/README.md`.
+`--selftest` проверяет модель без окна и пишет результат в
+`%TEMP%\textsim_desktop_selftest.json`.
+
+### Сборка `.exe`
+
+**Обязательно** сначала создать venv и установить зависимости:
+
+```powershell
+cd D:\amirj\python_projects\Ilona_univer\преддиплом\textsim
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-prod.txt
+```
+
+Затем собрать:
+
+```powershell
+powershell -File desktop\build_exe.ps1
+```
+
+Скрипт проверяет, что `.venv\Scripts\python.exe` существует и что установлены
+`sklearn`, `numpy`, `joblib`, `rapidfuzz`. Если чего-то нет — останавливается
+с понятной ошибкой. PyInstaller ставится автоматически.
+
+Результат:
+
+```
+ dist\TextSimModel.exe
+```
+
+(скрипт кладёт файл в `..\dist\TextSimModel.exe` относительно проекта).
+
+### Переносимость и модель
+
+- **Исходники не переносятся «как один файл»**: `desktop/app.py` ищет
+  `model1.pkl` в корне проекта (на уровень выше папки `desktop`).
+  Если скопировать только `desktop/app.py`, приложение не найдёт модель.
+- Для запуска из исходников нужны `model1.pkl` и `metrics.json` в корне проекта.
+- **Собранный `.exe` переносимый**: модель и метрики упакованы внутрь,
+  Python и папка проекта на другом компьютере не нужны.
+- Сборка делается под Windows x64; на Linux нужна своя сборка.
+
 
 ## Структура проекта
 
@@ -177,15 +248,15 @@ python -m ml.eda ru                                  # графики разве
 | v2 — + эмбеддинги `rubert-tiny2` (RU) | **0,7698** | 0,8224 | 0,8605 | 0,8204 |
 | контроль — лексические (EN, MRPC) | 0,7571 | 0,8278 | 0,8121 | 0,7116 |
 
-Артефакты: `model1.pkl`, `model2.pkl`, `metrics*.json`, `docs/model_comparison.json`,
+Артефакты: `model1.pkl`, `model2.pkl`, `metrics*.json`, [docs/model_comparison.json](docs/model_comparison.json),
 `docs/figures/**`, `notebooks/01_eda.ipynb`, `notebooks/02_train.ipynb`.
 
 ## Интерфейс: прототипы и скриншоты
 
 Готовые материалы уже лежат в репозитории:
 
-- макеты — `docs/mockups/index.html`;
-- скриншоты — `docs/screens/index.html`;
+- макеты — [docs/mockups/index.html](docs/mockups/index.html);
+- скриншоты — [docs/screens/index.html](docs/screens/index.html);
 
 Для DL-модели (эмбеддинги) нужен PyTorch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
 и `pip install sentence-transformers`; без него работает лексическая `model1.pkl`.
@@ -233,10 +304,11 @@ pytest                                # тесты
 
 ## Ссылки
 
-- Репозиторий: https://github.com/Ilona1554/text-similarity-vkr
-- Демонстрационная версия: https://textsim-i4qg.onrender.com
-- Полное описание проекта: `docs/ПРОЕКТ_ОБЗОР.md`
-- Установка и развёртывание: `docs/Установка_и_развёртывание.md`
-- План интеграции: `docs/План_интеграции.md`
-- Обновления и поддержка: `docs/Обновления_и_поддержка.md`
-- Тестирование: `docs/testing/README.md`
+- [Репозиторий](https://github.com/Ilona1554/text-similarity-vkr)
+- [Демонстрационная версия](https://textsim-i4qg.onrender.com)
+- [Полное описание проекта](docs/ПРОЕКТ_ОБЗОР.md)
+- [Установка и развёртывание](docs/Установка_и_развёртывание.md)
+- [План интеграции](docs/План_интеграции.md)
+- [Обновления и поддержка](docs/Обновления_и_поддержка.md)
+- [Тестирование](docs/testing/README.md)
+- [Карта репозитория](docs/КАРТА_РЕПОЗИТОРИЯ.md)
