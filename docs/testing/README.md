@@ -29,8 +29,6 @@
 python main.py check
 pytest -v
 python main.py runserver 127.0.0.1:8000   # в отдельном терминале
-python scripts/capture_screens.py
-python scripts/make_audit_report.py
 ```
 
 ## Соответствие требованиям программы (с. 28–32)

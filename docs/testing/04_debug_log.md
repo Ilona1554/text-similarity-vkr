@@ -101,6 +101,4 @@ MAX_TOKENS_FOR_MATCH = 8_000
 ```bash
 python main.py check
 pytest -v
-python scripts/capture_screens.py
-python scripts/make_audit_report.py
 ```

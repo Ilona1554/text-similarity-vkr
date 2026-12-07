@@ -12,5 +12,4 @@
 | `ml_datasets.jpg` | подключённые датасеты ParaPhraser и MRPC |
 | `reports.jpg` | архив отчётов |
 
-Скрипт: `python scripts/capture_live.py` (нужен запущенный сайт и Playwright).
 Локальные снимки интерфейса — в соседних каталогах (`chromium/`, `firefox/`, `webkit/`).

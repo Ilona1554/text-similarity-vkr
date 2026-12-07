@@ -6,11 +6,11 @@
 
 ## Карта репозитория
 
-Что где лежит и что открыть преподавателю — `docs/КАРТА_РЕПОЗИТОРИЯ.md`.
+Что где лежит и что открыть в первую очередь — `docs/КАРТА_РЕПОЗИТОРИЯ.md`.
 Коротко: `main.py` — запуск, `config/` — настройки, приложения Django — в
 `accounts/`, `core/`, `documents/`, `similarity/`, `ml/`, `reports/`;
 `desktop/` — автономный `.exe`; `tests/` — тесты; `docs/` — документация,
-макеты и скриншоты; `scripts/` — служебные скрипты.
+макеты и скриншоты.
 
 ## Возможности
 
@@ -69,19 +69,20 @@ python main.py runserver
 
 ### PostgreSQL на этом компьютере
 
-Скрипт сам находит `psql.exe`, создаёт роль `textsim` и базу `textsim`, прописывает
-`DATABASE_URL` в `.env`, применяет миграции и создаёт демо-пользователей:
+Создайте роль и базу в PostgreSQL:
 
-```powershell
-.\scripts\setup_postgres.ps1
+```sql
+CREATE USER textsim WITH PASSWORD 'textsim';
+CREATE DATABASE textsim OWNER textsim;
 ```
 
-Скрипт запросит пароль суперпользователя `postgres`. Параметры подключения можно изменить:
+Пропишите строку подключения в `.env`:
 
-```powershell
-.\scripts\setup_postgres.ps1 -PgSuperUser postgres -Database textsim -DbUser textsim
+```
+DATABASE_URL=postgresql://textsim:textsim@localhost:5432/textsim
 ```
 
+Затем примените миграции: `python main.py migrate`.
 Если `DATABASE_URL` не задан, приложение работает на SQLite — это удобно для тестов.
 
 ### Деплой на Render
@@ -183,29 +184,18 @@ python -m ml.eda ru                                  # графики разве
 
 ## Интерфейс: прототипы и скриншоты
 
-```bash
-python scripts/make_wireframes.py     # 23 SVG-прототипа → docs/mockups/
-python scripts/capture_screens.py     # 168 снимков → docs/screens/ (нужен запущенный сервер)
-python scripts/make_audit_report.py   # отчёт → docs/interface_audit.md
-```
+Готовые материалы уже лежат в репозитории:
 
-Для скриншотов нужен Playwright: `pip install playwright` и `playwright install chromium firefox`.
-Edge и Яндекс.Браузер берутся из системы (Playwright запускает их как Chromium).
+- макеты — `docs/mockups/index.html`;
+- скриншоты — `docs/screens/index.html`;
+- аудит вёрстки — `docs/interface_audit.md`.
+
 Для DL-модели (эмбеддинги) нужен PyTorch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
 и `pip install sentence-transformers`; без него работает лексическая `model1.pkl`.
 
-Галереи: `docs/mockups/index.html`, `docs/screens/index.html`.
-
-### Сборка отчёта
-
-```bash
-python scripts/make_report_diagrams.py   # схемы IDEF0, DFD, BPMN, ER, архитектура
-python scripts/make_report_assets.py     # коллажи браузеров и макетов
-python scripts/build_report.py           # DOCX рядом с папкой проекта
-```
-
-Подробности и проверки — `docs/report/README.md`. Обоснование веб-варианта —
-`docs/Обоснование_веб-варианта.md`, сценарий скринкаста — `docs/Сценарий_скринкаста.md`.
+Исходники отчёта — в `docs/report/`; готовый `.docx` сдаётся отдельно.
+Обоснование веб-варианта — `docs/Обоснование_веб-варианта.md`,
+сценарий скринкаста — `docs/Сценарий_скринкаста.md`.
 
 ## Полезные команды
 
