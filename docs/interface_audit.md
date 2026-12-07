@@ -4,22 +4,24 @@
 
 ## Что проверялось
 
-- страниц: **16** (admin, compare, document_upload, documents, feedback, help, history, home, ml_datasets, ml_metrics, ml_models, ml_train, profile, reports, result, search);
-- движки: **2** — Chromium и Gecko;
+- страниц: **21** (admin, compare, dataset_upload, document_upload, documents, feedback, feedback_detail, feedback_list, help, history, home, ml_datasets, ml_metrics, ml_models, ml_train, model_upload, my_feedback, profile, reports, result, search);
+- браузеры: **4** — Chrome, Firefox, Edge, Яндекс.Браузер;
 - разрешения: **3** — смартфон, планшет, ПК;
-- всего снимков: **96**;
+- всего снимков: **168**;
 - горизонтальное переполнение (признак сломанной вёрстки): **0** случаев.
 
 ## Результаты
 
 | Движок | Устройство | Страниц | Переполнение |
 |---|---|---:|---:|
-| Chromium (Chrome, Microsoft Edge, Яндекс.Браузер) | ПК / ноутбук, 1440×900 | 16 | 0 |
-| Chromium (Chrome, Microsoft Edge, Яндекс.Браузер) | Смартфон, 390×844 | 16 | 0 |
-| Chromium (Chrome, Microsoft Edge, Яндекс.Браузер) | Планшет, 768×1024 | 16 | 0 |
-| Gecko (Mozilla Firefox) | ПК / ноутбук, 1440×900 | 16 | 0 |
-| Gecko (Mozilla Firefox) | Смартфон, 390×844 | 16 | 0 |
-| Gecko (Mozilla Firefox) | Планшет, 768×1024 | 16 | 0 |
+| Chromium (Google Chrome) | ПК / ноутбук, 1440×900 | 21 | 0 |
+| Chromium (Google Chrome) | Смартфон, 390×844 | 21 | 0 |
+| Chromium (Google Chrome) | Планшет, 768×1024 | 21 | 0 |
+| Microsoft Edge (Chromium) | ПК / ноутбук, 1440×900 | 21 | 0 |
+| Gecko (Mozilla Firefox) | ПК / ноутбук, 1440×900 | 21 | 0 |
+| Gecko (Mozilla Firefox) | Смартфон, 390×844 | 21 | 0 |
+| Gecko (Mozilla Firefox) | Планшет, 768×1024 | 21 | 0 |
+| Яндекс.Браузер (Chromium) | ПК / ноутбук, 1440×900 | 21 | 0 |
 
 ## Соответствие требованиям
 
@@ -27,8 +29,8 @@
 |---|---|---|
 | Mozilla Firefox | прогон в движке Gecko | ✅ |
 | Google Chrome | прогон в движке Chromium | ✅ |
-| Microsoft Edge | тот же движок Chromium; рекомендуется ручной прогон | 🟡 |
-| Яндекс.Браузер | тот же движок Chromium; рекомендуется ручной прогон | 🟡 |
+| Microsoft Edge | отдельный прогон Playwright (`channel=msedge`) | ✅ |
+| Яндекс.Браузер | отдельный прогон через установленный браузер | ✅ |
 | ПК / ноутбук | 1440×900 | ✅ |
 | Смартфон | 390×844 | ✅ |
 | Планшет (дополнительно) | 768×1024 | ✅ |
@@ -44,9 +46,8 @@
 
 ## Ограничения
 
-- Microsoft Edge и Яндекс.Браузер используют тот же движок, что Chrome, поэтому
-  проверены эквивалентным прогоном; отдельный ручной прогон в этих браузерах
-  рекомендуется выполнить перед защитой и приложить скриншоты.
+- Edge и Яндекс.Браузер запускались как отдельные браузеры; для них снят
+  desktop-набор страниц, для Chrome и Firefox — три разрешения.
 - Проверяется отображение, а не поведение под нагрузкой; нагрузочное тестирование
   относится к нефункциональным методам (раздел тестирования отчёта).
 

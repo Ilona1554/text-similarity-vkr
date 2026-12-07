@@ -161,16 +161,28 @@ python -m ml.eda ru                                  # графики разве
 ## Интерфейс: прототипы и скриншоты
 
 ```bash
-python scripts/make_wireframes.py     # 18 SVG-прототипов → docs/mockups/
-python scripts/capture_screens.py     # 96 снимков → docs/screens/ (нужен запущенный сервер)
+python scripts/make_wireframes.py     # 23 SVG-прототипа → docs/mockups/
+python scripts/capture_screens.py     # 168 снимков → docs/screens/ (нужен запущенный сервер)
 python scripts/make_audit_report.py   # отчёт → docs/interface_audit.md
 ```
 
 Для скриншотов нужен Playwright: `pip install playwright` и `playwright install chromium firefox`.
+Edge и Яндекс.Браузер берутся из системы (Playwright запускает их как Chromium).
 Для DL-модели (эмбеддинги) нужен PyTorch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
 и `pip install sentence-transformers`; без него работает лексическая `model1.pkl`.
 
 Галереи: `docs/mockups/index.html`, `docs/screens/index.html`.
+
+### Сборка отчёта
+
+```bash
+python scripts/make_report_diagrams.py   # схемы IDEF0, DFD, BPMN, ER, архитектура
+python scripts/make_report_assets.py     # коллажи браузеров и макетов
+python scripts/build_report.py           # DOCX рядом с папкой проекта
+```
+
+Подробности и проверки — `docs/report/README.md`. Обоснование веб-варианта —
+`docs/Обоснование_веб-варианта.md`, сценарий скринкаста — `docs/Сценарий_скринкаста.md`.
 
 ## Полезные команды
 
@@ -208,7 +220,7 @@ pytest                                # тесты
 | 3 | Метрики схожести, подсветка фрагментов | готово |
 | 4 | Данные, обучение модели, метрики качества | готово |
 | 5 | Сценарии, API, экспорт отчётов | готово |
-| 6 | Интерфейс: 26 страниц, адаптив, кросс-браузерность | готово |
+| 6 | Интерфейс: 23 страницы, адаптив, 4 браузера | готово |
 | 7 | Тестирование: 4 метода, тест-план, баг-репорты | готово |
 | 8 | Развёртывание, планы интеграции и поддержки | готово |
 

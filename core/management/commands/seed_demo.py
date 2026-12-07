@@ -10,6 +10,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management.base import BaseCommand
 
 from accounts.models import User
+from core.models import Feedback
 from documents.models import Document
 from documents.services import ingest_document
 from ml.services import predict_pair
@@ -274,6 +275,30 @@ PAIRS = [
 
 REPORT_FORMATS = ["docx", "xlsx", "docx", "xlsx"]
 
+FEEDBACK = [
+    (
+        "user",
+        "Не скачивается отчёт в DOCX",
+        "Сформировал отчёт по проверке, но файл не открывается в Word. Подскажите, в чём причина?",
+        "new",
+        "",
+    ),
+    (
+        "analyst",
+        "Добавить экспорт результата в PDF",
+        "Для рассылки удобнее PDF. Планируется ли такой формат в архиве отчётов?",
+        "in_progress",
+        "Формат PDF в планах; пока можно сохранить DOCX в PDF средствами Word.",
+    ),
+    (
+        "admin",
+        "Порог вердикта для пересказа",
+        "Проверил выборку: при пороге 0,65 модель уверенно отделяет пересказ. Оставляем значение?",
+        "closed",
+        "Порог согласован, зафиксирован в реестре модели и документации.",
+    ),
+]
+
 # следы тестовых прогонов: проверки без осмысленных названий
 NOISE_TITLES = {"", "Вставленный текст", "Текст 1", "Текст 2"}
 
@@ -300,15 +325,18 @@ class Command(BaseCommand):
         removed_noise = self._cleanup_noise_comparisons()
         created_comparisons = self._seed_comparisons(users, documents)
         created_reports = self._seed_reports()
+        created_feedback = self._seed_feedback(users)
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Демо-данные: документов +{created_documents}, "
-                f"проверок +{created_comparisons}, отчётов +{created_reports}. "
+                f"проверок +{created_comparisons}, отчётов +{created_reports}, "
+                f"обращений +{created_feedback}. "
                 f"Удалено тестовых проверок: {removed_noise}. "
                 f"Всего: документов {Document.objects.count()}, "
                 f"проверок {Comparison.objects.count()}, "
-                f"отчётов {GeneratedReport.objects.count()}."
+                f"отчётов {GeneratedReport.objects.count()}, "
+                f"обращений {Feedback.objects.count()}."
             )
         )
 
@@ -353,6 +381,26 @@ class Command(BaseCommand):
                 right_document=right,
                 probability=probability,
                 model_used=model,
+            )
+            created += 1
+        return created
+
+    @staticmethod
+    def _seed_feedback(users) -> int:
+        created = 0
+        for username, subject, message, status, response in FEEDBACK:
+            owner = users[username]
+            if Feedback.objects.filter(subject=subject).exists():
+                continue
+            Feedback.objects.create(
+                user=owner,
+                name=owner.display_name,
+                email=f"{username}@example.com",
+                subject=subject,
+                message=message,
+                status=status,
+                response=response,
+                processed_at=None,
             )
             created += 1
         return created

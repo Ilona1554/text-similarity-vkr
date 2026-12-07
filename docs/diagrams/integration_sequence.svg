@@ -11,10 +11,6 @@
 
   <rect x="0" y="0" width="1180" height="780" fill="#ffffff"/>
 
-  <text x="590" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">
-    Интеграция: проверка пары текстов и выгрузка отчёта
-  </text>
-
   <!-- участники -->
   <g font-size="13" text-anchor="middle" fill="#0f172a">
     <rect x="20" y="56" width="180" height="46" rx="7" fill="#e2e8f0" stroke="#94a3b8"/>

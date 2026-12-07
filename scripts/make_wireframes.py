@@ -459,6 +459,99 @@ def page_feedback() -> str:
     return shell("Обратная связь", "".join(b), active="Обратная связь")
 
 
+def page_feedback_list() -> str:
+    x, y, w = SIDEBAR_W + 24, 130, 1012
+    b = [
+        button(x, y, "Все", primary=True, w=90),
+        button(x + 100, y, "Новые", primary=False, w=110),
+        button(x + 220, y, "В работе", primary=False, w=120),
+        button(x + 350, y, "Закрытые", primary=False, w=120),
+        table(
+            x, y + 56, w,
+            ["Пользователь", "Тема", "Статус", "Создано", ""],
+            rows=7,
+            widths=[230, 400, 150, 160, 72],
+        ),
+        text(x, y + 56 + 32 + 7 * 34 + 26, "Всего обращений: 3", size=11, fill=MUTED),
+    ]
+    return shell("Обращения", "".join(b), active="Администрирование")
+
+
+def page_feedback_detail() -> str:
+    x, y, w = SIDEBAR_W + 24, 130, 1012
+    b = [
+        rect(x, y, 700, 470),
+        text(x + 24, y + 36, "Не получается скачать отчёт", size=18, fill=INK, weight="700"),
+        text(x + 24, y + 60, "Пользователь · user@example.com · 06.12.2026 21:40", size=11, fill=MUTED),
+        rect(x + 24, y + 82, 652, 110, fill="#f8fafc", stroke=LINE),
+        lines_block(x + 40, y + 104, 610, count=4, gap=12),
+        text(x + 24, y + 226, "Ответ администратора", size=13, fill=INK, weight="600"),
+        rect(x + 24, y + 240, 652, 110, fill="#ffffff", stroke=LINE),
+        lines_block(x + 40, y + 262, 610, count=3, gap=12),
+        button(x + 24, y + 382, "Сохранить ответ", w=190),
+        button(x + 228, y + 382, "Закрыть обращение", primary=False, w=200),
+        rect(x + 724, y, w - 724, 240),
+        text(x + 748, y + 36, "Карточка обращения", size=15, fill=INK, weight="700"),
+        text(x + 748, y + 70, "Статус: Новое", size=12, fill=MUTED),
+        text(x + 748, y + 98, "Категория: техническая", size=12, fill=MUTED),
+        text(x + 748, y + 126, "Обработано: —", size=12, fill=MUTED),
+        rect(x + 724, y + 258, w - 724, 212),
+        text(x + 748, y + 294, "История", size=15, fill=INK, weight="700"),
+        lines_block(x + 748, y + 316, 240, count=4, gap=14),
+    ]
+    return shell("Обращение", "".join(b), active="Администрирование")
+
+
+def page_my_feedback() -> str:
+    x, y, w = SIDEBAR_W + 24, 130, 1012
+    b = [
+        table(
+            x, y, w,
+            ["Тема", "Статус", "Создано", "Ответ", ""],
+            rows=5,
+            widths=[430, 150, 180, 180, 72],
+        ),
+        text(x, y + 32 + 5 * 34 + 26, "Показаны ваши обращения. Ответ администратора отображается в карточке.", size=11, fill=MUTED),
+    ]
+    return shell("Мои обращения", "".join(b), active="Обратная связь")
+
+
+def page_dataset_upload() -> str:
+    x, y, w = SIDEBAR_W + 24, 130, 1012
+    b = [
+        rect(x, y, 640, 430),
+        text(x + 24, y + 36, "Загрузка набора данных", size=18, fill=INK, weight="700"),
+        field(x + 24, y + 96, 592, "Название набора"),
+        field(x + 24, y + 166, 592, "Источник: локальный файл или URL"),
+        field(x + 24, y + 236, 592, "CSV-файл (text_1, text_2, label)", dashed=True),
+        text(x + 24, y + 306, "Описание", size=11, fill=MUTED),
+        rect(x + 24, y + 316, 592, 60, fill="#ffffff", stroke=LINE),
+        button(x + 24, y + 394, "Загрузить и проверить", w=230),
+        rect(x + 664, y, w - 664, 430),
+        text(x + 688, y + 36, "Требования к файлу", size=15, fill=INK, weight="700"),
+        lines_block(x + 688, y + 62, 300, count=8, gap=18),
+        text(x + 688, y + 250, "После загрузки доступно обучение", size=11, fill=MUTED),
+    ]
+    return shell("Данные для обучения", "".join(b), active="Данные для обучения")
+
+
+def page_model_upload() -> str:
+    x, y, w = SIDEBAR_W + 24, 130, 1012
+    b = [
+        rect(x, y, 640, 390),
+        text(x + 24, y + 36, "Загрузка модели из файла", size=18, fill=INK, weight="700"),
+        field(x + 24, y + 96, 592, "Название модели"),
+        field(x + 24, y + 166, 592, "Тип: baseline или DL"),
+        field(x + 24, y + 236, 592, "Файл модели (.pkl)", dashed=True),
+        button(x + 24, y + 340, "Загрузить модель", w=210),
+        rect(x + 664, y, w - 664, 390),
+        text(x + 688, y + 36, "Что проверяется", size=15, fill=INK, weight="700"),
+        lines_block(x + 688, y + 62, 300, count=7, gap=18),
+        text(x + 688, y + 226, "После загрузки модель появится в списке", size=11, fill=MUTED),
+    ]
+    return shell("Модели", "".join(b), active="Модели")
+
+
 PAGES = {
     "01_home": ("Главная", page_home),
     "02_login": ("Вход", page_login),
@@ -478,6 +571,11 @@ PAGES = {
     "16_admin_dashboard": ("Администрирование", page_admin),
     "17_help": ("Справка", page_help),
     "18_feedback": ("Обратная связь", page_feedback),
+    "19_feedback_list": ("Обращения (админ)", page_feedback_list),
+    "20_feedback_detail": ("Карточка обращения", page_feedback_detail),
+    "21_my_feedback": ("Мои обращения", page_my_feedback),
+    "22_dataset_upload": ("Загрузка набора данных", page_dataset_upload),
+    "23_model_upload": ("Загрузка модели", page_model_upload),
 }
 
 

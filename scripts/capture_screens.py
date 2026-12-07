@@ -1,4 +1,6 @@
-"""Скриншоты интерфейса для отчёта: 2 движка × 3 разрешения.
+"""Скриншоты интерфейса для отчёта: движки и разрешения.
+
+Chromium и Firefox — три разрешения, Edge и Яндекс.Браузер — desktop.
 
 Требует запущенного сервера: python main.py runserver 127.0.0.1:8000
 Запуск: python scripts/capture_screens.py
@@ -7,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -22,6 +25,15 @@ DEVICES = {
     "mobile": (390, 844),
     "tablet": (768, 1024),
     "desktop": (1440, 900),
+}
+
+YANDEX = Path(r"C:\Users\amirj\AppData\Local\Yandex\YandexBrowser\Application\browser.exe")
+
+ENGINES = {
+    "chromium": {"launch": {}, "devices": ("mobile", "tablet", "desktop")},
+    "firefox": {"launch": {}, "devices": ("mobile", "tablet", "desktop")},
+    "edge": {"launch": {"channel": "msedge"}, "devices": ("desktop",)},
+    "yandex": {"launch": {"executable_path": str(YANDEX)}, "devices": ("desktop",)},
 }
 
 PAGES = [
@@ -40,6 +52,11 @@ PAGES = [
     ("admin", "/admin-panel/"),
     ("help", "/help/"),
     ("feedback", "/feedback/"),
+    ("feedback_list", "/admin-panel/feedback/"),
+    ("feedback_detail", None),
+    ("my_feedback", "/feedback/my/"),
+    ("dataset_upload", "/ml/datasets/upload/"),
+    ("model_upload", "/ml/models/upload/"),
 ]
 
 def open_ready_result(page, prefer=("Обработка естественного языка", "Пересказ")) -> None:
@@ -78,6 +95,21 @@ def login(page) -> None:
     page.fill("#id_password", PASSWORD)
     page.click("button[type=submit]")
     page.wait_for_url(f"{BASE}/", timeout=15000)
+
+
+def resolve_page_url(page, name: str) -> str | None:
+    """Адрес страницы с динамическим id (карточка обращения)."""
+    if name != "feedback_detail":
+        return None
+
+    page.goto(f"{BASE}/admin-panel/feedback/", wait_until="networkidle")
+    hrefs = page.eval_on_selector_all(
+        "a[href]", "els => els.map(e => e.getAttribute('href'))"
+    )
+    for href in hrefs:
+        if href and re.search(r"/admin-panel/feedback/\d+/$", href):
+            return href.replace(BASE, "")
+    return None
 
 
 def capture(page, url: str, path: Path, results: list[dict], name: str, engine: str, device: str) -> None:
@@ -130,7 +162,7 @@ img {{ display: block; width: 100%; height: auto; }}
 figcaption {{ padding: 6px 10px; font-size: 12px; color: #475569; }}
 </style></head><body>
 <h1>Скриншоты интерфейса TextSim</h1>
-<p>Автоматическая проверка адаптивности: Chromium и Firefox, три разрешения.</p>
+<p>Chromium и Firefox — три разрешения, Edge и Яндекс.Браузер — desktop.</p>
 {''.join(sections)}
 </body></html>"""
 
@@ -139,16 +171,26 @@ def main() -> None:
     results: list[dict] = []
 
     with sync_playwright() as playwright:
-        for engine_name in ("chromium", "firefox"):
-            engine = getattr(playwright, engine_name)
-            browser = engine.launch()
+        for engine_name, config in ENGINES.items():
+            engine = playwright.firefox if engine_name == "firefox" else playwright.chromium
+            try:
+                browser = engine.launch(**config["launch"])
+            except Exception as exc:  # noqa: BLE001 - движок может быть не установлен
+                print(f"  {engine_name}: не удалось запустить — {exc}")
+                continue
 
-            for device, (width, height) in DEVICES.items():
+            for device in config["devices"]:
+                width, height = DEVICES[device]
                 context = browser.new_context(viewport={"width": width, "height": height})
                 page = context.new_page()
                 login(page)
 
                 for name, url in PAGES:
+                    if url is None:
+                        url = resolve_page_url(page, name)
+                        if not url:
+                            print(f"  {engine_name:9} {device:7} {name:16} пропуск")
+                            continue
                     path = OUT_DIR / engine_name / device / f"{name}.jpg"
                     capture(page, url, path, results, name, engine_name, device)
 

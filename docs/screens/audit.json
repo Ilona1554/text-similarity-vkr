@@ -138,6 +138,51 @@
     {
       "engine": "chromium",
       "device": "mobile",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/chromium/mobile/feedback_list.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/chromium/mobile/feedback_detail.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/chromium/mobile/my_feedback.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/chromium/mobile/dataset_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/chromium/mobile/model_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "mobile",
       "page": "result",
       "url": "/similarity/result/102/",
       "overflow_px": 0,
@@ -278,6 +323,51 @@
       "overflow_px": 0,
       "title": "Обратная связь — TextSim",
       "file": "docs/screens/chromium/tablet/feedback.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/chromium/tablet/feedback_list.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/chromium/tablet/feedback_detail.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/chromium/tablet/my_feedback.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/chromium/tablet/dataset_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "tablet",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/chromium/tablet/model_upload.jpg"
     },
     {
       "engine": "chromium",
@@ -426,6 +516,51 @@
     {
       "engine": "chromium",
       "device": "desktop",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/chromium/desktop/feedback_list.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/chromium/desktop/feedback_detail.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/chromium/desktop/my_feedback.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/chromium/desktop/dataset_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/chromium/desktop/model_upload.jpg"
+    },
+    {
+      "engine": "chromium",
+      "device": "desktop",
       "page": "result",
       "url": "/similarity/result/102/",
       "overflow_px": 0,
@@ -566,6 +701,51 @@
       "overflow_px": 0,
       "title": "Обратная связь — TextSim",
       "file": "docs/screens/firefox/mobile/feedback.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/firefox/mobile/feedback_list.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/firefox/mobile/feedback_detail.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/firefox/mobile/my_feedback.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/firefox/mobile/dataset_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "mobile",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/firefox/mobile/model_upload.jpg"
     },
     {
       "engine": "firefox",
@@ -714,6 +894,51 @@
     {
       "engine": "firefox",
       "device": "tablet",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/firefox/tablet/feedback_list.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/firefox/tablet/feedback_detail.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/firefox/tablet/my_feedback.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/firefox/tablet/dataset_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/firefox/tablet/model_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "tablet",
       "page": "result",
       "url": "/similarity/result/102/",
       "overflow_px": 0,
@@ -858,11 +1083,434 @@
     {
       "engine": "firefox",
       "device": "desktop",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/firefox/desktop/feedback_list.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/firefox/desktop/feedback_detail.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/firefox/desktop/my_feedback.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/firefox/desktop/dataset_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/firefox/desktop/model_upload.jpg"
+    },
+    {
+      "engine": "firefox",
+      "device": "desktop",
       "page": "result",
       "url": "/similarity/result/102/",
       "overflow_px": 0,
       "title": "Результат проверки — TextSim",
       "file": "docs/screens/firefox/desktop/result.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/edge/desktop/home.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Документы — TextSim",
+      "file": "docs/screens/edge/desktop/documents.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/edge/desktop/document_upload.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/edge/desktop/compare.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по источникам — TextSim",
+      "file": "docs/screens/edge/desktop/search.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/edge/desktop/history.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/edge/desktop/ml_datasets.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/edge/desktop/ml_train.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/edge/desktop/ml_models.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/edge/desktop/ml_metrics.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Архив отчётов — TextSim",
+      "file": "docs/screens/edge/desktop/reports.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/edge/desktop/profile.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/edge/desktop/admin.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/edge/desktop/help.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/edge/desktop/feedback.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/edge/desktop/feedback_list.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/edge/desktop/feedback_detail.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/edge/desktop/my_feedback.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/edge/desktop/dataset_upload.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/edge/desktop/model_upload.jpg"
+    },
+    {
+      "engine": "edge",
+      "device": "desktop",
+      "page": "result",
+      "url": "/similarity/result/102/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/edge/desktop/result.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "home",
+      "url": "/",
+      "overflow_px": 0,
+      "title": "Главная — TextSim",
+      "file": "docs/screens/yandex/desktop/home.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "documents",
+      "url": "/documents/",
+      "overflow_px": 0,
+      "title": "Документы — TextSim",
+      "file": "docs/screens/yandex/desktop/documents.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "document_upload",
+      "url": "/documents/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка документа — TextSim",
+      "file": "docs/screens/yandex/desktop/document_upload.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "compare",
+      "url": "/similarity/compare/",
+      "overflow_px": 0,
+      "title": "Проверка пары текстов — TextSim",
+      "file": "docs/screens/yandex/desktop/compare.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "search",
+      "url": "/similarity/search/",
+      "overflow_px": 0,
+      "title": "Поиск по источникам — TextSim",
+      "file": "docs/screens/yandex/desktop/search.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "history",
+      "url": "/similarity/history/",
+      "overflow_px": 0,
+      "title": "История проверок — TextSim",
+      "file": "docs/screens/yandex/desktop/history.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "ml_datasets",
+      "url": "/ml/datasets/",
+      "overflow_px": 0,
+      "title": "Данные для обучения — TextSim",
+      "file": "docs/screens/yandex/desktop/ml_datasets.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "ml_train",
+      "url": "/ml/train/",
+      "overflow_px": 0,
+      "title": "Обучение модели — TextSim",
+      "file": "docs/screens/yandex/desktop/ml_train.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "ml_models",
+      "url": "/ml/models/",
+      "overflow_px": 0,
+      "title": "Модели — TextSim",
+      "file": "docs/screens/yandex/desktop/ml_models.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "ml_metrics",
+      "url": "/ml/metrics/",
+      "overflow_px": 0,
+      "title": "Метрики качества — TextSim",
+      "file": "docs/screens/yandex/desktop/ml_metrics.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "reports",
+      "url": "/reports/",
+      "overflow_px": 0,
+      "title": "Архив отчётов — TextSim",
+      "file": "docs/screens/yandex/desktop/reports.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "profile",
+      "url": "/accounts/profile/",
+      "overflow_px": 0,
+      "title": "Личный кабинет — TextSim",
+      "file": "docs/screens/yandex/desktop/profile.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "admin",
+      "url": "/admin-panel/",
+      "overflow_px": 0,
+      "title": "Панель администратора — TextSim",
+      "file": "docs/screens/yandex/desktop/admin.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "help",
+      "url": "/help/",
+      "overflow_px": 0,
+      "title": "Справка по системе — TextSim",
+      "file": "docs/screens/yandex/desktop/help.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "feedback",
+      "url": "/feedback/",
+      "overflow_px": 0,
+      "title": "Обратная связь — TextSim",
+      "file": "docs/screens/yandex/desktop/feedback.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "feedback_list",
+      "url": "/admin-panel/feedback/",
+      "overflow_px": 0,
+      "title": "Обращения — TextSim",
+      "file": "docs/screens/yandex/desktop/feedback_list.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "feedback_detail",
+      "url": "/admin-panel/feedback/5/",
+      "overflow_px": 0,
+      "title": "Обращение #5 — TextSim",
+      "file": "docs/screens/yandex/desktop/feedback_detail.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "my_feedback",
+      "url": "/feedback/my/",
+      "overflow_px": 0,
+      "title": "Мои обращения — TextSim",
+      "file": "docs/screens/yandex/desktop/my_feedback.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "dataset_upload",
+      "url": "/ml/datasets/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка набора данных — TextSim",
+      "file": "docs/screens/yandex/desktop/dataset_upload.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "model_upload",
+      "url": "/ml/models/upload/",
+      "overflow_px": 0,
+      "title": "Загрузка модели — TextSim",
+      "file": "docs/screens/yandex/desktop/model_upload.jpg"
+    },
+    {
+      "engine": "yandex",
+      "device": "desktop",
+      "page": "result",
+      "url": "/similarity/result/102/",
+      "overflow_px": 0,
+      "title": "Результат проверки — TextSim",
+      "file": "docs/screens/yandex/desktop/result.jpg"
     }
   ]
 }
