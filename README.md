@@ -186,7 +186,6 @@ python -m ml.eda ru                                  # графики разве
 
 - макеты — `docs/mockups/index.html`;
 - скриншоты — `docs/screens/index.html`;
-- аудит вёрстки — `docs/interface_audit.md`.
 
 Для DL-модели (эмбеддинги) нужен PyTorch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
 и `pip install sentence-transformers`; без него работает лексическая `model1.pkl`.
